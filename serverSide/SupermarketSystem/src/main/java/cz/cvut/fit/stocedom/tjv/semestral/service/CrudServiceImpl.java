@@ -1,0 +1,47 @@
+package cz.cvut.fit.stocedom.tjv.semestral.service;
+
+import cz.cvut.fit.stocedom.tjv.semestral.entities.MainEntity;
+import cz.cvut.fit.stocedom.tjv.semestral.repository.CrudRepository;
+
+import java.util.Optional;
+
+public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements CrudService<T, ID>
+{
+   @Override
+   public T create( T e )
+   {
+      if( getRepository().existsById( e.getId() ) )
+      {
+         throw new IllegalArgumentException();
+      }
+
+      return getRepository().save( e );
+   }
+
+   @Override
+   public Optional<T> readById( ID id )
+   {
+      return null;
+      //return getRepository().findById( id );
+   }
+
+   @Override
+   public Iterable<T> readAll()
+   {
+      return getRepository().findAll();
+   }
+
+   @Override
+   public void update( ID id, T e )
+   {
+      // getRepository().update( id, e )
+   }
+
+   @Override
+   public void deleteById( ID id )
+   {
+      getRepository().deleteById( id );
+   }
+
+   protected abstract CrudRepository<T, ID> getRepository();
+}
