@@ -10,7 +10,7 @@ public interface CrudService<T, ID>
 
    Iterable<T> readAll();
 
-   void update( ID id, T e );
+   //void update( ID id, T e );
 
    void deleteById( ID id );
 }

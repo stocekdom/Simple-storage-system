@@ -3,19 +3,21 @@ package cz.cvut.fit.stocedom.tjv.semestral.service;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.User;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.CrudRepository;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.UserRepository;
+import org.springframework.stereotype.Service;
 
+@Service
 public class UserServiceImpl extends CrudServiceImpl<User,String> implements UserService
 {
-   private UserRepository userDatabase;
+   private UserRepository userRepository;
 
-   public UserServiceImpl( UserRepository otherUserDatabase )
+   public UserServiceImpl( UserRepository userRepository )
    {
-      this.userDatabase = otherUserDatabase;
+      this.userRepository = userRepository;
    }
 
    @Override
    protected CrudRepository<User, String> getRepository()
    {
-      return userDatabase;
+      return userRepository;
    }
 }

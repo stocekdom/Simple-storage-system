@@ -12,7 +12,7 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
    {
       if( getRepository().existsById( e.getId() ) )
       {
-         throw new IllegalArgumentException();
+         throw new IllegalArgumentException( "Entity with ID: " + e.getId() + " already exists!" );
       }
 
       return getRepository().save( e );
@@ -21,8 +21,7 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
    @Override
    public Optional<T> readById( ID id )
    {
-      return null;
-      //return getRepository().findById( id );
+      return getRepository().findById( id );
    }
 
    @Override
@@ -30,13 +29,13 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
    {
       return getRepository().findAll();
    }
-
+/*
    @Override
    public void update( ID id, T e )
    {
-      // getRepository().update( id, e )
+       getRepository().update( id, e )
    }
-
+*/
    @Override
    public void deleteById( ID id )
    {
