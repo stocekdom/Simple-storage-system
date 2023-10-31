@@ -16,12 +16,45 @@ public class User implements MainEntity<String>
    private LocalDate dateOfBirth;
    private String userEmail;
    private String phoneNumber;
-   @OneToMany(mappedBy = "orderedByUser")
+   @OneToMany( mappedBy = "orderedByUser" )
    private Collection<Order> orderedProducts;
-   private int wage;
+   private Integer wage;
    //private Role userRole;
    //private Collection<Product> addedProducts;
    //private Collection<Category> addedCategories;
+
+   public User()
+   {
+   }
+
+   public User( String username, String firstName, String lastName, LocalDate dateOfBirth )
+   {
+      this.username = username;
+      this.firstName = firstName;
+      this.lastName = lastName;
+      this.dateOfBirth = dateOfBirth;
+   }
+
+   @Override
+   public String toString()
+   {
+      StringBuilder message = new StringBuilder( "User: " ).append( username ).append( ", Firstname: " )
+            .append( firstName ).append( ", Surname: " ).append( lastName ).append( ", D.O.B: " ).append( dateOfBirth );
+
+      if( wage != null )
+      {
+         message.append( ", Wage: " ).append( wage );
+      }
+      if( phoneNumber != null )
+      {
+         message.append( ", Phone: " ).append( phoneNumber );
+      }
+      if( userEmail != null )
+      {
+         message.append( ", Email: " ).append( userEmail );
+      }
+      return message.toString();
+   }
 
    @Override
    public String getId()
