@@ -18,6 +18,31 @@ public class OrderUP implements MainEntity<Long>
    @ManyToOne
    private Product orderedProduct;
 
+   public OrderUP()
+   {
+   }
+
+   //                                                        TODO check if the user is in a database
+   //                                                                        ↓
+   public OrderUP( Long orderId, LocalDateTime timeOfOrder, int amount,
+                   User orderedByUser/*, Product orderedProduct */ )
+   {
+      this.orderId = orderId;
+      this.timeOfOrder = timeOfOrder;
+      this.amount = amount;
+      this.orderedByUser = orderedByUser;
+      //this.orderedProduct = orderedProduct;
+   }
+
+   @Override
+   public String toString()
+   {
+      StringBuilder message = new StringBuilder( "Order: " ).append( orderId ).append( ", Time: " )
+            .append( timeOfOrder ).append( ", Amount: " ).append( amount )
+            .append( ", By user: " ).append( orderedByUser.getUsername() );
+      return message.toString();
+   }
+
    @Override
    public Long getId()
    {
