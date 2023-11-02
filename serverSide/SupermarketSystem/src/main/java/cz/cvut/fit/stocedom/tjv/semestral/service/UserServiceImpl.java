@@ -7,7 +7,7 @@ import cz.cvut.fit.stocedom.tjv.semestral.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserServiceImpl extends CrudServiceImpl<User,String> implements UserService
+public class UserServiceImpl extends CrudServiceImpl<User, String> implements UserService
 {
    private UserRepository userRepository;
    private OrderUPRepository orderUPRepository;

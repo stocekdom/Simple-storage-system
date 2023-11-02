@@ -1,6 +1,7 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
 import jakarta.persistence.*;
+
 import java.util.Collection;
 import java.util.Objects;
 
