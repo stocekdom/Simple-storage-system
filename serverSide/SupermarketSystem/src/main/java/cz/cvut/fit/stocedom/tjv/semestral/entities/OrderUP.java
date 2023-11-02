@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
-public class Order implements MainEntity<Long>
+public class OrderUP implements MainEntity<Long>
 {
    @Id
    @GeneratedValue
@@ -26,7 +26,7 @@ public class Order implements MainEntity<Long>
 
    public boolean equals( Object obj )
    {
-      if( obj instanceof Order o )
+      if( obj instanceof OrderUP o )
       {
          return Objects.equals( orderId, o.orderId );
       }

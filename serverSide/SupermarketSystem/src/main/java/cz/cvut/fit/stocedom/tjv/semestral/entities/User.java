@@ -17,7 +17,7 @@ public class User implements MainEntity<String>
    private String userEmail;
    private String phoneNumber;
    @OneToMany( mappedBy = "orderedByUser" )
-   private Collection<Order> orderedProducts;
+   private Collection<OrderUP> orderedProducts;
    private Integer wage;
    //private Role userRole;
    //private Collection<Product> addedProducts;
@@ -141,12 +141,12 @@ public class User implements MainEntity<String>
       this.phoneNumber = phoneNumber;
    }
 
-   public Collection<Order> getOrderedProducts()
+   public Collection<OrderUP> getOrderedProducts()
    {
       return orderedProducts;
    }
 
-   public void setOrderedProducts( Collection<Order> orderedProducts )
+   public void setOrderedProducts( Collection<OrderUP> orderedProducts )
    {
       this.orderedProducts = orderedProducts;
    }

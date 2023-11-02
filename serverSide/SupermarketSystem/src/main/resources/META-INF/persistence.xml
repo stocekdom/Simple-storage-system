@@ -1,8 +1,8 @@
 <persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence" version="2.1">
     <persistence-unit name="H2sn">
         <class>cz.cvut.fit.stocedom.tjv.semestral.entities.User</class>
-        <class>cz.cvut.fit.stocedom.tjv.semestral.entities.Order</class>
         <class>cz.cvut.fit.stocedom.tjv.semestral.entities.Product</class>
+        <class>cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP</class>
         <class>cz.cvut.fit.stocedom.tjv.semestral.entities.Category</class>
         <properties>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:sn;DB_CLOSE_DELAY=-1"/>

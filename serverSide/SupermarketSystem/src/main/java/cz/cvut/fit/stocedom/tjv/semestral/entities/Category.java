@@ -4,8 +4,10 @@ import jakarta.persistence.*;
 import java.util.Collection;
 import java.util.Objects;
 
+@Entity
 public class Category implements MainEntity<String>
 {
+   @Id
    private String categoryName;
    private String description;
    @ManyToMany( mappedBy = "productCategories" )

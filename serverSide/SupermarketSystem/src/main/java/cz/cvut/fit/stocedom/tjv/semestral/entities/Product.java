@@ -4,15 +4,18 @@ import jakarta.persistence.*;
 import java.util.Collection;
 import java.util.Objects;
 
+@Entity
 public class Product implements MainEntity<Long>
 {
+   @Id
+   @GeneratedValue
    private Long productId;
    private double pricePerUnitType;
    private String unitType;
    @ManyToMany
    private Collection<Category> productCategories;
    @OneToMany( mappedBy = "orderedProduct" )
-   private Collection<Order> ordersForProduct;
+   private Collection<OrderUP> ordersForProduct;
 
    @Override
    public Long getId()
@@ -79,12 +82,12 @@ public class Product implements MainEntity<Long>
       this.productCategories = productCategories;
    }
 
-   public Collection<Order> getOrdersForProduct()
+   public Collection<OrderUP> getOrdersForProduct()
    {
       return ordersForProduct;
    }
 
-   public void setOrdersForProduct( Collection<Order> ordersForProduct )
+   public void setOrdersForProduct( Collection<OrderUP> ordersForProduct )
    {
       this.ordersForProduct = ordersForProduct;
    }
