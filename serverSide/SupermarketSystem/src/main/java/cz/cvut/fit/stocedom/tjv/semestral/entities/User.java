@@ -7,6 +7,7 @@ import java.util.Collection;
 import java.util.Objects;
 
 @Entity
+@Table(name = "userdata")
 public class User implements MainEntity<String>
 {
    @Id
@@ -17,7 +18,7 @@ public class User implements MainEntity<String>
    private String userEmail;
    private String phoneNumber;
    @OneToMany( mappedBy = "orderedByUser" )
-   private Collection<OrderUP> orderedProducts;
+   private Collection<OrderUP> createdOrders;
    private Integer wage;
    //private Role userRole;
    //private Collection<Product> addedProducts;
@@ -141,14 +142,14 @@ public class User implements MainEntity<String>
       this.phoneNumber = phoneNumber;
    }
 
-   public Collection<OrderUP> getOrderedProducts()
+   public Collection<OrderUP> getCreatedOrders()
    {
-      return orderedProducts;
+      return createdOrders;
    }
 
-   public void setOrderedProducts( Collection<OrderUP> orderedProducts )
+   public void setCreatedOrders( Collection<OrderUP> createdOrders )
    {
-      this.orderedProducts = orderedProducts;
+      this.createdOrders = createdOrders;
    }
 
    public int getWage()

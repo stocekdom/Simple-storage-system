@@ -1,12 +1,12 @@
 package cz.cvut.fit.stocedom.tjv.semestral.service;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP;
-import cz.cvut.fit.stocedom.tjv.semestral.repository.CrudRepository;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.OrderUPRepository;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.UserRepository;
+import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import java.util.Collection;
 
 @Service
 public class OrderUPServiceImpl extends CrudServiceImpl<OrderUP, Long> implements OrderUPService
@@ -28,7 +28,7 @@ public class OrderUPServiceImpl extends CrudServiceImpl<OrderUP, Long> implement
 
 
    @Override
-   public ArrayList<OrderUP> ordersByUser( String username )
+   public Collection<OrderUP> ordersByUser( String username )
    {
       if( username == null )
       {

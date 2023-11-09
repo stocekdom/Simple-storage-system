@@ -1,7 +1,7 @@
 package cz.cvut.fit.stocedom.tjv.semestral.service;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.MainEntity;
-import cz.cvut.fit.stocedom.tjv.semestral.repository.CrudRepository;
+import org.springframework.data.repository.CrudRepository;
 
 import java.util.Optional;
 

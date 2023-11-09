@@ -15,8 +15,8 @@ public class OrderUP implements MainEntity<Long>
    private int amount;
    @ManyToOne
    private User orderedByUser;
-   @ManyToOne
-   private Product orderedProduct;
+   //@ManyToOne
+   //private Product orderedProduct;
 
    public OrderUP()
    {
@@ -106,7 +106,7 @@ public class OrderUP implements MainEntity<Long>
    {
       this.orderedByUser = orderedByUser;
    }
-
+/*
    public Product getOrderedProduct()
    {
       return orderedProduct;
@@ -116,4 +116,5 @@ public class OrderUP implements MainEntity<Long>
    {
       this.orderedProduct = orderedProduct;
    }
+   */
 }

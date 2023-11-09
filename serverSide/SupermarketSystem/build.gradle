@@ -1,5 +1,7 @@
 plugins {
-    id 'java'
+	id 'java'
+	id 'org.springframework.boot' version '3.1.5'
+	id 'io.spring.dependency-management' version '1.1.3'
 }
 
 group = 'cz.cvut.fit.stocedom.tjv.semestral'
@@ -13,9 +15,7 @@ repositories {
 }
 
 dependencies {
-    implementation group: 'org.springframework', name: 'spring-core', version: '6.0.13'
-    implementation group: 'org.springframework', name: 'spring-context', version: '6.0.13'
-    implementation group: 'org.hibernate', name: 'hibernate-core', version: '6.3.1.Final'
-    implementation group: 'org.springframework.data', name: 'spring-data-jpa', version: '3.1.5'
-    runtimeOnly    group: 'com.h2database', name: 'h2', version: '2.2.224'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.postgresql:postgresql'
 }
