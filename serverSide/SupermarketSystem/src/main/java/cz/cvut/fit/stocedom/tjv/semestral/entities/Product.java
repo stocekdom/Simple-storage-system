@@ -6,22 +6,45 @@ import java.util.Collection;
 import java.util.Objects;
 
 @Entity
-public class Product implements MainEntity<Long>
+public class Product implements MainEntity<String>
 {
    @Id
-   @GeneratedValue
-   private Long productId;
+   private String productName;
    private double pricePerUnitType;
+   private String currency;
+   // TODO replace type with enum
    private String unitType;
-   @ManyToMany
-   private Collection<Category> productCategories;
+   //@ManyToMany
+   //private Collection<Category> productCategories;
    @OneToMany( mappedBy = "orderedProduct" )
    private Collection<OrderUP> ordersForProduct;
 
-   @Override
-   public Long getId()
+   public Product()
    {
-      return productId;
+
+   }
+
+   public Product( String productName, double pricePerUnitType, String currency, String unitType )
+   {
+      this.productName = productName;
+      this.pricePerUnitType = pricePerUnitType;
+      this.currency = currency;
+      this.unitType = unitType;
+   }
+
+   @Override
+   public String getId()
+   {
+      return productName;
+   }
+
+   @Override
+   public String toString()
+   {
+      StringBuilder message = new StringBuilder( "Product: " ).append( productName ).append( ", Price: " )
+            .append( pricePerUnitType ).append( currency ).append( "/ " ).append( unitType );
+
+      return message.toString();
    }
 
    @Override
@@ -29,7 +52,7 @@ public class Product implements MainEntity<Long>
    {
       if( obj instanceof Product p )
       {
-         return Objects.equals( productId, p.productId );
+         return Objects.equals( productName, p.productName );
       }
       else
       {
@@ -40,17 +63,17 @@ public class Product implements MainEntity<Long>
    @Override
    public int hashCode()
    {
-      return productId == null ? 0 : productId.hashCode();
+      return productName == null ? 0 : productName.hashCode();
    }
 
-   public Long getProductId()
+   public String getProductName()
    {
-      return productId;
+      return productName;
    }
 
-   public void setProductId( Long productId )
+   public void setProductName( String productName )
    {
-      this.productId = productId;
+      this.productName = productName;
    }
 
    public double getPricePerUnitType()
@@ -63,6 +86,16 @@ public class Product implements MainEntity<Long>
       this.pricePerUnitType = pricePerUnitType;
    }
 
+   public String getCurrency()
+   {
+      return currency;
+   }
+
+   public void setCurrency( String currency )
+   {
+      this.currency = currency;
+   }
+
    public String getUnitType()
    {
       return unitType;
@@ -73,16 +106,17 @@ public class Product implements MainEntity<Long>
       this.unitType = unitType;
    }
 
-   public Collection<Category> getProductCategories()
-   {
-      return productCategories;
-   }
+   /*
+      public Collection<Category> getProductCategories()
+      {
+         return productCategories;
+      }
 
-   public void setProductCategories( Collection<Category> productCategories )
-   {
-      this.productCategories = productCategories;
-   }
-
+      public void setProductCategories( Collection<Category> productCategories )
+      {
+         this.productCategories = productCategories;
+      }
+   */
    public Collection<OrderUP> getOrdersForProduct()
    {
       return ordersForProduct;

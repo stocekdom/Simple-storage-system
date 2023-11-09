@@ -36,7 +36,7 @@ public class OrderUPServiceImpl extends CrudServiceImpl<OrderUP, Long> implement
       }
       else
       {
-         return orderUPRepository.findOrdersByUser( username );
+         return orderUPRepository.findOrdersByOrderedByUser_Username( username );
       }
    }
 }
