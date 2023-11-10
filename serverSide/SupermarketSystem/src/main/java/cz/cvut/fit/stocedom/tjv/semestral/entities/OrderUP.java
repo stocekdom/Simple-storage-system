@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
+import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -11,11 +12,13 @@ public class OrderUP implements MainEntity<Long>
    @Id
    @GeneratedValue( strategy = GenerationType.AUTO )
    private Long orderId;
+   @Column( nullable = false )
    private LocalDateTime timeOfOrder;
-   private int amount;
-   @ManyToOne
+   @Column( nullable = false )
+   private Integer amount;
+   @ManyToOne( optional = false )
    private User orderedByUser;
-   @ManyToOne
+   @ManyToOne( optional = false )
    private Product orderedProduct;
 
    public OrderUP()
@@ -31,7 +34,7 @@ public class OrderUP implements MainEntity<Long>
       this.timeOfOrder = timeOfOrder;
       this.amount = amount;
       this.orderedByUser = orderedByUser;
-      //this.orderedProduct = orderedProduct;
+      this.orderedProduct = orderedProduct;
    }
 
    @Override
@@ -47,6 +50,16 @@ public class OrderUP implements MainEntity<Long>
    public Long getId()
    {
       return orderId;
+   }
+
+   @Override
+   public void validate() throws NullArgumentEntered
+   {
+      if( timeOfOrder == null || amount == null || orderedByUser == null || orderedProduct == null )
+      {
+         throw new NullArgumentEntered( "Null argument when creating order (" + timeOfOrder.toString() + ", "
+               + amount + "\n Buyer: " + orderedByUser + "\n Product: " + orderedProduct + ")" );
+      }
    }
 
    public boolean equals( Object obj )
@@ -87,7 +100,7 @@ public class OrderUP implements MainEntity<Long>
       this.timeOfOrder = timeOfOrder;
    }
 
-   public int getAmount()
+   public Integer getAmount()
    {
       return amount;
    }

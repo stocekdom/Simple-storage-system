@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
+import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
 import java.util.Collection;
@@ -9,10 +10,14 @@ import java.util.Objects;
 public class Product implements MainEntity<String>
 {
    @Id
+   @Column( nullable = false )
    private String productName;
-   private double pricePerUnitType;
+   @Column( nullable = false )
+   private Double pricePerUnitType;
+   @Column( nullable = false )
    private String currency;
    // TODO replace type with enum
+   @Column( nullable = false )
    private String unitType;
    //@ManyToMany
    //private Collection<Category> productCategories;
@@ -21,7 +26,6 @@ public class Product implements MainEntity<String>
 
    public Product()
    {
-
    }
 
    public Product( String productName, double pricePerUnitType, String currency, String unitType )
@@ -36,6 +40,16 @@ public class Product implements MainEntity<String>
    public String getId()
    {
       return productName;
+   }
+
+   @Override
+   public void validate() throws NullArgumentEntered
+   {
+      if( productName == null || pricePerUnitType == null || currency == null || unitType == null )
+      {
+         throw new NullArgumentEntered( "Null argument when creating product (" + productName + ", "
+               + pricePerUnitType + ", " + currency + ", " + unitType + ")" );
+      }
    }
 
    @Override
@@ -76,7 +90,7 @@ public class Product implements MainEntity<String>
       this.productName = productName;
    }
 
-   public double getPricePerUnitType()
+   public Double getPricePerUnitType()
    {
       return pricePerUnitType;
    }

@@ -2,9 +2,10 @@ package cz.cvut.fit.stocedom.tjv.semestral;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.User;
+import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import cz.cvut.fit.stocedom.tjv.semestral.service.OrderUPService;
-import cz.cvut.fit.stocedom.tjv.semestral.service.UserService;
 import cz.cvut.fit.stocedom.tjv.semestral.service.ProductService;
+import cz.cvut.fit.stocedom.tjv.semestral.service.UserService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -28,11 +29,27 @@ public class Main
       return args->{
          System.out.println( "Starting program!\n" );
 
+         //null user
+         User u3 = new User();
+         u3.setUsername( "blbyuser" );
+         u3.setFirstName( "Jirka" );
          // create users
-         User u1 = new User( "bendo", "Ben", "Dover", LocalDate.of( 2000, 1, 1 ) );
+         User u1 = new User( "bendo", "Ben", "Dover", LocalDate.of( 1969, 2, 4 ) );
          u1.setWage( 2000 );
          u1.setUserEmail( "bendover@gmail.com" );
          User u2 = new User( "stocedom", "Dominik", "Stocek", LocalDate.of( 2002, 10, 31 ) );
+
+         try
+         {
+            userService.create( u1 );
+            userService.create( u2 );
+            userService.create( u3 );
+         }
+         catch( NullArgumentEntered e )
+         {
+            System.out.println( e.getMessage() );
+         }
+
          //userService.create( u1 );
          //userService.create( u2 );
 
@@ -44,8 +61,8 @@ public class Main
 
          Product p1 = new Product( "Banana", 15, "Kc", "kg" );
          Product p2 = new Product( "Yogurt", 30, "Kc", "ks" );
-         //productService.create( p1 );
-         //productService.create( p2 );
+         productService.create( p1 );
+         productService.create( p2 );
 
          Optional<Product> prod1 = productService.readById( "Banana" );
          Optional<Product> prod2 = productService.readById( "Yogurt" );

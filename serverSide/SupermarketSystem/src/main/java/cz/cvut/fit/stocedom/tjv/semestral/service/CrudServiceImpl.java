@@ -8,12 +8,14 @@ import java.util.Optional;
 public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements CrudService<T, ID>
 {
    @Override
-   public T create( T e )
+   public T create( T e ) throws NullArgumentEntered, IllegalArgumentException
    {
       if( getRepository().existsById( e.getId() ) )
       {
          throw new IllegalArgumentException( "Entity with ID: " + e.getId() + " already exists!" );
       }
+
+      e.validate();
 
       return getRepository().save( e );
    }

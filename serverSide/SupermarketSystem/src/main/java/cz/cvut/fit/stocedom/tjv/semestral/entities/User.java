@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
+import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -7,13 +8,17 @@ import java.util.Collection;
 import java.util.Objects;
 
 @Entity
-@Table(name = "userdata")
+@Table( name = "userdata" )
 public class User implements MainEntity<String>
 {
    @Id
+   @Column( nullable = false )
    private String username;
+   @Column( nullable = false )
    private String firstName;
+   @Column( nullable = false )
    private String lastName;
+   @Column( nullable = false )
    private LocalDate dateOfBirth;
    private String userEmail;
    private String phoneNumber;
@@ -61,6 +66,16 @@ public class User implements MainEntity<String>
    public String getId()
    {
       return username;
+   }
+
+   @Override
+   public void validate() throws NullArgumentEntered
+   {
+      if( username == null || firstName == null || lastName == null || dateOfBirth == null )
+      {
+         throw new NullArgumentEntered( "Null argument when creating user (" + username + ", "
+               + firstName + ", " + lastName + ", " + dateOfBirth + ")" );
+      }
    }
 
    @Override
