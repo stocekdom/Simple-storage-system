@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
+import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -8,14 +9,17 @@ import java.util.Objects;
 @Entity
 public class OrderUP implements MainEntity<Long>
 {
+   //@GeneratedValue(strategy = GenerationType.IDENTITY)
    @Id
-   @GeneratedValue
+   @GeneratedValue( strategy = GenerationType.AUTO )
    private Long orderId;
+   @Column( nullable = false )
    private LocalDateTime timeOfOrder;
-   private int amount;
-   @ManyToOne
+   @Column( nullable = false )
+   private Integer amount;
+   @ManyToOne( optional = false )
    private User orderedByUser;
-   @ManyToOne
+   @ManyToOne( optional = false )
    private Product orderedProduct;
 
    public OrderUP()
@@ -24,29 +28,37 @@ public class OrderUP implements MainEntity<Long>
 
    //                                                        TODO check if the user is in a database
    //                                                                        ↓
-   public OrderUP( Long orderId, LocalDateTime timeOfOrder, int amount,
-                   User orderedByUser/*, Product orderedProduct */ )
+   public OrderUP( LocalDateTime timeOfOrder, Integer amount, User orderedByUser, Product orderedProduct )
    {
-      this.orderId = orderId;
       this.timeOfOrder = timeOfOrder;
       this.amount = amount;
       this.orderedByUser = orderedByUser;
-      //this.orderedProduct = orderedProduct;
-   }
-
-   @Override
-   public String toString()
-   {
-      StringBuilder message = new StringBuilder( "Order: " ).append( orderId ).append( ", Time: " )
-            .append( timeOfOrder ).append( ", Amount: " ).append( amount )
-            .append( ", By user: " ).append( orderedByUser.getUsername() );
-      return message.toString();
+      this.orderedProduct = orderedProduct;
    }
 
    @Override
    public Long getId()
    {
       return orderId;
+   }
+
+   @Override
+   public void validate() throws NullArgumentEntered
+   {
+      if( timeOfOrder == null || amount == null || orderedByUser == null || orderedProduct == null )
+      {
+         throw new NullArgumentEntered( "Null argument when creating order (" + timeOfOrder + ", "
+               + amount + "\n Buyer: " + orderedByUser + "\n Product: " + orderedProduct + ")" );
+      }
+   }
+
+   @Override
+   public String toString()
+   {
+      StringBuilder message = new StringBuilder( "Order: " ).append( orderId ).append( ", Time: " )
+            .append( timeOfOrder ).append( ", For: " ).append( orderedProduct.getId() ).append( ", Amount: " )
+            .append( amount ).append( ", By user: " ).append( orderedByUser.getId() );
+      return message.toString();
    }
 
    public boolean equals( Object obj )
@@ -87,7 +99,7 @@ public class OrderUP implements MainEntity<Long>
       this.timeOfOrder = timeOfOrder;
    }
 
-   public int getAmount()
+   public Integer getAmount()
    {
       return amount;
    }

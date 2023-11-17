@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
+import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -7,17 +8,22 @@ import java.util.Collection;
 import java.util.Objects;
 
 @Entity
+@Table( name = "userdata" )
 public class User implements MainEntity<String>
 {
    @Id
+   @Column( nullable = false )
    private String username;
+   @Column( nullable = false )
    private String firstName;
+   @Column( nullable = false )
    private String lastName;
+   @Column( nullable = false )
    private LocalDate dateOfBirth;
    private String userEmail;
    private String phoneNumber;
    @OneToMany( mappedBy = "orderedByUser" )
-   private Collection<OrderUP> orderedProducts;
+   private Collection<OrderUP> createdOrders;
    private Integer wage;
    //private Role userRole;
    //private Collection<Product> addedProducts;
@@ -27,6 +33,7 @@ public class User implements MainEntity<String>
    {
    }
 
+   // TODO add default values for nullable attributes
    public User( String username, String firstName, String lastName, LocalDate dateOfBirth )
    {
       this.username = username;
@@ -60,6 +67,16 @@ public class User implements MainEntity<String>
    public String getId()
    {
       return username;
+   }
+
+   @Override
+   public void validate() throws NullArgumentEntered
+   {
+      if( username == null || firstName == null || lastName == null || dateOfBirth == null )
+      {
+         throw new NullArgumentEntered( "Null argument when creating user (" + username + ", "
+               + firstName + ", " + lastName + ", " + dateOfBirth + ")" );
+      }
    }
 
    @Override
@@ -141,14 +158,14 @@ public class User implements MainEntity<String>
       this.phoneNumber = phoneNumber;
    }
 
-   public Collection<OrderUP> getOrderedProducts()
+   public Collection<OrderUP> getCreatedOrders()
    {
-      return orderedProducts;
+      return createdOrders;
    }
 
-   public void setOrderedProducts( Collection<OrderUP> orderedProducts )
+   public void setCreatedOrders( Collection<OrderUP> createdOrders )
    {
-      this.orderedProducts = orderedProducts;
+      this.createdOrders = createdOrders;
    }
 
    public int getWage()

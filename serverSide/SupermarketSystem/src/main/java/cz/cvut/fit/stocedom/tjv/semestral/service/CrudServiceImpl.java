@@ -1,15 +1,19 @@
 package cz.cvut.fit.stocedom.tjv.semestral.service;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.MainEntity;
-import cz.cvut.fit.stocedom.tjv.semestral.repository.CrudRepository;
+import org.springframework.data.repository.CrudRepository;
 
 import java.util.Optional;
 
 public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements CrudService<T, ID>
 {
+   //TODO fix for entities with generated id
    @Override
-   public T create( T e )
+   public T create( T e ) throws NullArgumentEntered, IllegalArgumentException
    {
+      // TODO create a separate method for order which has no duplicate id. no check needed (ask at school)
+      e.validate();
+
       if( getRepository().existsById( e.getId() ) )
       {
          throw new IllegalArgumentException( "Entity with ID: " + e.getId() + " already exists!" );
