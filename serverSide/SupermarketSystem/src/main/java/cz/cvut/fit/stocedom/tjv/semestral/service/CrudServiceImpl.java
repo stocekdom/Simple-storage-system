@@ -7,15 +7,17 @@ import java.util.Optional;
 
 public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements CrudService<T, ID>
 {
+   //TODO fix for entities with generated id
    @Override
    public T create( T e ) throws NullArgumentEntered, IllegalArgumentException
    {
+      // TODO create a separate method for order which has no duplicate id. no check needed (ask at school)
+      e.validate();
+
       if( getRepository().existsById( e.getId() ) )
       {
          throw new IllegalArgumentException( "Entity with ID: " + e.getId() + " already exists!" );
       }
-
-      e.validate();
 
       return getRepository().save( e );
    }

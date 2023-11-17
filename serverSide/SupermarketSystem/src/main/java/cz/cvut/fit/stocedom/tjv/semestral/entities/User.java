@@ -33,6 +33,7 @@ public class User implements MainEntity<String>
    {
    }
 
+   // TODO add default values for nullable attributes
    public User( String username, String firstName, String lastName, LocalDate dateOfBirth )
    {
       this.username = username;

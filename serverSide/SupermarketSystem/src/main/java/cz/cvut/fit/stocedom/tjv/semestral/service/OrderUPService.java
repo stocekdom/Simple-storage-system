@@ -6,5 +6,5 @@ import java.util.Collection;
 
 public interface OrderUPService extends CrudService<OrderUP, Long>
 {
-   Collection<OrderUP> ordersByUser( String username );
+   Collection<OrderUP> readOrdersByUser( String username );
 }

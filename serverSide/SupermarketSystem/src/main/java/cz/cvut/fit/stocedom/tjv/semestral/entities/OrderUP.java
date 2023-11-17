@@ -9,6 +9,7 @@ import java.util.Objects;
 @Entity
 public class OrderUP implements MainEntity<Long>
 {
+   //@GeneratedValue(strategy = GenerationType.IDENTITY)
    @Id
    @GeneratedValue( strategy = GenerationType.AUTO )
    private Long orderId;
@@ -27,23 +28,12 @@ public class OrderUP implements MainEntity<Long>
 
    //                                                        TODO check if the user is in a database
    //                                                                        ↓
-   public OrderUP( Long orderId, LocalDateTime timeOfOrder, int amount,
-                   User orderedByUser/*, Product orderedProduct */ )
+   public OrderUP( LocalDateTime timeOfOrder, Integer amount, User orderedByUser, Product orderedProduct )
    {
-      this.orderId = orderId;
       this.timeOfOrder = timeOfOrder;
       this.amount = amount;
       this.orderedByUser = orderedByUser;
       this.orderedProduct = orderedProduct;
-   }
-
-   @Override
-   public String toString()
-   {
-      StringBuilder message = new StringBuilder( "Order: " ).append( orderId ).append( ", Time: " )
-            .append( timeOfOrder ).append( ", Amount: " ).append( amount )
-            .append( ", By user: " ).append( orderedByUser.getUsername() );
-      return message.toString();
    }
 
    @Override
@@ -57,9 +47,18 @@ public class OrderUP implements MainEntity<Long>
    {
       if( timeOfOrder == null || amount == null || orderedByUser == null || orderedProduct == null )
       {
-         throw new NullArgumentEntered( "Null argument when creating order (" + timeOfOrder.toString() + ", "
+         throw new NullArgumentEntered( "Null argument when creating order (" + timeOfOrder + ", "
                + amount + "\n Buyer: " + orderedByUser + "\n Product: " + orderedProduct + ")" );
       }
+   }
+
+   @Override
+   public String toString()
+   {
+      StringBuilder message = new StringBuilder( "Order: " ).append( orderId ).append( ", Time: " )
+            .append( timeOfOrder ).append( ", For: " ).append( orderedProduct.getId() ).append( ", Amount: " )
+            .append( amount ).append( ", By user: " ).append( orderedByUser.getId() );
+      return message.toString();
    }
 
    public boolean equals( Object obj )

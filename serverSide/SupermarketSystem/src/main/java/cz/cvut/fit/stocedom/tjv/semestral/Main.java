@@ -1,11 +1,9 @@
 package cz.cvut.fit.stocedom.tjv.semestral;
 
+import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.User;
-import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
-import cz.cvut.fit.stocedom.tjv.semestral.service.OrderUPService;
-import cz.cvut.fit.stocedom.tjv.semestral.service.ProductService;
-import cz.cvut.fit.stocedom.tjv.semestral.service.UserService;
+import cz.cvut.fit.stocedom.tjv.semestral.service.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -24,10 +22,11 @@ public class Main
    }
 
    @Bean
-   public CommandLineRunner run( UserService userService, OrderUPService orderUPService, ProductService productService )
+   public CommandLineRunner run( UserService userService, OrderUPService orderUPService, ProductService productService,
+                                 CategoryService categoryService )
    {
       return args->{
-         System.out.println( "Starting program!\n" );
+         System.out.println( "Starting basic testing!\n" );
 
          //null user
          User u3 = new User();
@@ -50,9 +49,6 @@ public class Main
             System.out.println( e.getMessage() );
          }
 
-         //userService.create( u1 );
-         //userService.create( u2 );
-
          // check users
          Optional<User> user1 = userService.readById( "stocedom" );
          Optional<User> user2 = userService.readById( "bendo" );
@@ -69,19 +65,39 @@ public class Main
          System.out.println( ( prod1.isEmpty() ? "Prod1 not in the database!" : prod1.get() ) );
          System.out.println( ( prod2.isEmpty() ? "Prod2 not in the database!" : prod2.get() ) );
 
-/*
+         Category c1 = new Category( "Milk product" );
+         Category c2 = new Category( "Fruit" );
+         c2.setDescription( "Product categorized as fruits" );
+
+         categoryService.create( c1 );
+         categoryService.create( c2 );
+
+         Optional<Category> cat1 = categoryService.readById( "Milk product" );
+         Optional<Category> cat2 = categoryService.readById( "Fruit" );
+
+         System.out.println( ( cat1.isEmpty() ? "Cat1 not in the database!" : cat1.get() ) );
+         System.out.println( ( cat2.isEmpty() ? "Cat2 not in the database!" : cat2.get() ) );
+         /*
          // Create orders
-         OrderUP or1 = new OrderUP( 1L, LocalDateTime.now(), 1, user1.get() );
-         OrderUP or2 = new OrderUP( 2L, LocalDateTime.now(), 14, user1.get() );
-         OrderUP or3 = new OrderUP( 3L, LocalDateTime.now(), 13, user2.get() );
+         OrderUP o1 = new OrderUP( LocalDateTime.now(), 1, user1.get(), prod1.get() );
+         OrderUP o2 = new OrderUP( LocalDateTime.now(), 14, user1.get(), prod2.get() );
+         OrderUP o3 = new OrderUP( LocalDateTime.now(), 13, user2.get(), prod1.get() );
 
-         orderUPService.create( or1 );
-         orderUPService.create( or2 );
-         orderUPService.create( or3 );
+         orderUPService.create( o1 );
+         orderUPService.create( o2 );
+         orderUPService.create( o3 );
 
-         var res = orderUPService.ordersByUser( "stocedom" );
+         Optional<OrderUP> ord1 = orderUPService.readById( 1L );
+         Optional<OrderUP> ord2 = orderUPService.readById( 2L );
+         Optional<OrderUP> ord3 = orderUPService.readById( 3L );
+
+         System.out.println( ( ord1.isEmpty() ? "Order1 not in the database!" : ord1.get() ) );
+         System.out.println( ( ord2.isEmpty() ? "Order2 not in the database!" : ord2.get() ) );
+         System.out.println( ( ord3.isEmpty() ? "Order3 not in the database!" : ord3.get() ) );
+
+         var res = orderUPService.readOrdersByUser( "stocedom" );
          System.out.println( res.size() == 2 ? res : "Number of orders by stocedom doesn't match" );
-  */
+         */
       };
    }
 }
