@@ -10,5 +10,4 @@ import java.util.Collection;
 public interface OrderUPRepository extends CrudRepository<OrderUP, Long>
 {
    Collection<OrderUP> findByOrderedByUserUsername( String username );
-   //Collection<OrderUP> findOrdersByOrderedByUser_Username( String username );
 }
