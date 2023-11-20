@@ -4,9 +4,12 @@ import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.CategoryRepository;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.ProductRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.Optional;
 
 @Service
@@ -21,6 +24,8 @@ public class ProductServiceImpl extends CrudServiceImpl<Product, String> impleme
       this.categoryRepository = categoryRepository;
    }
 
+   // TODO ask if transactional is better than method in repo
+   @Transactional
    public void addToCategory( String product, String category ) throws IllegalArgumentException
    {
       Optional<Product> optProduct = productRepository.findById( product );
@@ -51,6 +56,27 @@ public class ProductServiceImpl extends CrudServiceImpl<Product, String> impleme
       productRepository.save( realProduct );
       categoryRepository.save( realCategory );
 
+   }
+
+   @Transactional
+   public Collection<String> readAllCategories( String product )
+   {
+      Optional<Product> optProduct = productRepository.findById( product );
+
+      if( optProduct.isEmpty() )
+      {
+         throw new IllegalArgumentException( "Product " + product + " is not in the database" );
+      }
+
+      Collection<String> result = new HashSet<>();
+      Collection<Category> source = optProduct.get().getProductCategories();
+
+      for( Category category : source )
+      {
+         result.add( category.getId() );
+      }
+
+      return result;
    }
 
    @Override

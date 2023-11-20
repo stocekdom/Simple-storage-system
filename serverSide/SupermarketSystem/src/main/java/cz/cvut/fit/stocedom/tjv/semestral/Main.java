@@ -67,16 +67,25 @@ public class Main
 
          Category c1 = new Category( "Milk product" );
          Category c2 = new Category( "Fruit" );
+         Category c3 = new Category( "Fruit from Africa" );
          c2.setDescription( "Product categorized as fruits" );
 
          categoryService.create( c1 );
          categoryService.create( c2 );
+         categoryService.create( c3 );
 
          Optional<Category> cat1 = categoryService.readById( "Milk product" );
          Optional<Category> cat2 = categoryService.readById( "Fruit" );
+         Optional<Category> cat3 = categoryService.readById( "Fruit from Africa" );
 
          System.out.println( ( cat1.isEmpty() ? "Cat1 not in the database!" : cat1.get() ) );
          System.out.println( ( cat2.isEmpty() ? "Cat2 not in the database!" : cat2.get() ) );
+         System.out.println( ( cat2.isEmpty() ? "Cat3 not in the database!" : cat3.get() ) );
+
+         productService.addToCategory( "Banana", "Fruit" );
+         productService.addToCategory( "Banana", "Fruit from Africa" );
+
+         System.out.println( "Product: Banana is in categories: " + productService.readAllCategories( "Banana" ) );
          /*
          // Create orders
          OrderUP o1 = new OrderUP( LocalDateTime.now(), 1, user1.get(), prod1.get() );
