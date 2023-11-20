@@ -9,9 +9,8 @@ import java.util.Objects;
 @Entity
 public class OrderUP implements MainEntity<Long>
 {
-   //@GeneratedValue(strategy = GenerationType.IDENTITY)
    @Id
-   @GeneratedValue( strategy = GenerationType.AUTO )
+   @GeneratedValue( strategy = GenerationType.IDENTITY )
    private Long orderId;
    @Column( nullable = false )
    private LocalDateTime timeOfOrder;
@@ -30,6 +29,7 @@ public class OrderUP implements MainEntity<Long>
    //                                                                        ↓
    public OrderUP( LocalDateTime timeOfOrder, Integer amount, User orderedByUser, Product orderedProduct )
    {
+      this.orderId = -1L;
       this.timeOfOrder = timeOfOrder;
       this.amount = amount;
       this.orderedByUser = orderedByUser;

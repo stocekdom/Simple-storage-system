@@ -1,14 +1,13 @@
 package cz.cvut.fit.stocedom.tjv.semestral;
 
-import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
-import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
-import cz.cvut.fit.stocedom.tjv.semestral.entities.User;
+import cz.cvut.fit.stocedom.tjv.semestral.entities.*;
 import cz.cvut.fit.stocedom.tjv.semestral.service.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
+import java.time.LocalDateTime;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -86,7 +85,7 @@ public class Main
          productService.addToCategory( "Banana", "Fruit from Africa" );
 
          System.out.println( "Product: Banana is in categories: " + productService.readAllCategories( "Banana" ) );
-         /*
+
          // Create orders
          OrderUP o1 = new OrderUP( LocalDateTime.now(), 1, user1.get(), prod1.get() );
          OrderUP o2 = new OrderUP( LocalDateTime.now(), 14, user1.get(), prod2.get() );
@@ -106,7 +105,6 @@ public class Main
 
          var res = orderUPService.readOrdersByUser( "stocedom" );
          System.out.println( res.size() == 2 ? res : "Number of orders by stocedom doesn't match" );
-         */
       };
    }
 }
