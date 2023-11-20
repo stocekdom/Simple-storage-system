@@ -120,17 +120,16 @@ public class Product implements MainEntity<String>
       this.unitType = unitType;
    }
 
-   /*
-      public Collection<Category> getProductCategories()
-      {
-         return productCategories;
-      }
+   public Collection<Category> getProductCategories()
+   {
+      return productCategories;
+   }
 
-      public void setProductCategories( Collection<Category> productCategories )
-      {
-         this.productCategories = productCategories;
-      }
-   */
+   public void setProductCategories( Collection<Category> productCategories )
+   {
+      this.productCategories = productCategories;
+   }
+
    public Collection<OrderUP> getOrdersForProduct()
    {
       return ordersForProduct;
