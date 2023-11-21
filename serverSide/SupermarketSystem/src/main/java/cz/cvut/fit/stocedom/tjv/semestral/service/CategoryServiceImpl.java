@@ -5,6 +5,9 @@ import cz.cvut.fit.stocedom.tjv.semestral.repository.CategoryRepository;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.Optional;
+
 @Service
 public class CategoryServiceImpl extends CrudServiceImpl<Category, String> implements CategoryService
 {
@@ -13,6 +16,19 @@ public class CategoryServiceImpl extends CrudServiceImpl<Category, String> imple
    public CategoryServiceImpl( CategoryRepository categoryRepository )
    {
       this.categoryRepository = categoryRepository;
+   }
+
+   @Override
+   public Collection<String> readAllProductsInCategory( String category )
+   {
+      Optional<Category> optCategory = categoryRepository.findById( category );
+
+      if( optCategory.isEmpty() )
+      {
+         throw new IllegalArgumentException( "Category " + category + " is not in the database" );
+      }
+
+      return categoryRepository.findProductsInCategoryByCategoryName( category );
    }
 
    @Override

@@ -84,7 +84,9 @@ public class Main
          productService.addToCategory( "Banana", "Fruit" );
          productService.addToCategory( "Banana", "Fruit from Africa" );
 
-         System.out.println( "Product: Banana is in categories: " + productService.readAllCategories( "Banana" ) );
+         System.out.println(
+               "Product: Banana is in categories: " + productService.readAllProductCategories( "Banana" ) );
+         System.out.println( "Products in category Fruit: " + categoryService.readAllProductsInCategory( "Fruit" ) );
 
          // Create orders
          OrderUP o1 = new OrderUP( LocalDateTime.now(), 1, user1.get(), prod1.get() );
