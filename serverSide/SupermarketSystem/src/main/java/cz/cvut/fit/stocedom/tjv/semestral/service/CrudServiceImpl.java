@@ -33,13 +33,22 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
    {
       return getRepository().findAll();
    }
-/*
+
    @Override
    public void update( ID id, T e )
    {
-       getRepository().update( id, e )
+      if( !getRepository().existsById( id ) )
+      {
+         throw new IllegalArgumentException( "Cannot update entity: " + e.getId() + " is not in the database!" );
+      }
+      if( id != e.getId() )
+      {
+         getRepository().deleteById( id );
+      }
+
+       getRepository().save( e );
    }
-*/
+
    @Override
    public void deleteById( ID id )
    {
