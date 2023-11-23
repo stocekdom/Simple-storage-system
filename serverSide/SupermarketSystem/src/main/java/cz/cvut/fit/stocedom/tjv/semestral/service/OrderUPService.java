@@ -7,4 +7,5 @@ import java.util.Collection;
 public interface OrderUPService extends CrudService<OrderUP, Long>
 {
    Collection<OrderUP> readOrdersByUser( String username );
+   Collection<OrderUP> readOrdersForProduct( String product );
 }

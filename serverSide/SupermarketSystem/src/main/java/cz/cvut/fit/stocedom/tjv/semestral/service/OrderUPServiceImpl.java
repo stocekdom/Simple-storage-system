@@ -24,6 +24,12 @@ public class OrderUPServiceImpl extends CrudServiceImpl<OrderUP, Long> implement
    }
 
    @Override
+   public Collection<OrderUP> readOrdersForProduct( String product )
+   {
+      return orderUPRepository.findByOrderedProductProductName( product );
+   }
+
+   @Override
    protected CrudRepository<OrderUP, Long> getRepository()
    {
       return orderUPRepository;
