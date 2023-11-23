@@ -20,6 +20,7 @@ public class OrderUP implements MainEntity<Long>
    private User orderedByUser;
    @ManyToOne( optional = false )
    private Product orderedProduct;
+   // STATUS
 
    public OrderUP()
    {

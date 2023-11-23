@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import java.util.Collection;
 import java.util.Objects;
 
+// TODO add more attributes to all entities
 @Entity
 public class Category implements MainEntity<String>
 {

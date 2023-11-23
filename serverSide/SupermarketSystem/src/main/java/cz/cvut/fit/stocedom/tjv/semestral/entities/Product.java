@@ -23,7 +23,8 @@ public class Product implements MainEntity<String>
    private Collection<Category> productCategories;
    @OneToMany( mappedBy = "orderedProduct" )
    private Collection<OrderUP> ordersForProduct;
-
+   // MANUFACTURER
+   // STOCK QUANTITY (implement decreasing stock quantity when ordering)
    public Product()
    {
    }
