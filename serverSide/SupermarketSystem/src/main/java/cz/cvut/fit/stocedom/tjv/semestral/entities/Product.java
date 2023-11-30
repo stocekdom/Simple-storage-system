@@ -19,7 +19,7 @@ public class Product implements MainEntity<String>
    // TODO replace type with enum
    @Column( nullable = false )
    private String unitType;
-   @ManyToMany
+   @ManyToMany//( fetch = FetchType.LAZY )
    private Collection<Category> productCategories;
    @OneToMany( mappedBy = "orderedProduct" )
    private Collection<OrderUP> ordersForProduct;

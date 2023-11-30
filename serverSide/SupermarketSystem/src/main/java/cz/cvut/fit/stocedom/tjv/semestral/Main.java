@@ -109,6 +109,9 @@ public class Main
          System.out.println( res.size() == 2 ? res : "Number of orders by stocedom doesn't match" );
          var res1 = orderUPService.readOrdersForProduct( "Banana" );
          System.out.println( res1.size() == 2 ? res1 : "Number of orders for banana doesn't match" );
+
+         var res2 = orderUPService.readOrdersMoreExpensiveThan( 300D );
+         System.out.println( res2 );
       };
    }
 }
