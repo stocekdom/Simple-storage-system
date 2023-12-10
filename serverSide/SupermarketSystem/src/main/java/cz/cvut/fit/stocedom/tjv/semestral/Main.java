@@ -1,15 +1,7 @@
 package cz.cvut.fit.stocedom.tjv.semestral;
 
-import cz.cvut.fit.stocedom.tjv.semestral.entities.*;
-import cz.cvut.fit.stocedom.tjv.semestral.service.*;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Bean;
-
-import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.util.Optional;
 
 @SpringBootApplication
 public class Main
@@ -20,6 +12,7 @@ public class Main
       SpringApplication.run( Main.class, args );
    }
 
+   /*
    @Bean
    public CommandLineRunner run( UserService userService, OrderUPService orderUPService, ProductService productService,
                                  CategoryService categoryService )
@@ -114,4 +107,5 @@ public class Main
          System.out.println( res2 );
       };
    }
+    */
 }

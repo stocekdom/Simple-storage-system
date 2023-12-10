@@ -7,7 +7,6 @@ import java.util.Optional;
 
 public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements CrudService<T, ID>
 {
-   //TODO fix for entities with generated id
    @Override
    public T create( T e ) throws NullArgumentEntered, IllegalArgumentException
    {

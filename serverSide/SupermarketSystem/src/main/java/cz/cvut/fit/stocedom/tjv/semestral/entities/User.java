@@ -1,5 +1,7 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
@@ -20,11 +22,16 @@ public class User implements MainEntity<String>
    private String lastName;
    @Column( nullable = false )
    private LocalDate dateOfBirth;
+   @JsonInclude(JsonInclude.Include.NON_NULL)
    private String userEmail;
+   @JsonInclude(JsonInclude.Include.NON_NULL)
    private String phoneNumber;
+   @JsonInclude(JsonInclude.Include.NON_NULL)
+   private Integer wage = 0;
+   @JsonIgnore
    @OneToMany( mappedBy = "orderedByUser" )
    private Collection<OrderUP> createdOrders;
-   private Integer wage;
+
    //private Role userRole;
    //private Collection<Product> addedProducts;
    //private Collection<Category> addedCategories;
@@ -33,7 +40,6 @@ public class User implements MainEntity<String>
    {
    }
 
-   // TODO add default values for nullable attributes
    public User( String username, String firstName, String lastName, LocalDate dateOfBirth )
    {
       this.username = username;
@@ -158,6 +164,16 @@ public class User implements MainEntity<String>
       this.phoneNumber = phoneNumber;
    }
 
+   public int getWage()
+   {
+      return wage;
+   }
+
+   public void setWage( Integer wage )
+   {
+      this.wage = wage;
+   }
+
    public Collection<OrderUP> getCreatedOrders()
    {
       return createdOrders;
@@ -166,15 +182,5 @@ public class User implements MainEntity<String>
    public void setCreatedOrders( Collection<OrderUP> createdOrders )
    {
       this.createdOrders = createdOrders;
-   }
-
-   public int getWage()
-   {
-      return wage;
-   }
-
-   public void setWage( int wage )
-   {
-      this.wage = wage;
    }
 }
