@@ -32,9 +32,7 @@ public class UserController
    {
       try
       {
-         User u = userService.create( user );
-         System.out.println( u.toString() );
-         return u;
+         return userService.create( user );
       }
       catch( IllegalArgumentException e )
       {
@@ -44,6 +42,29 @@ public class UserController
       {
          throw new ResponseStatusException( HttpStatus.BAD_REQUEST );
       }
+   }
+
+   @PutMapping( "/{id}" )
+   @ApiResponses( { @ApiResponse( responseCode = "404", description = "User not found" ),
+         @ApiResponse( responseCode = "200", description = "User updates successfully" ) } )
+   public void update( @PathVariable String id, @RequestBody User user )
+   {
+      try
+      {
+         userService.update( id, user );
+      }
+      catch( IllegalArgumentException e )
+      {
+         throw new ResponseStatusException( HttpStatus.NOT_FOUND );
+      }
+   }
+
+   // TODO ask if delete should return 404 if user is not in database
+   @DeleteMapping( "/{id}" )
+   @ResponseStatus( HttpStatus.NO_CONTENT )
+   public void deleteById( @PathVariable( "id" ) String username )
+   {
+      userService.deleteById( username );
    }
 
    @GetMapping( "/{id}" )
@@ -57,8 +78,14 @@ public class UserController
       {
          throw new ResponseStatusException( HttpStatus.NOT_FOUND );
       }
-      System.out.println( user.get().toString() );
 
       return user.get();
+   }
+
+   @GetMapping
+   @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all users" ) } )
+   public Iterable<User> readAllUsers()
+   {
+      return userService.readAll();
    }
 }

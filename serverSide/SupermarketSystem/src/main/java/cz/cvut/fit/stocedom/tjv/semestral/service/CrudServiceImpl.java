@@ -33,7 +33,7 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
    }
 
    @Override
-   public void update( ID id, T e )
+   public void update( ID id, T e ) throws IllegalArgumentException
    {
       if( !getRepository().existsById( id ) )
       {

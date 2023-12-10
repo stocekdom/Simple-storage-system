@@ -22,11 +22,11 @@ public class User implements MainEntity<String>
    private String lastName;
    @Column( nullable = false )
    private LocalDate dateOfBirth;
-   @JsonInclude(JsonInclude.Include.NON_NULL)
+   @JsonInclude( JsonInclude.Include.NON_NULL )
    private String userEmail;
-   @JsonInclude(JsonInclude.Include.NON_NULL)
+   @JsonInclude( JsonInclude.Include.NON_NULL )
    private String phoneNumber;
-   @JsonInclude(JsonInclude.Include.NON_NULL)
+   @JsonInclude( JsonInclude.Include.NON_DEFAULT )
    private Integer wage = 0;
    @JsonIgnore
    @OneToMany( mappedBy = "orderedByUser" )
