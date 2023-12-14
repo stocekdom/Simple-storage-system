@@ -20,10 +20,10 @@ public class Product implements MainEntity<String>
    // TODO replace type with enum
    @Column( nullable = false )
    private String unitType;
-   @ManyToMany//( fetch = FetchType.LAZY )
+   @ManyToMany
    @JsonInclude( JsonInclude.Include.NON_NULL )
    private Collection<Category> productCategories;
-   @OneToMany( mappedBy = "orderedProduct" )
+   @OneToMany( mappedBy = "orderedProduct", fetch = FetchType.LAZY )
    @JsonInclude( JsonInclude.Include.NON_NULL )
    private Collection<OrderUP> ordersForProduct;
    // MANUFACTURER
