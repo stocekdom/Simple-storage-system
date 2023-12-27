@@ -69,7 +69,7 @@ public class ProductController
 
    @PutMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product not found" ),
-         @ApiResponse( responseCode = "200", description = "Product updates successfully" ) } )
+         @ApiResponse( responseCode = "200", description = "Product updated successfully" ) } )
    public void update( @PathVariable String id, @RequestBody Product prod )
    {
       try
@@ -82,7 +82,6 @@ public class ProductController
       }
    }
 
-   // TODO ask if delete should return 404 if user is not in database
    @DeleteMapping( "/{id}" )
    @ResponseStatus( HttpStatus.NO_CONTENT )
    public void deleteById( @PathVariable( "id" ) String productName )
@@ -112,10 +111,10 @@ public class ProductController
       return productService.readAll();
    }
 
-   @GetMapping
+   @GetMapping( "/{id}/categories")
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product not found" ),
          @ApiResponse( responseCode = "200", description = "Categories found successfully" ) } )
-   public Collection<Category> readProductCategories( String productName )
+   public Collection<Category> readProductCategories( @PathVariable( "id" ) String productName )
    {
       try
       {

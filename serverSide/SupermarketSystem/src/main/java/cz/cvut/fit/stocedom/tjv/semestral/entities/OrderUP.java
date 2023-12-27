@@ -20,7 +20,6 @@ public class OrderUP implements MainEntity<Long>
    private User orderedByUser;
    @ManyToOne( optional = false )
    private Product orderedProduct;
-   // STATUS
 
    public OrderUP()
    {
@@ -43,7 +42,6 @@ public class OrderUP implements MainEntity<Long>
       return orderId;
    }
 
-   // TODO add line separators
    @Override
    public void validate() throws NullArgumentEntered
    {

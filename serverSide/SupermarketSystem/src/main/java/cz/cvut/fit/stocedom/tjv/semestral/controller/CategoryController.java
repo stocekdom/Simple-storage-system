@@ -48,7 +48,7 @@ public class CategoryController
 
    @PutMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Category not found" ),
-         @ApiResponse( responseCode = "200", description = "Category updates successfully" ) } )
+         @ApiResponse( responseCode = "200", description = "Category updated successfully" ) } )
    public void update( @PathVariable String id, @RequestBody Category cat )
    {
       try
@@ -71,7 +71,7 @@ public class CategoryController
    @GetMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Category not found" ),
          @ApiResponse( responseCode = "200", description = "Category found successfully" ) } )
-   public Category readProduct( @PathVariable( "id" ) String categoryName )
+   public Category readCategory( @PathVariable( "id" ) String categoryName )
    {
       Optional<Category> cat = categoryService.readById( categoryName );
 
@@ -90,10 +90,10 @@ public class CategoryController
       return categoryService.readAll();
    }
 
-   @GetMapping
-   @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product not found" ),
+   @GetMapping( "/{id}/products" )
+   @ApiResponses( { @ApiResponse( responseCode = "404", description = "Category not found" ),
          @ApiResponse( responseCode = "200", description = "Categories found successfully" ) } )
-   public Collection<Product> readProductsInCategory( String categoryName )
+   public Collection<Product> readProductsInCategory( @PathVariable( "id" ) String categoryName )
    {
       try
       {

@@ -46,7 +46,7 @@ public class UserController
 
    @PutMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "User not found" ),
-         @ApiResponse( responseCode = "200", description = "User updates successfully" ) } )
+         @ApiResponse( responseCode = "200", description = "User updated successfully" ) } )
    public void update( @PathVariable String id, @RequestBody User user )
    {
       try
