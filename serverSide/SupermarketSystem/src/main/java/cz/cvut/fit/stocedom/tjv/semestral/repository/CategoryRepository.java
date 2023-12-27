@@ -1,6 +1,7 @@
 package cz.cvut.fit.stocedom.tjv.semestral.repository;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
+import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
@@ -11,6 +12,6 @@ import java.util.Collection;
 @Repository
 public interface CategoryRepository extends CrudRepository<Category, String>
 {
-   @Query( "SELECT p.productName FROM Category c JOIN c.productsInCategory p WHERE c.categoryName = :categoryName" )
-   Collection<String> findProductsInCategoryByCategoryName( @Param( "categoryName" ) String categoryName );
+   @Query( "SELECT c.productsInCategory FROM Category c WHERE c.categoryName = :categoryName" )
+   Collection<Product> findProductsInCategoryByCategoryName( @Param( "categoryName" ) String categoryName );
 }

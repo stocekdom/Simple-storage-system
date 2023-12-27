@@ -5,7 +5,6 @@ import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import cz.cvut.fit.stocedom.tjv.semestral.service.ProductAlreadyInCategory;
 import cz.cvut.fit.stocedom.tjv.semestral.service.ProductService;
-import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.http.HttpStatus;
@@ -30,7 +29,7 @@ public class ProductController
 
    @PostMapping
    @ApiResponses( { @ApiResponse( responseCode = "409", description = "Duplicate product name" ),
-         @ApiResponse( responseCode = "400", description = "Null argument entered in non-nullable field", content = @Content ),
+         @ApiResponse( responseCode = "400", description = "Null argument entered in non-nullable field" ),
          @ApiResponse( responseCode = "200", description = "Product created successfully" ) } )
    public Product create( @RequestBody Product prod )
    {
