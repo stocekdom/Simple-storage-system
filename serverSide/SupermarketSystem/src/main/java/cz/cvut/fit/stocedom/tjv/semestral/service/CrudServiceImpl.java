@@ -7,7 +7,6 @@ import java.util.Optional;
 
 public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements CrudService<T, ID>
 {
-   //TODO fix for entities with generated id
    @Override
    public T create( T e ) throws NullArgumentEntered, IllegalArgumentException
    {
@@ -34,7 +33,7 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
    }
 
    @Override
-   public void update( ID id, T e )
+   public void update( ID id, T e ) throws IllegalArgumentException
    {
       if( !getRepository().existsById( id ) )
       {

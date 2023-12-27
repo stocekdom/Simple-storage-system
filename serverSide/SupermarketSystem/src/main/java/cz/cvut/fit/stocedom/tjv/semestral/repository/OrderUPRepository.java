@@ -1,6 +1,7 @@
 package cz.cvut.fit.stocedom.tjv.semestral.repository;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
@@ -11,4 +12,7 @@ public interface OrderUPRepository extends CrudRepository<OrderUP, Long>
 {
    Collection<OrderUP> findByOrderedByUserUsername( String username );
    Collection<OrderUP> findByOrderedProductProductName( String product );
+
+   @Query( "SELECT o FROM OrderUP o JOIN o.orderedProduct p WHERE o.amount * p.pricePerUnitType > :price" )
+   Collection<OrderUP> findOrderUPByPriceHigherThan( Double price );
 }

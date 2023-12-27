@@ -1,6 +1,7 @@
 package cz.cvut.fit.stocedom.tjv.semestral.service;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
+import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.CategoryRepository;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ public class CategoryServiceImpl extends CrudServiceImpl<Category, String> imple
    }
 
    @Override
-   public Collection<String> readAllProductsInCategory( String category )
+   public Collection<Product> readAllProductsInCategory( String category ) throws IllegalArgumentException
    {
       Optional<Category> optCategory = categoryRepository.findById( category );
 

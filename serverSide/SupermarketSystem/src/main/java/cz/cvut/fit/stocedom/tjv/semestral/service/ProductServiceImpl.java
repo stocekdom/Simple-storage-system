@@ -25,7 +25,7 @@ public class ProductServiceImpl extends CrudServiceImpl<Product, String> impleme
 
    // TODO ask if transactional is better than method in repo
    @Transactional
-   public void addToCategory( String product, String category ) throws IllegalArgumentException
+   public void addToCategory( String product, String category ) throws IllegalArgumentException, ProductAlreadyInCategory
    {
       Optional<Product> optProduct = productRepository.findById( product );
       Optional<Category> optCategory = categoryRepository.findById( category );
@@ -56,7 +56,7 @@ public class ProductServiceImpl extends CrudServiceImpl<Product, String> impleme
       categoryRepository.save( realCategory );
    }
 
-   public Collection<String> readAllProductCategories( String product )
+   public Collection<Category> readAllProductCategories( String product ) throws IllegalArgumentException
    {
       Optional<Product> optProduct = productRepository.findById( product );
 
