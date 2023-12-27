@@ -56,7 +56,7 @@ public class ProductServiceImpl extends CrudServiceImpl<Product, String> impleme
       categoryRepository.save( realCategory );
    }
 
-   public Collection<String> readAllProductCategories( String product ) throws IllegalArgumentException
+   public Collection<Category> readAllProductCategories( String product ) throws IllegalArgumentException
    {
       Optional<Product> optProduct = productRepository.findById( product );
 

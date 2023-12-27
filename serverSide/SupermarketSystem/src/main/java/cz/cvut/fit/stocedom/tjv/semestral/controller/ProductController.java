@@ -1,7 +1,9 @@
 package cz.cvut.fit.stocedom.tjv.semestral.controller;
 
+import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
+import cz.cvut.fit.stocedom.tjv.semestral.service.ProductAlreadyInCategory;
 import cz.cvut.fit.stocedom.tjv.semestral.service.ProductService;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -11,13 +13,15 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Collection;
 import java.util.Optional;
 
+// TODO update return classes to DTO
 @RestController
 @RequestMapping( value = "/product", produces = MediaType.APPLICATION_JSON_VALUE )
 public class ProductController
 {
-   private ProductService productService;
+   private final ProductService productService;
 
    public ProductController( ProductService productService )
    {
@@ -41,6 +45,26 @@ public class ProductController
       catch( NullArgumentEntered e )
       {
          throw new ResponseStatusException( HttpStatus.BAD_REQUEST );
+      }
+   }
+
+   @PostMapping( "/{id}/category" )
+   @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product or category not found" ),
+         @ApiResponse( responseCode = "409", description = "Product is already in this category" ),
+         @ApiResponse( responseCode = "200", description = "Product added to category successfully" ) } )
+   public void addCategoryToProduct( @PathVariable String id, @RequestBody String categoryName )
+   {
+      try
+      {
+         productService.addToCategory( id, categoryName );
+      }
+      catch( IllegalArgumentException e )
+      {
+         throw new ResponseStatusException( HttpStatus.NOT_FOUND );
+      }
+      catch( ProductAlreadyInCategory e )
+      {
+         throw new ResponseStatusException( HttpStatus.CONFLICT );
       }
    }
 
@@ -88,11 +112,11 @@ public class ProductController
    {
       return productService.readAll();
    }
-   /*
+
    @GetMapping
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product not found" ),
          @ApiResponse( responseCode = "200", description = "Categories found successfully" ) } )
-   public Collection<String> readProductCategories( String productName )
+   public Collection<Category> readProductCategories( String productName )
    {
       try
       {
@@ -102,5 +126,5 @@ public class ProductController
       {
          throw new ResponseStatusException( HttpStatus.NOT_FOUND );
       }
-   }*/
+   }
 }

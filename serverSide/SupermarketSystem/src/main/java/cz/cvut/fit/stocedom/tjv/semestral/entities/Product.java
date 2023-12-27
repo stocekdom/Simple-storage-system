@@ -17,17 +17,15 @@ public class Product implements MainEntity<String>
    private Double pricePerUnitType;
    @Column( nullable = false )
    private String currency;
-   // TODO replace type with enum
    @Column( nullable = false )
    private String unitType;
    @ManyToMany
    @JsonInclude( JsonInclude.Include.NON_NULL )
    private Collection<Category> productCategories;
-   @OneToMany( mappedBy = "orderedProduct", fetch = FetchType.LAZY )
+   @OneToMany( mappedBy = "orderedProduct" )
    @JsonInclude( JsonInclude.Include.NON_NULL )
    private Collection<OrderUP> ordersForProduct;
-   // MANUFACTURER
-   // STOCK QUANTITY (implement decreasing stock quantity when ordering)
+
    public Product()
    {
    }
