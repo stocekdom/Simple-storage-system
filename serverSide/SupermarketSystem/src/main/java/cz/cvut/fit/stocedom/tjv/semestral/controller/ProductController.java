@@ -94,7 +94,7 @@ public class ProductController
    @GetMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product not found" ),
          @ApiResponse( responseCode = "200", description = "Product found successfully" ) } )
-   public Product readUser( @PathVariable( "id" ) String productName )
+   public Product readProduct( @PathVariable( "id" ) String productName )
    {
       Optional<Product> prod = productService.readById( productName );
 
@@ -108,7 +108,7 @@ public class ProductController
 
    @GetMapping
    @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all products" ) } )
-   public Iterable<Product> readAllUsers()
+   public Iterable<Product> readAllProducts()
    {
       return productService.readAll();
    }
