@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Collection;
 import java.util.Optional;
 
 public class OrderUPController
@@ -83,6 +84,18 @@ public class OrderUPController
    public Iterable<OrderUP> readAllOrders()
    {
       return orderUPService.readAll();
+   }
+
+   @GetMapping( "/byUser/{id}" )
+   public Collection<OrderUP> readOrdersByUser( @PathVariable String id )
+   {
+      return orderUPService.readOrdersByUser( id );
+   }
+
+   @GetMapping( "/forProduct/{id}" )
+   public Collection<OrderUP> readOrdersForProduct( @PathVariable String id )
+   {
+      return orderUPService.readOrdersForProduct( id );
    }
 
 
