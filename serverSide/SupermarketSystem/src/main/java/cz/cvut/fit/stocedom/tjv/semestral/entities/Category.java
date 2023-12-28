@@ -29,6 +29,13 @@ public class Category implements MainEntity<String>
       this.categoryName = categoryName;
    }
 
+   public Category( String categoryName, String description, Collection<Product> productsInCategory )
+   {
+      this.categoryName = categoryName;
+      this.description = description;
+      this.productsInCategory = productsInCategory;
+   }
+
    @Override
    public String getId()
    {

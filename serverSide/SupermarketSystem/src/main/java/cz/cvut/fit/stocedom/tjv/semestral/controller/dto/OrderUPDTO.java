@@ -1,8 +1,5 @@
 package cz.cvut.fit.stocedom.tjv.semestral.controller.dto;
 
-import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
-import cz.cvut.fit.stocedom.tjv.semestral.entities.User;
-
 import java.time.LocalDateTime;
 
 public class OrderUPDTO
@@ -10,11 +7,10 @@ public class OrderUPDTO
    private Long orderId;
    private LocalDateTime timeOfOrder;
    private Integer amount;
-   private User orderedByUser;
-   private Product orderedProduct;
+   private String orderedByUser;
+   private String orderedProduct;
 
-   public OrderUPDTO( Long orderId, LocalDateTime timeOfOrder, Integer amount, User orderedByUser,
-                      Product orderedProduct )
+   public OrderUPDTO( Long orderId, LocalDateTime timeOfOrder, Integer amount, String orderedByUser, String orderedProduct )
    {
       this.orderId = orderId;
       this.timeOfOrder = timeOfOrder;
@@ -53,22 +49,22 @@ public class OrderUPDTO
       this.amount = amount;
    }
 
-   public User getOrderedByUser()
+   public String getOrderedByUser()
    {
       return orderedByUser;
    }
 
-   public void setOrderedByUser( User orderedByUser )
+   public void setOrderedByUser( String orderedByUser )
    {
       this.orderedByUser = orderedByUser;
    }
 
-   public Product getOrderedProduct()
+   public String getOrderedProduct()
    {
       return orderedProduct;
    }
 
-   public void setOrderedProduct( Product orderedProduct )
+   public void setOrderedProduct( String orderedProduct )
    {
       this.orderedProduct = orderedProduct;
    }

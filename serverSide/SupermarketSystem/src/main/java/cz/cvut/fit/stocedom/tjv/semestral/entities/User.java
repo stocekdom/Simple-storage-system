@@ -46,6 +46,19 @@ public class User implements MainEntity<String>
       this.dateOfBirth = dateOfBirth;
    }
 
+   public User( String username, String firstName, String lastName, LocalDate dateOfBirth, String userEmail,
+                String phoneNumber, Integer wage, Collection<OrderUP> createdOrders )
+   {
+      this.username = username;
+      this.firstName = firstName;
+      this.lastName = lastName;
+      this.dateOfBirth = dateOfBirth;
+      this.userEmail = userEmail;
+      this.phoneNumber = phoneNumber;
+      this.wage = wage;
+      this.createdOrders = createdOrders;
+   }
+
    @Override
    public String toString()
    {

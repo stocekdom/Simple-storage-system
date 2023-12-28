@@ -38,6 +38,17 @@ public class Product implements MainEntity<String>
       this.unitType = unitType;
    }
 
+   public Product( String productName, Double pricePerUnitType, String currency, String unitType,
+                   Collection<Category> productCategories, Collection<OrderUP> ordersForProduct )
+   {
+      this.productName = productName;
+      this.pricePerUnitType = pricePerUnitType;
+      this.currency = currency;
+      this.unitType = unitType;
+      this.productCategories = productCategories;
+      this.ordersForProduct = ordersForProduct;
+   }
+
    @Override
    public String getId()
    {
