@@ -1,5 +1,7 @@
 package cz.cvut.fit.stocedom.tjv.semestral.controller;
 
+import cz.cvut.fit.stocedom.tjv.semestral.controller.converter.UserDTOConvertor;
+import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.UserDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.User;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import cz.cvut.fit.stocedom.tjv.semestral.service.UserService;
@@ -11,28 +13,31 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Collection;
 import java.util.Optional;
 
 @RestController
 @RequestMapping( value = "/user", produces = MediaType.APPLICATION_JSON_VALUE )
 public class UserController
 {
-   private UserService userService;
+   private final UserService userService;
+   private final UserDTOConvertor userDTOConvertor;
 
-   public UserController( UserService userService )
+   public UserController( UserService userService, UserDTOConvertor userDTOConvertor )
    {
       this.userService = userService;
+      this.userDTOConvertor = userDTOConvertor;
    }
 
    @PostMapping
    @ApiResponses( { @ApiResponse( responseCode = "409", description = "Duplicate username" ),
          @ApiResponse( responseCode = "400", description = "Null argument entered in non-nullable field", content = @Content ),
          @ApiResponse( responseCode = "200", description = "User created successfully" ) } )
-   public User create( @RequestBody User user )
+   public UserDTO create( @RequestBody UserDTO user )
    {
       try
       {
-         return userService.create( user );
+         return userDTOConvertor.toDTO( userService.create( userDTOConvertor.toEntity( user ) ) );
       }
       catch( IllegalArgumentException e )
       {
@@ -47,11 +52,11 @@ public class UserController
    @PutMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "User not found" ),
          @ApiResponse( responseCode = "200", description = "User updated successfully" ) } )
-   public void update( @PathVariable String id, @RequestBody User user )
+   public void update( @PathVariable String id, @RequestBody UserDTO user )
    {
       try
       {
-         userService.update( id, user );
+         userService.update( id, userDTOConvertor.toEntity( user ) );
       }
       catch( IllegalArgumentException e )
       {
@@ -70,7 +75,7 @@ public class UserController
    @GetMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "User not found" ),
          @ApiResponse( responseCode = "200", description = "User found successfully" ) } )
-   public User readUser( @PathVariable( "id" ) String username )
+   public UserDTO readUser( @PathVariable( "id" ) String username )
    {
       Optional<User> user = userService.readById( username );
 
@@ -79,13 +84,13 @@ public class UserController
          throw new ResponseStatusException( HttpStatus.NOT_FOUND );
       }
 
-      return user.get();
+      return userDTOConvertor.toDTO( user.get() );
    }
 
    @GetMapping
    @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all users" ) } )
-   public Iterable<User> readAllUsers()
+   public Collection<UserDTO> readAllUsers()
    {
-      return userService.readAll();
+      return userService.readAll().stream().map( userDTOConvertor::toDTO ).toList();
    }
 }

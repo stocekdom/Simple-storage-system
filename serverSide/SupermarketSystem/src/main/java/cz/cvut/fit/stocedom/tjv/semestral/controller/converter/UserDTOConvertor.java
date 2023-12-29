@@ -42,6 +42,7 @@ public class UserDTOConvertor implements DTOConvertor<UserDTO, User>
             userDTO.getUserEmail(),
             userDTO.getPhoneNumber(),
             userDTO.getWage(),
+            // TODO fix if null
             userDTO.getCreatedOrders().stream().map( orderUPService::readById ).map( ( order )->order.orElseThrow(
                   ()->new IllegalArgumentException( "Received list contains order that doesn't exist" ) ) ).toList()
       );

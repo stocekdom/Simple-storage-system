@@ -4,11 +4,19 @@ import java.time.LocalDateTime;
 
 public class OrderUPDTO
 {
-   private Long orderId;
+   private Long orderId = -1L;
    private LocalDateTime timeOfOrder;
    private Integer amount;
    private String orderedByUser;
    private String orderedProduct;
+
+   public OrderUPDTO( LocalDateTime timeOfOrder, Integer amount, String orderedByUser, String orderedProduct )
+   {
+      this.timeOfOrder = timeOfOrder;
+      this.amount = amount;
+      this.orderedByUser = orderedByUser;
+      this.orderedProduct = orderedProduct;
+   }
 
    public OrderUPDTO( Long orderId, LocalDateTime timeOfOrder, Integer amount, String orderedByUser, String orderedProduct )
    {

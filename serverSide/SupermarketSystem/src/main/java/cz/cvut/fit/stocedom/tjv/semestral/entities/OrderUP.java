@@ -11,7 +11,7 @@ public class OrderUP implements MainEntity<Long>
 {
    @Id
    @GeneratedValue( strategy = GenerationType.IDENTITY )
-   private Long orderId;
+   private Long orderId = -1L;
    @Column( nullable = false )
    private LocalDateTime timeOfOrder;
    @Column( nullable = false )
@@ -27,7 +27,6 @@ public class OrderUP implements MainEntity<Long>
 
    public OrderUP( LocalDateTime timeOfOrder, Integer amount, User orderedByUser, Product orderedProduct )
    {
-      this.orderId = -1L;
       this.timeOfOrder = timeOfOrder;
       this.amount = amount;
       this.orderedByUser = orderedByUser;

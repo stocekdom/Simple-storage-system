@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -93,7 +92,7 @@ public class CategoryController
 
    @GetMapping
    @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all categories" ) } )
-   public List<CategoryDTO> readAllCategories()
+   public Collection<CategoryDTO> readAllCategories()
    {
       return categoryService.readAll().stream().map( categoryDTOConvertor::toDTO ).toList();
    }

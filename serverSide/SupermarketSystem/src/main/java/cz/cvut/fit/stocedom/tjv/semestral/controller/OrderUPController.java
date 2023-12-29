@@ -1,6 +1,8 @@
 package cz.cvut.fit.stocedom.tjv.semestral.controller;
 
 
+import cz.cvut.fit.stocedom.tjv.semestral.controller.converter.OrderUPDTOConvertor;
+import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.OrderUPDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import cz.cvut.fit.stocedom.tjv.semestral.service.OrderUPService;
@@ -16,21 +18,23 @@ import java.util.Optional;
 public class OrderUPController
 {
    private final OrderUPService orderUPService;
+   private final OrderUPDTOConvertor orderUPDTOConvertor;
 
-   public OrderUPController( OrderUPService orderUPService )
+   public OrderUPController( OrderUPService orderUPService, OrderUPDTOConvertor orderUPDTOConvertor )
    {
       this.orderUPService = orderUPService;
+      this.orderUPDTOConvertor = orderUPDTOConvertor;
    }
 
    @PostMapping
    @ApiResponses( { @ApiResponse( responseCode = "409", description = "Duplicate order id" ),
          @ApiResponse( responseCode = "400", description = "Null argument entered in non-nullable field" ),
          @ApiResponse( responseCode = "200", description = "Order created successfully" ) } )
-   public OrderUP create( @RequestBody OrderUP order )
+   public OrderUPDTO create( @RequestBody OrderUPDTO order )
    {
       try
       {
-         return orderUPService.create( order );
+         return orderUPDTOConvertor.toDTO( orderUPService.create( orderUPDTOConvertor.toEntity( order ) ) );
       }
       catch( IllegalArgumentException e )
       {
@@ -45,11 +49,11 @@ public class OrderUPController
    @PutMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Order not found" ),
          @ApiResponse( responseCode = "200", description = "Order updated successfully" ) } )
-   public void update( @PathVariable Long id, @RequestBody OrderUP order )
+   public void update( @PathVariable Long id, @RequestBody OrderUPDTO order )
    {
       try
       {
-         orderUPService.update( id, order );
+         orderUPService.update( id, orderUPDTOConvertor.toEntity( order ) );
       }
       catch( IllegalArgumentException e )
       {
@@ -67,7 +71,7 @@ public class OrderUPController
    @GetMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Order not found" ),
          @ApiResponse( responseCode = "200", description = "Order found successfully" ) } )
-   public OrderUP readOrderUP( @PathVariable( "id" ) Long orderId )
+   public OrderUPDTO readOrderUP( @PathVariable( "id" ) Long orderId )
    {
       Optional<OrderUP> order = orderUPService.readById( orderId );
 
@@ -76,27 +80,25 @@ public class OrderUPController
          throw new ResponseStatusException( HttpStatus.NOT_FOUND );
       }
 
-      return order.get();
+      return orderUPDTOConvertor.toDTO( order.get() );
    }
 
    @GetMapping
    @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all orders" ) } )
-   public Iterable<OrderUP> readAllOrders()
+   public Collection<OrderUPDTO> readAllOrders()
    {
-      return orderUPService.readAll();
+      return orderUPService.readAll().stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping( "/byUser/{id}" )
-   public Collection<OrderUP> readOrdersByUser( @PathVariable String id )
+   public Collection<OrderUPDTO> readOrdersByUser( @PathVariable String id )
    {
-      return orderUPService.readOrdersByUser( id );
+      return orderUPService.readOrdersByUser( id ).stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping( "/forProduct/{id}" )
-   public Collection<OrderUP> readOrdersForProduct( @PathVariable String id )
+   public Collection<OrderUPDTO> readOrdersForProduct( @PathVariable String id )
    {
-      return orderUPService.readOrdersForProduct( id );
+      return orderUPService.readOrdersForProduct( id ).stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
-
-
 }
