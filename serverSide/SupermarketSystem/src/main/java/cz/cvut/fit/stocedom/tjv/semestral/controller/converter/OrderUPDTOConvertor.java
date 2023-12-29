@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.tjv.semestral.controller.converter;
 
+import cz.cvut.fit.stocedom.tjv.semestral.controller.DTOIllegalArgumentException;
 import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.OrderUPDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP;
 import cz.cvut.fit.stocedom.tjv.semestral.service.ProductService;
@@ -31,14 +32,16 @@ public class OrderUPDTOConvertor implements DTOConvertor<OrderUPDTO, OrderUP>
    }
 
    @Override
-   public OrderUP toEntity( OrderUPDTO orderUPDTO )
+   public OrderUP toEntity( OrderUPDTO orderUPDTO ) throws DTOIllegalArgumentException
    {
       return new OrderUP(
             orderUPDTO.getOrderId(),
             orderUPDTO.getTimeOfOrder(),
             orderUPDTO.getAmount(),
-            userService.readById( orderUPDTO.getOrderedByUser() ).orElseThrow( () -> new IllegalArgumentException( "User making this order doesn't exist" ) ),
-            productService.readById( orderUPDTO.getOrderedProduct() ).orElseThrow( () -> new IllegalArgumentException( "Ordered product doesn't exist" ) )
+            userService.readById( orderUPDTO.getOrderedByUser() ).orElseThrow(
+                  ()->new DTOIllegalArgumentException( "User making this order doesn't exist" ) ),
+            productService.readById( orderUPDTO.getOrderedProduct() ).orElseThrow(
+                  ()->new DTOIllegalArgumentException( "Ordered product doesn't exist" ) )
       );
    }
 }

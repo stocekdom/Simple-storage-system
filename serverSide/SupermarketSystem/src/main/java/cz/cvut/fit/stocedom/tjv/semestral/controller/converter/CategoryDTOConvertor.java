@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.tjv.semestral.controller.converter;
 
+import cz.cvut.fit.stocedom.tjv.semestral.controller.DTOIllegalArgumentException;
 import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.CategoryDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
@@ -27,13 +28,13 @@ public class CategoryDTOConvertor implements DTOConvertor<CategoryDTO, Category>
    }
 
    @Override
-   public Category toEntity( CategoryDTO categoryDTO )
+   public Category toEntity( CategoryDTO categoryDTO ) throws DTOIllegalArgumentException
    {
       return new Category(
             categoryDTO.getCategoryName(),
             categoryDTO.getDescription(),
             categoryDTO.getProductsInCategory().stream().map( productService::readById ).map( ( prod )->prod.orElseThrow(
-                  ()->new IllegalArgumentException( "Received list contains product that doesn't exist" ) ) ).toList()
+                  ()->new DTOIllegalArgumentException( "Received list contains product that doesn't exist" ) ) ).toList()
       );
    }
 }

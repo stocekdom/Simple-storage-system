@@ -29,7 +29,8 @@ public class OrderUPController
    @PostMapping
    @ApiResponses( { @ApiResponse( responseCode = "409", description = "Duplicate order id" ),
          @ApiResponse( responseCode = "400", description = "Null argument entered in non-nullable field" ),
-         @ApiResponse( responseCode = "200", description = "Order created successfully" ) } )
+         @ApiResponse( responseCode = "200", description = "Order created successfully" ),
+         @ApiResponse( responseCode = "422", description = "Received entity contains ID's that are not in the database" ) } )
    public OrderUPDTO create( @RequestBody OrderUPDTO order )
    {
       try
@@ -44,11 +45,16 @@ public class OrderUPController
       {
          throw new ResponseStatusException( HttpStatus.BAD_REQUEST );
       }
+      catch( DTOIllegalArgumentException e )
+      {
+         throw new ResponseStatusException( HttpStatus.UNPROCESSABLE_ENTITY );
+      }
    }
 
    @PutMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Order not found" ),
-         @ApiResponse( responseCode = "200", description = "Order updated successfully" ) } )
+         @ApiResponse( responseCode = "200", description = "Order updated successfully" ),
+         @ApiResponse( responseCode = "422", description = "Received entity contains ID's that are not in the database" ) } )
    public void update( @PathVariable Long id, @RequestBody OrderUPDTO order )
    {
       try
@@ -58,6 +64,10 @@ public class OrderUPController
       catch( IllegalArgumentException e )
       {
          throw new ResponseStatusException( HttpStatus.NOT_FOUND );
+      }
+      catch( DTOIllegalArgumentException e )
+      {
+         throw new ResponseStatusException( HttpStatus.UNPROCESSABLE_ENTITY );
       }
    }
 

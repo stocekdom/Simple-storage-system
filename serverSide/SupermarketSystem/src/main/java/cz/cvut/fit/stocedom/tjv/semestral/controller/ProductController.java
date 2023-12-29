@@ -18,7 +18,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Collection;
 import java.util.Optional;
 
-// TODO update return classes to DTO
 @RestController
 @RequestMapping( value = "/product", produces = MediaType.APPLICATION_JSON_VALUE )
 public class ProductController
@@ -38,7 +37,8 @@ public class ProductController
    @PostMapping
    @ApiResponses( { @ApiResponse( responseCode = "409", description = "Duplicate product name" ),
          @ApiResponse( responseCode = "400", description = "Null argument entered in non-nullable field" ),
-         @ApiResponse( responseCode = "200", description = "Product created successfully" ) } )
+         @ApiResponse( responseCode = "200", description = "Product created successfully" ),
+         @ApiResponse( responseCode = "422", description = "Received entity contains ID's that are not in the database" ) } )
    public ProductDTO create( @RequestBody ProductDTO prod )
    {
       try
@@ -52,6 +52,30 @@ public class ProductController
       catch( NullArgumentEntered e )
       {
          throw new ResponseStatusException( HttpStatus.BAD_REQUEST );
+      }
+      catch( DTOIllegalArgumentException e )
+      {
+         throw new ResponseStatusException( HttpStatus.UNPROCESSABLE_ENTITY );
+      }
+   }
+
+   @PutMapping( "/{id}" )
+   @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product not found" ),
+         @ApiResponse( responseCode = "200", description = "Product updated successfully" ),
+         @ApiResponse( responseCode = "422", description = "Received entity contains ID's that are not in the database" ) } )
+   public void update( @PathVariable String id, @RequestBody ProductDTO prod )
+   {
+      try
+      {
+         productService.update( id, productDTOConvertor.toEntity( prod ) );
+      }
+      catch( IllegalArgumentException e )
+      {
+         throw new ResponseStatusException( HttpStatus.NOT_FOUND );
+      }
+      catch( DTOIllegalArgumentException e )
+      {
+         throw new ResponseStatusException( HttpStatus.UNPROCESSABLE_ENTITY );
       }
    }
 
@@ -72,21 +96,6 @@ public class ProductController
       catch( ProductAlreadyInCategory e )
       {
          throw new ResponseStatusException( HttpStatus.CONFLICT );
-      }
-   }
-
-   @PutMapping( "/{id}" )
-   @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product not found" ),
-         @ApiResponse( responseCode = "200", description = "Product updated successfully" ) } )
-   public void update( @PathVariable String id, @RequestBody ProductDTO prod )
-   {
-      try
-      {
-         productService.update( id, productDTOConvertor.toEntity( prod ) );
-      }
-      catch( IllegalArgumentException e )
-      {
-         throw new ResponseStatusException( HttpStatus.NOT_FOUND );
       }
    }
 

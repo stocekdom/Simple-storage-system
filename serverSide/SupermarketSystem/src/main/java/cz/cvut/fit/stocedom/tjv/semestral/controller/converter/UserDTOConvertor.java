@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.tjv.semestral.controller.converter;
 
+import cz.cvut.fit.stocedom.tjv.semestral.controller.DTOIllegalArgumentException;
 import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.UserDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.User;
@@ -32,7 +33,7 @@ public class UserDTOConvertor implements DTOConvertor<UserDTO, User>
    }
 
    @Override
-   public User toEntity( UserDTO userDTO )
+   public User toEntity( UserDTO userDTO ) throws DTOIllegalArgumentException
    {
       return new User(
             userDTO.getUsername(),
@@ -44,7 +45,7 @@ public class UserDTOConvertor implements DTOConvertor<UserDTO, User>
             userDTO.getWage(),
             // TODO fix if null
             userDTO.getCreatedOrders().stream().map( orderUPService::readById ).map( ( order )->order.orElseThrow(
-                  ()->new IllegalArgumentException( "Received list contains order that doesn't exist" ) ) ).toList()
+                  ()->new DTOIllegalArgumentException( "Received list contains order that doesn't exist" ) ) ).toList()
       );
    }
 }
