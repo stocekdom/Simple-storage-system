@@ -11,13 +11,13 @@ public class UserDTO
    private String firstName;
    private String lastName;
    private LocalDate dateOfBirth;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
+   @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private String userEmail;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
+   @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private String phoneNumber;
    @JsonInclude( JsonInclude.Include.NON_DEFAULT )
    private Integer wage = 0;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
+   @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private Collection<Long> createdOrders;
 
    public UserDTO( String username, String firstName, String lastName, LocalDate dateOfBirth, String userEmail,

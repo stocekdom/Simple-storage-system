@@ -97,18 +97,21 @@ public class OrderUPController
    @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all orders" ) } )
    public Collection<OrderUPDTO> readAllOrders()
    {
-      return orderUPService.readAll().stream().map( orderUPDTOConvertor::toDTO ).toList();
+      Collection<OrderUP> result = orderUPService.readAll();
+      return result == null ? null : result.stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping( "/byUser/{id}" )
    public Collection<OrderUPDTO> readOrdersByUser( @PathVariable String id )
    {
-      return orderUPService.readOrdersByUser( id ).stream().map( orderUPDTOConvertor::toDTO ).toList();
+      Collection<OrderUP> result = orderUPService.readOrdersByUser( id );
+      return result == null ? null : result.stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping( "/forProduct/{id}" )
    public Collection<OrderUPDTO> readOrdersForProduct( @PathVariable String id )
    {
-      return orderUPService.readOrdersForProduct( id ).stream().map( orderUPDTOConvertor::toDTO ).toList();
+      Collection<OrderUP> result = orderUPService.readOrdersForProduct( id );
+      return result == null ? null : result.stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 }

@@ -10,9 +10,9 @@ public class ProductDTO
    private Double pricePerUnitType;
    private String currency;
    private String unitType;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
+   @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private Collection<String> productCategories;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
+   @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private Collection<Long> ordersForProduct;
 
    public ProductDTO( String productName, Double pricePerUnitType, String currency, String unitType,

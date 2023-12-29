@@ -7,9 +7,9 @@ import java.util.Collection;
 public class CategoryDTO
 {
    private String categoryName;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
+   @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private String description;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
+   @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private Collection<String> productsInCategory;
 
    public CategoryDTO( String categoryName, String description, Collection<String> productsInCategory )

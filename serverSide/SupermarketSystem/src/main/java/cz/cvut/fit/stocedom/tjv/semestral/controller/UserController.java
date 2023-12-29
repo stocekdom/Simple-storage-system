@@ -91,6 +91,7 @@ public class UserController
    @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all users" ) } )
    public Collection<UserDTO> readAllUsers()
    {
-      return userService.readAll().stream().map( userDTOConvertor::toDTO ).toList();
+      Collection<User> result = userService.readAll();
+      return result == null ? null : result.stream().map( userDTOConvertor::toDTO ).toList();
    }
 }

@@ -23,7 +23,8 @@ public class CategoryDTOConvertor implements DTOConvertor<CategoryDTO, Category>
       return new CategoryDTO(
             category.getCategoryName(),
             category.getDescription(),
-            category.getProductsInCategory().stream().map( Product::getId ).toList()
+            category.getProductsInCategory() == null ? null : category.getProductsInCategory().stream().map(
+                  Product::getId ).toList()
       );
    }
 
@@ -33,7 +34,8 @@ public class CategoryDTOConvertor implements DTOConvertor<CategoryDTO, Category>
       return new Category(
             categoryDTO.getCategoryName(),
             categoryDTO.getDescription(),
-            categoryDTO.getProductsInCategory().stream().map( productService::readById ).map( ( prod )->prod.orElseThrow(
+            categoryDTO.getProductsInCategory() == null ? null : categoryDTO.getProductsInCategory().stream().map(
+                  productService::readById ).map( ( prod )->prod.orElseThrow(
                   ()->new DTOIllegalArgumentException( "Received list contains product that doesn't exist" ) ) ).toList()
       );
    }
