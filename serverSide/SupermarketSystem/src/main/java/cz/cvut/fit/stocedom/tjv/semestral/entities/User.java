@@ -1,6 +1,5 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
@@ -21,11 +20,8 @@ public class User implements MainEntity<String>
    private String lastName;
    @Column( nullable = false )
    private LocalDate dateOfBirth;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
    private String userEmail;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
    private String phoneNumber;
-   @JsonInclude( JsonInclude.Include.NON_DEFAULT )
    private Integer wage = 0;
    @OneToMany( mappedBy = "orderedByUser" )
    private Collection<OrderUP> createdOrders;

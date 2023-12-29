@@ -1,8 +1,10 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 
 import java.util.Collection;
 import java.util.Objects;
@@ -14,10 +16,8 @@ public class Category implements MainEntity<String>
    @Id
    @Column( nullable = false )
    private String categoryName;
-   @JsonInclude( JsonInclude.Include.NON_NULL )
    private String description;
    @ManyToMany( mappedBy = "productCategories" )
-   @JsonInclude( JsonInclude.Include.NON_NULL )
    private Collection<Product> productsInCategory;
 
    public Category()

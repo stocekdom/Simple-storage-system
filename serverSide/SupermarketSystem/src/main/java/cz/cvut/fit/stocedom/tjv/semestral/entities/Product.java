@@ -1,6 +1,5 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
@@ -20,10 +19,8 @@ public class Product implements MainEntity<String>
    @Column( nullable = false )
    private String unitType;
    @ManyToMany
-   @JsonInclude( JsonInclude.Include.NON_NULL )
    private Collection<Category> productCategories;
    @OneToMany( mappedBy = "orderedProduct" )
-   @JsonInclude( JsonInclude.Include.NON_NULL )
    private Collection<OrderUP> ordersForProduct;
 
    public Product()
