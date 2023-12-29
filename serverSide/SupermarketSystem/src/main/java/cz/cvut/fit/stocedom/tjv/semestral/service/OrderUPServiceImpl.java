@@ -2,7 +2,7 @@ package cz.cvut.fit.stocedom.tjv.semestral.service;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.OrderUPRepository;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -36,7 +36,7 @@ public class OrderUPServiceImpl extends CrudServiceImpl<OrderUP, Long> implement
    }
 
    @Override
-   protected CrudRepository<OrderUP, Long> getRepository()
+   protected JpaRepository<OrderUP, Long> getRepository()
    {
       return orderUPRepository;
    }

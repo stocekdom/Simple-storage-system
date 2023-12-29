@@ -1,6 +1,5 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
@@ -28,7 +27,6 @@ public class User implements MainEntity<String>
    private String phoneNumber;
    @JsonInclude( JsonInclude.Include.NON_DEFAULT )
    private Integer wage = 0;
-   @JsonIgnore
    @OneToMany( mappedBy = "orderedByUser" )
    private Collection<OrderUP> createdOrders;
 
@@ -46,6 +44,19 @@ public class User implements MainEntity<String>
       this.firstName = firstName;
       this.lastName = lastName;
       this.dateOfBirth = dateOfBirth;
+   }
+
+   public User( String username, String firstName, String lastName, LocalDate dateOfBirth, String userEmail,
+                String phoneNumber, Integer wage, Collection<OrderUP> createdOrders )
+   {
+      this.username = username;
+      this.firstName = firstName;
+      this.lastName = lastName;
+      this.dateOfBirth = dateOfBirth;
+      this.userEmail = userEmail;
+      this.phoneNumber = phoneNumber;
+      this.wage = wage;
+      this.createdOrders = createdOrders;
    }
 
    @Override
