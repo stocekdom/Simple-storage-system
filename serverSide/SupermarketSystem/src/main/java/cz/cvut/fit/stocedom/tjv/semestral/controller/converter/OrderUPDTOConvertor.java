@@ -4,7 +4,9 @@ import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.OrderUPDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP;
 import cz.cvut.fit.stocedom.tjv.semestral.service.ProductService;
 import cz.cvut.fit.stocedom.tjv.semestral.service.UserService;
+import org.springframework.stereotype.Component;
 
+@Component
 public class OrderUPDTOConvertor implements DTOConvertor<OrderUPDTO, OrderUP>
 {
    private final UserService userService;

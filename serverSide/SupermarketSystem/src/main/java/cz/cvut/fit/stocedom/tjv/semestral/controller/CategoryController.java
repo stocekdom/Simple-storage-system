@@ -1,7 +1,10 @@
 package cz.cvut.fit.stocedom.tjv.semestral.controller;
 
+import cz.cvut.fit.stocedom.tjv.semestral.controller.converter.CategoryDTOConvertor;
+import cz.cvut.fit.stocedom.tjv.semestral.controller.converter.ProductDTOConvertor;
+import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.CategoryDTO;
+import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.ProductDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
-import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.service.CategoryService;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -12,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -19,22 +23,26 @@ import java.util.Optional;
 public class CategoryController
 {
    private final CategoryService categoryService;
+   private final CategoryDTOConvertor categoryDTOConvertor;
+   private final ProductDTOConvertor productDTOConvertor;
 
-   public CategoryController( CategoryService categoryService )
+   public CategoryController( CategoryService categoryService, CategoryDTOConvertor categoryDTOConvertor,
+                              ProductDTOConvertor productDTOConvertor )
    {
       this.categoryService = categoryService;
+      this.categoryDTOConvertor = categoryDTOConvertor;
+      this.productDTOConvertor = productDTOConvertor;
    }
-
 
    @PostMapping
    @ApiResponses( { @ApiResponse( responseCode = "409", description = "Duplicate category name" ),
          @ApiResponse( responseCode = "400", description = "Null argument entered in non-nullable field" ),
          @ApiResponse( responseCode = "200", description = "Category created successfully" ) } )
-   public Category create( @RequestBody Category cat )
+   public CategoryDTO create( @RequestBody CategoryDTO cat )
    {
       try
       {
-         return categoryService.create( cat );
+         return categoryDTOConvertor.toDTO( categoryService.create( categoryDTOConvertor.toEntity( cat ) ) );
       }
       catch( IllegalArgumentException e )
       {
@@ -49,11 +57,11 @@ public class CategoryController
    @PutMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Category not found" ),
          @ApiResponse( responseCode = "200", description = "Category updated successfully" ) } )
-   public void update( @PathVariable String id, @RequestBody Category cat )
+   public void update( @PathVariable String id, @RequestBody CategoryDTO cat )
    {
       try
       {
-         categoryService.update( id, cat );
+         categoryService.update( id, categoryDTOConvertor.toEntity( cat ) );
       }
       catch( IllegalArgumentException e )
       {
@@ -71,7 +79,7 @@ public class CategoryController
    @GetMapping( "/{id}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Category not found" ),
          @ApiResponse( responseCode = "200", description = "Category found successfully" ) } )
-   public Category readCategory( @PathVariable( "id" ) String categoryName )
+   public CategoryDTO readCategory( @PathVariable( "id" ) String categoryName )
    {
       Optional<Category> cat = categoryService.readById( categoryName );
 
@@ -80,24 +88,24 @@ public class CategoryController
          throw new ResponseStatusException( HttpStatus.NOT_FOUND );
       }
 
-      return cat.get();
+      return categoryDTOConvertor.toDTO( cat.get() );
    }
 
    @GetMapping
    @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all categories" ) } )
-   public Iterable<Category> readAllCategories()
+   public List<CategoryDTO> readAllCategories()
    {
-      return categoryService.readAll();
+      return categoryService.readAll().stream().map( categoryDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping( "/{id}/products" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Category not found" ),
          @ApiResponse( responseCode = "200", description = "Categories found successfully" ) } )
-   public Collection<Product> readProductsInCategory( @PathVariable( "id" ) String categoryName )
+   public Collection<ProductDTO> readProductsInCategory( @PathVariable( "id" ) String categoryName )
    {
       try
       {
-         return categoryService.readAllProductsInCategory( categoryName );
+         return categoryService.readAllProductsInCategory( categoryName ).stream().map( productDTOConvertor::toDTO ).toList();
       }
       catch( IllegalArgumentException e )
       {

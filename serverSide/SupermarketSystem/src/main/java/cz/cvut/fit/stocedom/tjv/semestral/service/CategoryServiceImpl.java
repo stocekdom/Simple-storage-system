@@ -3,7 +3,7 @@ package cz.cvut.fit.stocedom.tjv.semestral.service;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.CategoryRepository;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -33,7 +33,7 @@ public class CategoryServiceImpl extends CrudServiceImpl<Category, String> imple
    }
 
    @Override
-   protected CrudRepository<Category, String> getRepository()
+   protected JpaRepository<Category, String> getRepository()
    {
       return categoryRepository;
    }

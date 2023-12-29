@@ -1,8 +1,9 @@
 package cz.cvut.fit.stocedom.tjv.semestral.service;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.MainEntity;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements CrudService<T, ID>
@@ -27,7 +28,7 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
    }
 
    @Override
-   public Iterable<T> readAll()
+   public List<T> readAll()
    {
       return getRepository().findAll();
    }
@@ -53,5 +54,5 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
       getRepository().deleteById( id );
    }
 
-   protected abstract CrudRepository<T, ID> getRepository();
+   protected abstract JpaRepository<T, ID> getRepository();
 }

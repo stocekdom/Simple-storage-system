@@ -5,7 +5,7 @@ import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.CategoryRepository;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.ProductRepository;
 import jakarta.transaction.Transactional;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -69,7 +69,7 @@ public class ProductServiceImpl extends CrudServiceImpl<Product, String> impleme
    }
 
    @Override
-   protected CrudRepository<Product, String> getRepository()
+   protected JpaRepository<Product, String> getRepository()
    {
       return this.productRepository;
    }

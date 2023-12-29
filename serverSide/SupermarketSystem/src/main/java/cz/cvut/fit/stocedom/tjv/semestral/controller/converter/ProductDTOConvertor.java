@@ -6,7 +6,9 @@ import cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.service.CategoryService;
 import cz.cvut.fit.stocedom.tjv.semestral.service.OrderUPService;
+import org.springframework.stereotype.Component;
 
+@Component
 public class ProductDTOConvertor implements DTOConvertor<ProductDTO, Product>
 {
    private final OrderUPService orderUPService;

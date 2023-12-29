@@ -4,7 +4,9 @@ import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.CategoryDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.service.ProductService;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CategoryDTOConvertor implements DTOConvertor<CategoryDTO, Category>
 {
    private final ProductService productService;

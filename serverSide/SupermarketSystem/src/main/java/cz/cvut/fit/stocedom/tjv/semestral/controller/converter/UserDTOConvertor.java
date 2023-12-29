@@ -4,7 +4,9 @@ import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.UserDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.OrderUP;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.User;
 import cz.cvut.fit.stocedom.tjv.semestral.service.OrderUPService;
+import org.springframework.stereotype.Component;
 
+@Component
 public class UserDTOConvertor implements DTOConvertor<UserDTO, User>
 {
    private final OrderUPService orderUPService;
