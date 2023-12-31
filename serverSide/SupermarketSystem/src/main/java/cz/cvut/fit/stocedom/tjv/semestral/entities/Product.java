@@ -3,6 +3,7 @@ package cz.cvut.fit.stocedom.tjv.semestral.entities;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Objects;
 
@@ -21,9 +22,9 @@ public class Product implements MainEntity<String>
    @Column( nullable = false )
    private String manufacturer;
    @ManyToMany
-   private Collection<Category> productCategories;
+   private Collection<Category> productCategories = new ArrayList<>();
    @OneToMany( mappedBy = "orderedProduct" )
-   private Collection<OrderUP> ordersForProduct;
+   private Collection<OrderUP> ordersForProduct = new ArrayList<>();
 
    public Product()
    {

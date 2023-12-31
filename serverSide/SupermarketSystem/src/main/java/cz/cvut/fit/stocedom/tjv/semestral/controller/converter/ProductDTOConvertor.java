@@ -30,9 +30,8 @@ public class ProductDTOConvertor implements DTOConvertor<ProductDTO, Product>
             product.getCurrency(),
             product.getUnitType(),
             product.getManufacturer(),
-            product.getProductCategories() == null ? null : product.getProductCategories().stream().map(
-                  Category::getId ).toList(),
-            product.getOrdersForProduct() == null ? null : product.getOrdersForProduct().stream().map( OrderUP::getId ).toList()
+            product.getProductCategories().stream().map( Category::getId ).toList(),
+            product.getOrdersForProduct().stream().map( OrderUP::getId ).toList()
       );
    }
 
@@ -45,11 +44,9 @@ public class ProductDTOConvertor implements DTOConvertor<ProductDTO, Product>
             productDTO.getCurrency(),
             productDTO.getUnitType(),
             productDTO.getManufacturer(),
-            productDTO.getProductCategories() == null ? null : productDTO.getProductCategories().stream().map(
-                  categoryService::readById ).map( ( cat )->cat.orElseThrow(
+            productDTO.getProductCategories().stream().map( categoryService::readById ).map( ( cat )->cat.orElseThrow(
                   ()->new DTOIllegalArgumentException( "Received list contains category that doesn't exist" ) ) ).toList(),
-            productDTO.getOrdersForProduct() == null ? null : productDTO.getOrdersForProduct().stream().map(
-                  orderUPService::readById ).map( ( order )->order.orElseThrow(
+            productDTO.getOrdersForProduct().stream().map( orderUPService::readById ).map( ( order )->order.orElseThrow(
                   ()->new IllegalArgumentException( "Received list contains order that doesn't exist" ) ) ).toList()
       );
    }

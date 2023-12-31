@@ -3,6 +3,7 @@ package cz.cvut.fit.stocedom.tjv.semestral.controller.dto;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Collection;
 
 public class UserDTO
@@ -18,7 +19,7 @@ public class UserDTO
    @JsonInclude( JsonInclude.Include.NON_DEFAULT )
    private Integer wage = 0;
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
-   private Collection<Long> createdOrders;
+   private Collection<Long> createdOrders = new ArrayList<>();
 
    public UserDTO( String username, String firstName, String lastName, LocalDate dateOfBirth, String userEmail,
                    String phoneNumber, Integer wage, Collection<Long> createdOrders )

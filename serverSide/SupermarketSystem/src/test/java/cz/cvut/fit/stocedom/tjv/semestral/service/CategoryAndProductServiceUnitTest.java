@@ -58,6 +58,7 @@ public class CategoryAndProductServiceUnitTest
       Mockito.verify( categoryRepository, Mockito.never() ).save( Mockito.any() );
    }
 
+   @Test
    void missingProduct()
    {
       Mockito.when( categoryRepository.findById( cat1.getId() ) ).thenReturn( Optional.of( cat1 ) );

@@ -2,6 +2,7 @@ package cz.cvut.fit.stocedom.tjv.semestral.controller.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 
+import java.util.ArrayList;
 import java.util.Collection;
 
 public class ProductDTO
@@ -12,9 +13,9 @@ public class ProductDTO
    private String unitType;
    private String manufacturer;
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
-   private Collection<String> productCategories;
+   private Collection<String> productCategories = new ArrayList<>();
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
-   private Collection<Long> ordersForProduct;
+   private Collection<Long> ordersForProduct = new ArrayList<>();
 
    public ProductDTO( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer, Collection<String> productCategories, Collection<Long> ordersForProduct )
    {
