@@ -114,4 +114,11 @@ public class OrderUPController
       Collection<OrderUP> result = orderUPService.readOrdersForProduct( id );
       return result == null ? null : result.stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
+
+   @GetMapping( "/higherThan/{value}" )
+   public Collection<OrderUPDTO> readOrdersMoreExpensiveThan( @PathVariable Double value )
+   {
+      Collection<OrderUP> result = orderUPService.readOrdersMoreExpensiveThan( value );
+      return result == null ? null : result.stream().map( orderUPDTOConvertor::toDTO ).toList();
+   }
 }

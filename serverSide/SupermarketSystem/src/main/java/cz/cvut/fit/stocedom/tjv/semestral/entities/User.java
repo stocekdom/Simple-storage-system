@@ -26,10 +26,6 @@ public class User implements MainEntity<String>
    @OneToMany( mappedBy = "orderedByUser" )
    private Collection<OrderUP> createdOrders;
 
-   //private Role userRole;
-   //private Collection<Product> addedProducts;
-   //private Collection<Category> addedCategories;
-   // REGISTRATION DATE
    public User()
    {
    }
