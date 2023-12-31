@@ -18,6 +18,8 @@ public class Product implements MainEntity<String>
    private String currency;
    @Column( nullable = false )
    private String unitType;
+   @Column( nullable = false )
+   private String manufacturer;
    @ManyToMany
    private Collection<Category> productCategories;
    @OneToMany( mappedBy = "orderedProduct" )
@@ -27,21 +29,23 @@ public class Product implements MainEntity<String>
    {
    }
 
-   public Product( String productName, double pricePerUnitType, String currency, String unitType )
+   public Product( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer )
    {
       this.productName = productName;
       this.pricePerUnitType = pricePerUnitType;
       this.currency = currency;
       this.unitType = unitType;
+      this.manufacturer = manufacturer;
    }
 
-   public Product( String productName, Double pricePerUnitType, String currency, String unitType,
+   public Product( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer,
                    Collection<Category> productCategories, Collection<OrderUP> ordersForProduct )
    {
       this.productName = productName;
       this.pricePerUnitType = pricePerUnitType;
       this.currency = currency;
       this.unitType = unitType;
+      this.manufacturer = manufacturer;
       this.productCategories = productCategories;
       this.ordersForProduct = ordersForProduct;
    }
@@ -57,16 +61,17 @@ public class Product implements MainEntity<String>
    {
       if( productName == null || pricePerUnitType == null || currency == null || unitType == null )
       {
-         throw new NullArgumentEntered( "Null argument when creating product (" + productName + ", "
-               + pricePerUnitType + ", " + currency + ", " + unitType + ")" );
+         throw new NullArgumentEntered(
+               "Null argument when creating product (" + productName + ", " + pricePerUnitType + ", " + currency + ", " + unitType + ")" );
       }
    }
 
    @Override
    public String toString()
    {
-      StringBuilder message = new StringBuilder( "Product: " ).append( productName ).append( ", Price: " )
-            .append( pricePerUnitType ).append( currency ).append( "/ " ).append( unitType );
+      StringBuilder message = new StringBuilder( "Product: " ).
+            append( productName ).append( ", Price: " ).append( pricePerUnitType ).append( currency ).
+            append( "/ " ).append( unitType ).append( ", Manufacturer: " ).append( manufacturer );
 
       return message.toString();
    }
@@ -105,7 +110,7 @@ public class Product implements MainEntity<String>
       return pricePerUnitType;
    }
 
-   public void setPricePerUnitType( double pricePerUnitType )
+   public void setPricePerUnitType( Double pricePerUnitType )
    {
       this.pricePerUnitType = pricePerUnitType;
    }
@@ -128,6 +133,16 @@ public class Product implements MainEntity<String>
    public void setUnitType( String unitType )
    {
       this.unitType = unitType;
+   }
+
+   public String getManufacturer()
+   {
+      return manufacturer;
+   }
+
+   public void setManufacturer( String manufacturer )
+   {
+      this.manufacturer = manufacturer;
    }
 
    public Collection<Category> getProductCategories()

@@ -23,7 +23,6 @@ public class ProductServiceImpl extends CrudServiceImpl<Product, String> impleme
       this.categoryRepository = categoryRepository;
    }
 
-   // TODO ask if transactional is better than method in repo
    @Transactional
    public void addToCategory( String product, String category ) throws IllegalArgumentException, ProductAlreadyInCategory
    {
