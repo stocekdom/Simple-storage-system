@@ -1,7 +1,8 @@
-package cz.cvut.fit.stocedom.tjv.semestral.service;
+package cz.cvut.fit.stocedom.tjv.semestral.unit;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.User;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.UserRepository;
+import cz.cvut.fit.stocedom.tjv.semestral.service.UserService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

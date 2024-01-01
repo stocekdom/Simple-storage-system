@@ -1,9 +1,12 @@
-package cz.cvut.fit.stocedom.tjv.semestral.service;
+package cz.cvut.fit.stocedom.tjv.semestral.unit;
 
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.CategoryRepository;
 import cz.cvut.fit.stocedom.tjv.semestral.repository.ProductRepository;
+import cz.cvut.fit.stocedom.tjv.semestral.service.CategoryService;
+import cz.cvut.fit.stocedom.tjv.semestral.service.ProductAlreadyInCategory;
+import cz.cvut.fit.stocedom.tjv.semestral.service.ProductService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -81,5 +84,20 @@ public class CategoryAndProductServiceUnitTest
 
       Mockito.verify( productRepository, Mockito.never() ).save( Mockito.any() );
       Mockito.verify( categoryRepository, Mockito.never() ).save( Mockito.any() );
+   }
+
+   @Test
+   void addProductToCategory()
+   {
+      Mockito.when( categoryRepository.findById( cat2.getId() ) ).thenReturn( Optional.of( cat2 ) );
+      Mockito.when( productRepository.findById( prod1.getId() ) ).thenReturn( Optional.of( prod1 ) );
+
+      productService.addToCategory( prod1.getId(), cat2.getId() );
+
+      Assertions.assertTrue( prod1.getProductCategories().contains( cat2 ) );
+      Assertions.assertTrue( cat2.getProductsInCategory().contains( prod1 ) );
+
+      Mockito.verify( productRepository, Mockito.times( 1 ) ).save( prod1 );
+      Mockito.verify( categoryRepository, Mockito.times( 1 ) ).save( cat2 );
    }
 }
