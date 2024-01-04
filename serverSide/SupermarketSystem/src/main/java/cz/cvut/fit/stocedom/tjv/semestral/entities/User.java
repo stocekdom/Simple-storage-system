@@ -24,7 +24,7 @@ public class User implements MainEntity<String>
    private String userEmail;
    private String phoneNumber;
    private Integer wage = 0;
-   @OneToMany( mappedBy = "orderedByUser" )
+   @OneToMany( mappedBy = "orderedByUser", cascade = CascadeType.ALL, orphanRemoval = true )
    private Collection<OrderUP> createdOrders = new ArrayList<>();
 
    public User()

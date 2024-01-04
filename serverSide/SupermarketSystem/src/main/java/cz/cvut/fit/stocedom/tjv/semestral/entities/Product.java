@@ -23,7 +23,7 @@ public class Product implements MainEntity<String>
    private String manufacturer;
    @ManyToMany
    private Collection<Category> productCategories = new ArrayList<>();
-   @OneToMany( mappedBy = "orderedProduct" )
+   @OneToMany( mappedBy = "orderedProduct", cascade = CascadeType.ALL, orphanRemoval = true )
    private Collection<OrderUP> ordersForProduct = new ArrayList<>();
 
    public Product()

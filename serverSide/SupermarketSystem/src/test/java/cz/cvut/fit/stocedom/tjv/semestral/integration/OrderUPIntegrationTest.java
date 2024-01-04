@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.data.jdbc.DataJdbcTest;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -19,7 +19,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-@DataJdbcTest
+@SpringBootTest
 public class OrderUPIntegrationTest
 {
    @Autowired
@@ -44,6 +44,10 @@ public class OrderUPIntegrationTest
    @BeforeEach
    void initData()
    {
+      productRepository.deleteAll();
+      userRepository.deleteAll();
+      orderUPRepository.deleteAll();
+
       user1 = new User( "tester", "Mr", "Tester", LocalDate.of( 1997, 7, 12 ) );
       user2 = new User( "buyer", "Mr", "Buyer", LocalDate.of( 1965, 12, 23 ) );
       prod1 = new Product( "Yogurt", 15D, "Kc", "Ks", "Yogobela" );
@@ -52,7 +56,7 @@ public class OrderUPIntegrationTest
       order2P1U2 = new OrderUP( LocalDateTime.of( 2023, 1, 1, 10, 30 ), 4, user2, prod1 );
       order3MoreThanP2U2 = new OrderUP( LocalDateTime.of( 2023, 1, 1, 10, 30 ), 10, user2, prod2 );
       orderNew = new OrderUP( LocalDateTime.of( 2023, 1, 4, 10, 30 ), 1, user1, prod2 );
-      orderUpdate = new OrderUP( LocalDateTime.of( 2023, 1, 1, 14, 30 ), 2, user2, prod2 );
+      orderUpdate = new OrderUP( LocalDateTime.of( 2023, 1, 1, 14, 30 ), 2, user1, prod2 );
 
       userRepository.save( user1 );
       userRepository.save( user2 );
@@ -64,6 +68,31 @@ public class OrderUPIntegrationTest
    }
 
    @Test
+   void ordersForProduct()
+   {
+      Collection<OrderUP> res = orderUPService.readOrdersForProduct( prod1.getId() );
+      System.out.println( res );
+      Assertions.assertEquals( List.of( order1P1U1, order2P1U2 ), res );
+   }
+
+   @Test
+   void ordersByUser()
+   {
+      Collection<OrderUP> res = orderUPService.readOrdersByUser( user2.getId() );
+      //System.out.println( res );
+      Assertions.assertEquals( List.of( order2P1U2, order3MoreThanP2U2 ), res );
+   }
+
+   @Test
+   void ordersMoreExpensiveThan()
+   {
+      Collection<OrderUP> res1 = orderUPService.readOrdersMoreExpensiveThan( 249D );
+      Assertions.assertEquals( res1, List.of( order3MoreThanP2U2 ) );
+      Collection<OrderUP> res2 = orderUPService.readOrdersMoreExpensiveThan( 250D );
+      Assertions.assertTrue( res2.isEmpty() );
+   }
+
+   @Test
    void addOrderAndRead()
    {
       OrderUP res = orderUPService.create( orderNew );
@@ -71,7 +100,7 @@ public class OrderUPIntegrationTest
       Assertions.assertEquals( res, orderNew );
       Optional<OrderUP> search = orderUPService.readById( orderNew.getId() );
       Assertions.assertFalse( search.isEmpty() );
-      Assertions.assertEquals( res, search.get() );
+      Assertions.assertEquals( search.get(), res );
    }
 
    @Test
@@ -86,28 +115,5 @@ public class OrderUPIntegrationTest
       Assertions.assertFalse( search.isEmpty() );
       Assertions.assertEquals( search.get(), res );
       Assertions.assertEquals( search.get().getTimeOfOrder(), LocalDateTime.of( 2024, 1, 2, 22, 45 ) );
-   }
-
-   @Test
-   void ordersForProduct()
-   {
-      Collection<OrderUP> res = orderUPService.readOrdersForProduct( prod1.getId() );
-      Assertions.assertEquals( res, List.of( order1P1U1, order2P1U2 ) );
-   }
-
-   @Test
-   void ordersByUser()
-   {
-      Collection<OrderUP> res = orderUPService.readOrdersByUser( user2.getId() );
-      Assertions.assertEquals( res, List.of( order2P1U2, order3MoreThanP2U2 ) );
-   }
-
-   @Test
-   void ordersMoreExpensiveThan()
-   {
-      Collection<OrderUP> res1 = orderUPService.readOrdersMoreExpensiveThan( 249D );
-      Assertions.assertEquals( res1, List.of( order3MoreThanP2U2) );
-      Collection<OrderUP> res2 = orderUPService.readOrdersMoreExpensiveThan( 250D );
-      Assertions.assertTrue( res2.isEmpty() );
    }
 }
