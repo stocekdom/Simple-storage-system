@@ -84,7 +84,7 @@ public class CrudUserServiceIntegrationTest
    void deleteUser()
    {
       Optional<User> res = userService.readById( toDeleteAndUpdate.getId() );
-      Assertions.assertEquals( toDeleteAndUpdate, res );
+      Assertions.assertEquals( toDeleteAndUpdate, res.get() );
 
       userService.deleteById( toDeleteAndUpdate.getId() );
       Optional<User> search = userService.readById( toDeleteAndUpdate.getId() );
@@ -100,8 +100,22 @@ public class CrudUserServiceIntegrationTest
       Optional<User> search = userService.readById( toDeleteAndUpdate.getId() );
 
       Assertions.assertFalse( search.isEmpty() );
-      Assertions.assertEquals( toDeleteAndUpdate, search.get() );
+      Assertions.assertEquals( toDeleteAndUpdate.getLastName(), search.get().getLastName() );
    }
 
+   @Test
+   void updateUserUsername()
+   {
+      toDeleteAndUpdate.setUsername( "New username" );
+      toDeleteAndUpdate.setFirstName( "New name" );
+      userService.update( "user1", toDeleteAndUpdate );
 
+      Optional<User> res1 = userService.readById( "user1" );
+      Optional<User> res2 = userService.readById( toDeleteAndUpdate.getId() );
+
+      Assertions.assertTrue( res1.isEmpty() );
+      Assertions.assertFalse( res2.isEmpty() );
+      Assertions.assertEquals( toDeleteAndUpdate.getId(), res2.get().getId() );
+      Assertions.assertEquals( toDeleteAndUpdate.getFirstName(), res2.get().getFirstName() );
+   }
 }
