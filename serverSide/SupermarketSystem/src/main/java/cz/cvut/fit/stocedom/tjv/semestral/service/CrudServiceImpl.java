@@ -45,7 +45,7 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
          getRepository().deleteById( id );
       }
 
-       getRepository().save( e );
+      getRepository().save( e );
    }
 
    @Override

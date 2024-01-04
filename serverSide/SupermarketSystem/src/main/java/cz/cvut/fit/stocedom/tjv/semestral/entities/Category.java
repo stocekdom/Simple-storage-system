@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Objects;
 
@@ -18,7 +19,7 @@ public class Category implements MainEntity<String>
    private String categoryName;
    private String description;
    @ManyToMany( mappedBy = "productCategories" )
-   private Collection<Product> productsInCategory;
+   private Collection<Product> productsInCategory = new ArrayList<>();
 
    public Category()
    {

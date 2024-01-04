@@ -28,7 +28,7 @@ public class UserDTOConvertor implements DTOConvertor<UserDTO, User>
             user.getUserEmail(),
             user.getPhoneNumber(),
             user.getWage(),
-            user.getCreatedOrders() == null ? null : user.getCreatedOrders().stream().map( OrderUP::getId ).toList() );
+            user.getCreatedOrders().stream().map( OrderUP::getId ).toList() );
    }
 
    @Override
@@ -42,8 +42,7 @@ public class UserDTOConvertor implements DTOConvertor<UserDTO, User>
             userDTO.getUserEmail(),
             userDTO.getPhoneNumber(),
             userDTO.getWage(),
-            userDTO.getCreatedOrders() == null ? null : userDTO.getCreatedOrders().stream().map( orderUPService::readById ).map(
-                  ( order )->order.orElseThrow(
-                        ()->new DTOIllegalArgumentException( "Received list contains order that doesn't exist" ) ) ).toList() );
+            userDTO.getCreatedOrders().stream().map( orderUPService::readById ).map( ( order )->order.orElseThrow(
+                  ()->new DTOIllegalArgumentException( "Received list contains order that doesn't exist" ) ) ).toList() );
    }
 }

@@ -73,7 +73,8 @@ public class OrderUP implements MainEntity<Long>
    {
       if( obj instanceof OrderUP o )
       {
-         return Objects.equals( orderId, o.orderId );
+         return ( Objects.equals( timeOfOrder, o.timeOfOrder ) && Objects.equals( amount, o.amount ) && Objects.equals(
+               orderedByUser, o.orderedByUser ) && Objects.equals( orderedProduct, o.orderedProduct ) );
       }
       else
       {

@@ -5,7 +5,6 @@ import cz.cvut.fit.stocedom.tjv.semestral.controller.converter.ProductDTOConvert
 import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.CategoryDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.ProductDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Category;
-import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.service.CategoryService;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -105,8 +104,7 @@ public class CategoryController
    @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all categories" ) } )
    public Collection<CategoryDTO> readAllCategories()
    {
-      Collection<Category> result = categoryService.readAll();
-      return result == null ? null : result.stream().map( categoryDTOConvertor::toDTO ).toList();
+      return categoryService.readAll().stream().map( categoryDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping( "/{id}/products" )
@@ -116,8 +114,7 @@ public class CategoryController
    {
       try
       {
-         Collection<Product> result = categoryService.readAllProductsInCategory( categoryName );
-         return result == null ? null : result.stream().map( productDTOConvertor::toDTO ).toList();
+         return categoryService.readAllProductsInCategory( categoryName ).stream().map( productDTOConvertor::toDTO ).toList();
       }
       catch( IllegalArgumentException e )
       {

@@ -4,6 +4,7 @@ import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Objects;
 
@@ -23,8 +24,8 @@ public class User implements MainEntity<String>
    private String userEmail;
    private String phoneNumber;
    private Integer wage = 0;
-   @OneToMany( mappedBy = "orderedByUser" )
-   private Collection<OrderUP> createdOrders;
+   @OneToMany( mappedBy = "orderedByUser", cascade = CascadeType.ALL, orphanRemoval = true )
+   private Collection<OrderUP> createdOrders = new ArrayList<>();
 
    public User()
    {

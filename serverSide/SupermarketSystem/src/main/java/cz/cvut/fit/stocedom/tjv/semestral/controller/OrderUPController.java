@@ -97,28 +97,24 @@ public class OrderUPController
    @ApiResponses( { @ApiResponse( responseCode = "200", description = "Returned all orders" ) } )
    public Collection<OrderUPDTO> readAllOrders()
    {
-      Collection<OrderUP> result = orderUPService.readAll();
-      return result == null ? null : result.stream().map( orderUPDTOConvertor::toDTO ).toList();
+      return orderUPService.readAll().stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping( "/byUser/{id}" )
    public Collection<OrderUPDTO> readOrdersByUser( @PathVariable String id )
    {
-      Collection<OrderUP> result = orderUPService.readOrdersByUser( id );
-      return result == null ? null : result.stream().map( orderUPDTOConvertor::toDTO ).toList();
+      return orderUPService.readOrdersByUser( id ).stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping( "/forProduct/{id}" )
    public Collection<OrderUPDTO> readOrdersForProduct( @PathVariable String id )
    {
-      Collection<OrderUP> result = orderUPService.readOrdersForProduct( id );
-      return result == null ? null : result.stream().map( orderUPDTOConvertor::toDTO ).toList();
+      return orderUPService.readOrdersForProduct( id ).stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping( "/higherThan/{value}" )
    public Collection<OrderUPDTO> readOrdersMoreExpensiveThan( @PathVariable Double value )
    {
-      Collection<OrderUP> result = orderUPService.readOrdersMoreExpensiveThan( value );
-      return result == null ? null : result.stream().map( orderUPDTOConvertor::toDTO ).toList();
+      return orderUPService.readOrdersMoreExpensiveThan( value ).stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 }
