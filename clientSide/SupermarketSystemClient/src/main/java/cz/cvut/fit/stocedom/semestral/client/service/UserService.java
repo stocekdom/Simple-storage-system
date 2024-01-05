@@ -1,0 +1,41 @@
+package cz.cvut.fit.stocedom.semestral.client.service;
+
+import cz.cvut.fit.stocedom.semestral.client.dto.UserDTO;
+import cz.cvut.fit.stocedom.semestral.client.api_client.UserClient;
+import org.springframework.stereotype.Service;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class UserService
+{
+   private UserClient userClient;
+
+   public UserService( UserClient userClient )
+   {
+      this.userClient = userClient;
+   }
+
+   public List<UserDTO> readOne()
+   {
+      return userClient.readAll();
+   }
+
+   public Collection<UserDTO> readAll()
+   {
+      return userClient.readAll();
+   }
+
+   public void create( UserDTO data )
+   {
+      userClient.create( data );
+   }
+
+   public void update( String id, UserDTO userDto )
+   {
+      userClient.update( id, userDto );
+   }
+
+}

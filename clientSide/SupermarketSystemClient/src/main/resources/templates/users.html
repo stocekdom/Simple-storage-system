@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Social Network | Welcome</title>
+</head>
+<body>
+<nav>
+    <a href="/">Welcome page</a> |
+    <a href="/users">User management</a> |
+    <a href="/posts">Posts</a>
+</nav>
+<main>
+    <div th:if="${error}">
+        <span>ERROR</span>
+    </div>
+    <h1>List of users</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Date of birth</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u: ${allUsers}">
+            <td th:text="${u.username}">test</td>
+            <td th:text="${u.firstName}">nobody</td>
+            <td th:text="${u.lastName}">dsds</td>
+            <td th:text="${u.dateOfBirth}">fffg</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
