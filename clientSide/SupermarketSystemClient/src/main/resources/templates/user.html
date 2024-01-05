@@ -6,14 +6,13 @@
 </head>
 <body>
 <nav>
-    <a href="/">Welcome page</a> |
-    <a href="/users">User management</a> |
-    <a href="/posts">Posts</a>
+    <a href="/">Main page</a> |
+    <a href="/user">Users</a> |
+    <a href="/product">Products</a> |
+    <a href="/category">Categories</a> |
+    <a href="/order">Orders</a> |
 </nav>
 <main>
-    <div th:if="${error}">
-        <span>ERROR</span>
-    </div>
     <h1>List of users</h1>
     <table>
         <thead>
@@ -33,6 +32,7 @@
         </tr>
         </tbody>
     </table>
+    <a th:href="@{/user/add}">Add User</a>
 </main>
 </body>
 </html>

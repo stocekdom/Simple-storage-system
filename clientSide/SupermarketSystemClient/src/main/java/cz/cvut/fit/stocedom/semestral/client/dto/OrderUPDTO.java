@@ -9,6 +9,10 @@ public class OrderUPDTO
    private String orderedByUser;
    private String orderedProduct;
 
+   public OrderUPDTO()
+   {
+   }
+
    public OrderUPDTO( LocalDateTime timeOfOrder, Integer amount, String orderedByUser, String orderedProduct )
    {
       this.timeOfOrder = timeOfOrder;

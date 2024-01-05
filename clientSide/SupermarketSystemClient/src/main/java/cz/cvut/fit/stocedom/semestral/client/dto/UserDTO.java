@@ -1,6 +1,7 @@
 package cz.cvut.fit.stocedom.semestral.client.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ public class UserDTO
    private String username;
    private String firstName;
    private String lastName;
+   @DateTimeFormat(pattern = "yyyy-MM-dd")
    private LocalDate dateOfBirth;
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private String userEmail;
@@ -21,6 +23,10 @@ public class UserDTO
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private Collection<Long> createdOrders = new ArrayList<>();
 
+   public UserDTO()
+   {
+   }
+
    public UserDTO( String username, String firstName, String lastName, LocalDate dateOfBirth, String userEmail,
                    String phoneNumber, Integer wage, Collection<Long> createdOrders )
    {
@@ -30,8 +36,8 @@ public class UserDTO
       this.dateOfBirth = dateOfBirth;
       this.userEmail = userEmail;
       this.phoneNumber = phoneNumber;
-      this.wage = wage;
-      this.createdOrders = createdOrders;
+      this.wage = ( wage == null ? 0 : wage );
+      this.createdOrders = ( createdOrders == null ? new ArrayList<>() : createdOrders );
    }
 
    public String getUsername()

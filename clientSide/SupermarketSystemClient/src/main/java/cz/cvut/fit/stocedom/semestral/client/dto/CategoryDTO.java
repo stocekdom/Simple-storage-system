@@ -1,4 +1,5 @@
 package cz.cvut.fit.stocedom.semestral.client.dto;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.util.ArrayList;
@@ -12,11 +13,15 @@ public class CategoryDTO
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private Collection<String> productsInCategory = new ArrayList<>();
 
+   public CategoryDTO()
+   {
+   }
+
    public CategoryDTO( String categoryName, String description, Collection<String> productsInCategory )
    {
       this.categoryName = categoryName;
       this.description = description;
-      this.productsInCategory = productsInCategory;
+      this.productsInCategory = ( productsInCategory == null ? new ArrayList<>() : productsInCategory );
    }
 
    public String getCategoryName()

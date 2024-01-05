@@ -1,4 +1,5 @@
 package cz.cvut.fit.stocedom.semestral.client.dto;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.util.ArrayList;
@@ -16,15 +17,20 @@ public class ProductDTO
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private Collection<Long> ordersForProduct = new ArrayList<>();
 
-   public ProductDTO( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer, Collection<String> productCategories, Collection<Long> ordersForProduct )
+   public ProductDTO()
+   {
+   }
+
+   public ProductDTO( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer,
+                      Collection<String> productCategories, Collection<Long> ordersForProduct )
    {
       this.productName = productName;
       this.pricePerUnitType = pricePerUnitType;
       this.currency = currency;
       this.unitType = unitType;
       this.manufacturer = manufacturer;
-      this.productCategories = productCategories;
-      this.ordersForProduct = ordersForProduct;
+      this.productCategories = ( productCategories == null ? new ArrayList<>() : productCategories );
+      this.ordersForProduct = ( ordersForProduct == null ? new ArrayList<>() : ordersForProduct );
    }
 
    public String getProductName()
