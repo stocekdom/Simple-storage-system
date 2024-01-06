@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
-public class UserClient
+public class UserClient implements CrudClient<UserDTO, String>
 {
    private final String baseUrl;
    private RestClient userRestClient;
@@ -36,7 +36,6 @@ public class UserClient
    {
       try
       {
-         System.out.println( id );
          return Optional.of( userRestClient.get().uri( "/" + id ).retrieve().toEntity( UserDTO.class ).getBody() );
       }
       catch( HttpClientErrorException.NotFound e )

@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.semestral.client.service;
 
+import cz.cvut.fit.stocedom.semestral.client.api_client.CrudClient;
 import cz.cvut.fit.stocedom.semestral.client.dto.UserDTO;
 import cz.cvut.fit.stocedom.semestral.client.api_client.UserClient;
 import org.springframework.stereotype.Service;
@@ -9,9 +10,9 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class UserService
+public class UserService extends CrudServiceImpl<UserDTO, String>
 {
-   private UserClient userClient;
+   private final UserClient userClient;
 
    public UserService( UserClient userClient )
    {
@@ -46,5 +47,11 @@ public class UserService
    public void delete( String id )
    {
       userClient.delete( id );
+   }
+
+   @Override
+   protected CrudClient getClient()
+   {
+      return userClient;
    }
 }
