@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
+    <title>Supermarket System | Ordering</title>
+</head>
+<body>
+<nav>
+    <a href="/">Main page</a> |
+    <a href="/user">Users</a> |
+    <a href="/product">Products</a> |
+    <a href="/category">Categories</a> |
+    <a href="/order">Orders</a> |
+</nav>
+<main>
+    <h1>Order a product</h1>
+    <form th:action="@{/order/add}" th:object="${order}" method="post">
+
+        <input type="hidden" name="orderIdt" th:value="${order.orderId}"/>
+
+        <label for="amount">Amount:</label>
+        <input type="number" id="amount" name="pname" th:field="*{amount}" required/><br>
+
+        <label for="orderedByUser">Select User:</label>
+        <input type="hidden" name="orderedProduct" th:value="${order.orderedProduct}"/>
+
+        <select id="orderedByUser" name="orderedByUser" th:field="*{orderedByUser}" required>
+            <option th:each="u : ${allUsers}" th:value="${u.username}" th:text="${u.username}"></option>
+        </select><br>
+
+        <button type="submit" class="button">Submit</button>
+    </form>
+</main>
+</body>
+</html>

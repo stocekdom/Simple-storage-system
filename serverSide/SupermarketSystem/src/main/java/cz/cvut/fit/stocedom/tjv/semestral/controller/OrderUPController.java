@@ -9,12 +9,15 @@ import cz.cvut.fit.stocedom.tjv.semestral.service.OrderUPService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Collection;
 import java.util.Optional;
 
+@RestController
+@RequestMapping( value = "/order", produces = MediaType.APPLICATION_JSON_VALUE )
 public class OrderUPController
 {
    private final OrderUPService orderUPService;
@@ -33,6 +36,8 @@ public class OrderUPController
          @ApiResponse( responseCode = "422", description = "Received entity contains ID's that are not in the database" ) } )
    public OrderUPDTO create( @RequestBody OrderUPDTO order )
    {
+      System.out.println(order.getCurrency());
+      System.out.println(order.getTotalPrice());
       try
       {
          return orderUPDTOConvertor.toDTO( orderUPService.create( orderUPDTOConvertor.toEntity( order ) ) );

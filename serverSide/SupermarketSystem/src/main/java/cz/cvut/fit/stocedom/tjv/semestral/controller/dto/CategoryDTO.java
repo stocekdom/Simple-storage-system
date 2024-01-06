@@ -17,7 +17,7 @@ public class CategoryDTO
    {
       this.categoryName = categoryName;
       this.description = description;
-      this.productsInCategory = productsInCategory;
+      this.productsInCategory = ( productsInCategory == null ? new ArrayList<>() : productsInCategory );
    }
 
    public String getCategoryName()

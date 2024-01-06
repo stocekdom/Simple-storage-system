@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
+  <title>Supermarket System | Edit Product</title>
+</head>
+<body>
+<nav>
+  <a href="/">Main page</a> |
+  <a href="/user">Users</a> |
+  <a href="/product">Products</a> |
+  <a href="/category">Categories</a> |
+  <a href="/order">Orders</a> |
+</nav>
+<main>
+  <h1>Edit a product</h1>
+  <form th:object="${product}" th:action="@{/product/edit/{id}(id=${product.productName})}" method="post">
+
+    <label for="prodn">Username:</label>
+    <input type="text" id="prodn" th:field="*{productName}" required/><br>
+
+    <label for="price">Price:</label>
+    <input type="number" id="price" th:field="*{pricePerUnitType}" required/><br>
+
+    <label for="curr">Currency:</label>
+    <input type="text" id="curr" th:field="*{currency}" required/><br>
+
+    <label for="unit">Unit type:</label>
+    <input type="text" id="unit" th:field="*{unitType}" required/><br>
+
+    <label for="man">Manufacturer:</label>
+    <input type="text" id="man" th:field="*{manufacturer}"/><br>
+
+    <button type="submit" class="button">Save Changes</button>
+  </form>
+</main>
+</body>
+</html>
