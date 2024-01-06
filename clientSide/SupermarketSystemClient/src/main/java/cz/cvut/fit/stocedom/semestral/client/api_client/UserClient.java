@@ -15,7 +15,7 @@ import java.util.Optional;
 @Component
 public class UserClient
 {
-   private String baseUrl;
+   private final String baseUrl;
    private RestClient userRestClient;
 
    public UserClient( @Value( "${api.url}" ) String baseUrl )
@@ -32,14 +32,28 @@ public class UserClient
       );
    }
 
-   public void create( UserDTO data )
+   public Optional<UserDTO> findById( String id )
+   {
+      try
+      {
+         return Optional.of( userRestClient.get().uri( "/" + id ).retrieve().toEntity( UserDTO.class ).getBody()
+         );
+      }
+      catch( HttpClientErrorException.NotFound e )
+      {
+         return Optional.empty();
+      }
+   }
+
+   public void create( UserDTO data ) throws HttpClientErrorException.Conflict, HttpClientErrorException.BadRequest
    {
       userRestClient.post().accept( MediaType.APPLICATION_JSON ).contentType( MediaType.APPLICATION_JSON ).
             body( data ).retrieve().toBodilessEntity();
    }
 
-   public void update( String id, UserDTO userDto )
+   public void update( String id, UserDTO userDto ) throws HttpClientErrorException.NotFound
    {
-      userRestClient.put().uri( baseUrl + id ).contentType( MediaType.APPLICATION_JSON ).body( userDto ).retrieve().toBodilessEntity();
+      userRestClient.put().uri( "/" + id ).contentType( MediaType.APPLICATION_JSON ).body(
+            userDto ).retrieve().toBodilessEntity();
    }
 }

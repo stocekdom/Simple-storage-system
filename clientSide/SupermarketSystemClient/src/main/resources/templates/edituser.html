@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
+    <title>Supermarket System</title>
+</head>
+<body>
+<nav>
+    <a href="/">Main page</a> |
+    <a href="/user">Users</a> |
+    <a href="/product">Products</a> |
+    <a href="/category">Categories</a> |
+    <a href="/order">Orders</a> |
+</nav>
+<main>
+    <h1>Edit a user</h1>
+    <form th:object="${user}" th:action="@{/user/edit/{id}(id=${user.username})}" method="post">
+
+        <label for="username">Username:</label>
+        <input type="text" id="username" th:field="*{username}" required/><br>
+
+        <label for="firstName">First Name:</label>
+        <input type="text" id="firstName" th:field="*{firstName}" required/><br>
+
+        <label for="lastName">Last Name:</label>
+        <input type="text" id="lastName" th:field="*{lastName}" required/><br>
+
+        <label for="dateOfBirth">Date of Birth:</label>
+        <input type="date" id="dateOfBirth" th:field="*{dateOfBirth}" required/><br>
+
+        <label for="userEmail">Email:</label>
+        <input type="email" id="userEmail" th:field="*{userEmail}"/><br>
+
+        <label for="phoneNumber">Phone Number:</label>
+        <input type="tel" id="phoneNumber" th:field="*{phoneNumber}"/><br>
+
+        <label for="wage">Wage:</label>
+        <input type="number" id="wage" th:field="*{wage}"/><br>
+
+        <button type="submit">Save Changes</button>
+    </form>
+</main>
+</body>
+</html>

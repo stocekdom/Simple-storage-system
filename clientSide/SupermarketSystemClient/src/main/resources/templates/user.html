@@ -2,6 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
     <title>Social Network | Welcome</title>
 </head>
 <body>
@@ -14,6 +15,7 @@
 </nav>
 <main>
     <h1>List of users</h1>
+    <a class="button" th:href="@{/user/add}">Add user</a>
     <table>
         <thead>
         <tr>
@@ -21,18 +23,25 @@
             <th>First name</th>
             <th>Last name</th>
             <th>Date of birth</th>
+            <th>Email</th>
+            <th>Phone number</th>
+            <th>Wage</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="u: ${allUsers}">
-            <td th:text="${u.username}">test</td>
-            <td th:text="${u.firstName}">nobody</td>
-            <td th:text="${u.lastName}">dsds</td>
-            <td th:text="${u.dateOfBirth}">fffg</td>
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.firstName}"></td>
+            <td th:text="${u.lastName}"></td>
+            <td th:text="${u.dateOfBirth}"></td>
+            <td th:text="${u.userEmail}"></td>
+            <td th:text="${u.phoneNumber}"></td>
+            <td th:if="${u.wage != 0}" th:text="${u.wage}"></td>
+            <td th:unless="${u.wage != 0}"></td>
+            <td><a href="#" class="smallbutton" th:href="@{/user/edit/{id}(id=${u.username})}">Edit</a></td>
         </tr>
         </tbody>
     </table>
-    <a th:href="@{/user/add}">Add User</a>
 </main>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
     <title>Social Network | Add User</title>
 </head>
 <body>
@@ -16,27 +17,27 @@
     <h1>Add User</h1>
     <form th:action="@{/user/add}" th:object="${user}" method="post">
         <label for="username">Username:</label>
-        <input type="text" id="username" name="username" th:field="*{username}" required><br>
+        <input type="text" id="username" name="username" th:field="*{username}" required/><br>
 
         <label for="firstname">First name:</label>
-        <input type="text" id="firstname" name="firstname" th:field="*{firstName}" required><br>
+        <input type="text" id="firstname" name="firstname" th:field="*{firstName}" required/><br>
 
         <label for="firstname">Last name:</label>
-        <input type="text" id="lastname" name="lastname" th:field="*{lastName}" required><br>
+        <input type="text" id="lastname" name="lastname" th:field="*{lastName}" required/><br>
 
         <label for="dob">Date of birth:</label>
         <input type="date" id="dob" name="dob" th:field="${user.dateOfBirth}"/><br>
 
         <label for="email">Email:</label>
-        <input type="text" id="email" name="email" th:field="*{userEmail}"><br>
+        <input type="text" id="email" name="email" th:field="*{userEmail}"/><br>
 
         <label for="num">Phone number:</label>
-        <input type="text" id="num" name="num" th:field="*{phoneNumber}"><br>
+        <input type="text" id="num" name="num" th:field="*{phoneNumber}"/><br>
 
         <label for="wage">Wage:</label>
-        <input type="number" id="wage" name="wage" th:field="*{wage}"><br>
+        <input type="number" id="wage" name="wage" th:field="*{wage}"/><br>
 
-        <button type="submit">Submit</button>
+        <button type="submit" class="button">Submit</button>
     </form>
 </main>
 </body>

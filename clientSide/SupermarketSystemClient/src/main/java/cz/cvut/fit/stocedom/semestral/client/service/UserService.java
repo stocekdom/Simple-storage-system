@@ -33,9 +33,13 @@ public class UserService
       userClient.create( data );
    }
 
+   public Optional<UserDTO> readById( String id )
+   {
+      return userClient.findById( id );
+   }
+
    public void update( String id, UserDTO userDto )
    {
       userClient.update( id, userDto );
    }
-
 }

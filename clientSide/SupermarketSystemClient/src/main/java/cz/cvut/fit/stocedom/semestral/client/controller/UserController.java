@@ -5,6 +5,9 @@ import cz.cvut.fit.stocedom.semestral.client.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpClientErrorException;
+
+import java.util.Optional;
 
 @Controller
 @RequestMapping( "/user" )
@@ -32,9 +35,55 @@ public class UserController
    }
 
    @PostMapping( "/add" )
-   public String addUser( @ModelAttribute( "user" ) UserDTO user )
+   public String addUser( @ModelAttribute( "user" ) UserDTO user, Model model )
    {
-      userService.create( user );
-      return "redirect:/user";
+      try
+      {
+         userService.create( user );
+         return "redirect:/user";
+      }
+      catch( HttpClientErrorException.Conflict e )
+      {
+         model.addAttribute("errorMessage", "User already exists");
+      }
+      catch( HttpClientErrorException.BadRequest e )
+      {
+         model.addAttribute("errorMessage", "Invalid user data");
+      }
+
+      return "operror";
+   }
+
+   @GetMapping( "/edit/{id}" )
+   public String showEditUserForm( @PathVariable String id, Model model )
+   {
+      Optional<UserDTO> userDTO = userService.readById( id );
+
+      if( userDTO.isPresent() )
+      {
+         model.addAttribute( "user", userDTO.get() );
+         return "edituser";
+      }
+      else
+      {
+         model.addAttribute( "errorMessage", "User not found" );
+         return "operror";
+      }
+   }
+
+   @PostMapping( "/edit/{id}" )
+   public String editUser( @PathVariable String id, @ModelAttribute( "user" ) UserDTO user, Model model )
+   {
+      try
+      {
+         userService.update( id, user );
+         return "redirect:/user";
+      }
+      catch( HttpClientErrorException.NotFound e )
+      {
+         model.addAttribute( "errorMessage", "Updated user not found" );
+      }
+
+      return "operror";
    }
 }

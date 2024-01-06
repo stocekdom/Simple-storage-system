@@ -1,0 +1,93 @@
+body {
+    font-family: Century Gothic,CenturyGothic,AppleGothic,sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    background-color: #333;
+    color: #e8dede;
+    padding: 10px;
+}
+
+nav a {
+    color: #5489ea;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+main {
+    margin: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 3px solid #500011;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: rgba(163, 164, 248, 0.49);
+}
+
+form {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 85%;
+    padding: 4px;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+.errmess {
+    color: #ce1212;
+}
+
+.button {
+    background-color: rgb(23, 95, 136);
+    border: none;
+    text-decoration: none;
+    border-radius: 15px;
+    color: white;
+    padding: 10px 10px;
+    text-align: center;
+    font-size: 16px;
+    margin: 4px 4px;
+    cursor: pointer;
+}
+
+.smallbutton {
+    background-color: rgb(23, 95, 136);
+    border: none;
+    text-decoration: none;
+    border-radius: 10px;
+    color: white;
+    padding: 7px 7px;
+    text-align: center;
+    font-size: 13px;
+    margin: 2px 1px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.required::after {
+    content: ' *';
+    color: red;
+}

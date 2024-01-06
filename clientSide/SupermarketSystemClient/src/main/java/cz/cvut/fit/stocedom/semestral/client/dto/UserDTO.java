@@ -12,7 +12,7 @@ public class UserDTO
    private String username;
    private String firstName;
    private String lastName;
-   @DateTimeFormat(pattern = "yyyy-MM-dd")
+   @DateTimeFormat( pattern = "yyyy-MM-dd" )
    private LocalDate dateOfBirth;
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private String userEmail;
