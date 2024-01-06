@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
+    <title>Supermarket System</title>
+</head>
+<body>
+<nav>
+    <a href="/">Main page</a> |
+    <a href="/user">Users</a> |
+    <a href="/product">Products</a> |
+    <a href="/category">Categories</a> |
+    <a href="/order">Orders</a> |
+</nav>
+<main>
+    <h1>List of categories</h1>
+    <button class="button" onclick="location.href='/product/add'">Add product</button>
+    <table>
+        <thead>
+        <tr>
+            <th>Product name</th>
+            <th>Price</th>
+            <th>Manufacturer</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p: ${allProducts}">
+            <td th:text="${p.productName}"></td>
+            <td th:text="${p.pricePerUnitType} + ' ' + ${p.currency} + ' per ' + ${p.unitType}"></td>
+            <td th:text="${p.manufacturer}"></td>
+            <td class="buttons-column">
+                <form th:action="@{/product/edit/{id}(id=${p.productName})}" method="get" style="display: inline;">
+                    <button type="submit" class="smallbutton">Edit</button>
+                </form>
+                <form th:action="@{/product/delete/{id}(id=${p.productName})}" method="post" style="display: inline;">
+                    <button type="submit" class="smallbutton" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
