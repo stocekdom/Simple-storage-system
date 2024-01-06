@@ -98,6 +98,15 @@ public class OrderUPIntegrationTest
    }
 
    @Test
+   void ordersForMoreExpensiveProductThan()
+   {
+      Collection<OrderUP> res1 = orderUPService.readOrderForMoreExpensiveProductsThan( 24D );
+      Assertions.assertEquals( res1, List.of( order3MoreThanP2U2 ) );
+      Collection<OrderUP> res2 = orderUPService.readOrderForMoreExpensiveProductsThan( 25D );
+      Assertions.assertTrue( res2.isEmpty() );
+   }
+
+   @Test
    void addOrderAndRead()
    {
       OrderUP res = orderUPService.create( orderNew );

@@ -36,6 +36,12 @@ public class OrderUPServiceImpl extends CrudServiceImpl<OrderUP, Long> implement
    }
 
    @Override
+   public Collection<OrderUP> readOrderForMoreExpensiveProductsThan( Double productPrice )
+   {
+      return orderUPRepository.findOrderUPByProductPricePerUnitTypeHigherThan( productPrice );
+   }
+
+   @Override
    protected JpaRepository<OrderUP, Long> getRepository()
    {
       return orderUPRepository;
