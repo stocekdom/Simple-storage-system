@@ -52,11 +52,16 @@ public class OrderUPIntegrationTest
       user2 = new User( "buyer", "Mr", "Buyer", LocalDate.of( 1965, 12, 23 ) );
       prod1 = new Product( "Yogurt", 15D, "Kc", "Ks", "Yogobela" );
       prod2 = new Product( "Fat milk", 25D, "Kc", "Ks", "Madeta" );
-      order1P1U1 = new OrderUP( LocalDateTime.of( 2023, 1, 1, 10, 30 ), 2, user1, prod1 );
-      order2P1U2 = new OrderUP( LocalDateTime.of( 2023, 1, 1, 10, 30 ), 4, user2, prod1 );
-      order3MoreThanP2U2 = new OrderUP( LocalDateTime.of( 2023, 1, 1, 10, 30 ), 10, user2, prod2 );
-      orderNew = new OrderUP( LocalDateTime.of( 2023, 1, 4, 10, 30 ), 1, user1, prod2 );
-      orderUpdate = new OrderUP( LocalDateTime.of( 2023, 1, 1, 14, 30 ), 2, user1, prod2 );
+      order1P1U1 = new OrderUP( LocalDateTime.of( 2023, 1, 1, 10, 30 ), 2,
+            prod1.getCurrency(), 2 * prod1.getPricePerUnitType(), user1, prod1 );
+      order2P1U2 = new OrderUP( LocalDateTime.of( 2023, 1, 1, 10, 30 ), 4,
+            prod1.getCurrency(), 4 * prod1.getPricePerUnitType(), user2, prod1 );
+      order3MoreThanP2U2 = new OrderUP( LocalDateTime.of( 2023, 1, 1, 10, 30 ), 10,
+            prod2.getCurrency(), 10 * prod2.getPricePerUnitType(), user2, prod2 );
+      orderNew = new OrderUP( LocalDateTime.of( 2023, 1, 4, 10, 30 ), 1,
+            prod2.getCurrency(), 1 * prod2.getPricePerUnitType(), user1, prod2 );
+      orderUpdate = new OrderUP( LocalDateTime.of( 2023, 1, 1, 14, 30 ), 2,
+            prod2.getCurrency(), 2 * prod2.getPricePerUnitType(), user1, prod2 );
 
       userRepository.save( user1 );
       userRepository.save( user2 );
