@@ -1,8 +1,7 @@
 # BI-TJV Semestral
 
 ## Dotaz navic
-- Zobrazení všech kategorií, ve kterých se produkt nachází
+- Zobrazení objednávek pro produkt, který je dražší než zadaný parametr
 
-## Klient business operac
-- Zobrazení utráty za každou kategorii za jeden vybraný měsíc. Pokud byla útrata u kategorie 0, nebude zobrazena
-
+## Klient business operace
+- Upravý cenu produktů, které jsou v zadané kategorii, pokud produkt nebyl v posledním měsíci změněn
