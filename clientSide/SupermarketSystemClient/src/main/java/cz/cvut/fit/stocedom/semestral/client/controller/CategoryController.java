@@ -52,6 +52,10 @@ public class CategoryController
       {
          model.addAttribute("errorMessage", "Invalid category data");
       }
+      catch( HttpClientErrorException.UnprocessableEntity e )
+      {
+         model.addAttribute("errorMessage", "Category contains bonds to entities that dont exist");
+      }
 
       return "operror";
    }
@@ -84,6 +88,10 @@ public class CategoryController
       catch( HttpClientErrorException.NotFound e )
       {
          model.addAttribute( "errorMessage", "Updated category not found" );
+      }
+      catch( HttpClientErrorException.UnprocessableEntity e )
+      {
+         model.addAttribute("errorMessage", "Updated category contains bonds to entities that dont exist");
       }
 
       return "operror";

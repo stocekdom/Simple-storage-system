@@ -50,6 +50,10 @@ public class UserController
       {
          model.addAttribute("errorMessage", "Invalid user data");
       }
+      catch( HttpClientErrorException.UnprocessableEntity e )
+      {
+         model.addAttribute("errorMessage", "User contains bonds to entities that dont exist");
+      }
 
       return "operror";
    }
@@ -82,6 +86,10 @@ public class UserController
       catch( HttpClientErrorException.NotFound e )
       {
          model.addAttribute( "errorMessage", "Updated user not found" );
+      }
+      catch( HttpClientErrorException.UnprocessableEntity e )
+      {
+         model.addAttribute("errorMessage", "Updated user contains bonds to entities that dont exist");
       }
 
       return "operror";

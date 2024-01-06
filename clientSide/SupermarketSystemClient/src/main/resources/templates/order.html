@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
+    <title>Supermarket System</title>
+</head>
+<body>
+<nav>
+    <a href="/">Main page</a> |
+    <a href="/user">Users</a> |
+    <a href="/product">Products</a> |
+    <a href="/category">Categories</a> |
+    <a href="/order">Orders</a> |
+</nav>
+<main>
+    <h1>List of orders</h1>
+    <button class="button" onclick="location.href='/order/add'">Add product</button>
+    <table>
+        <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Time of order</th>
+            <th>Amount</th>
+            <th>Product</th>
+            <th>Total price</th>
+            <th>By User</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="o: ${allOrders}">
+            <td th:text="${o.orderId}"></td>
+            <td th:datetime="${o.timeOfOrder}"></td>
+            <td th:text="${o.amount}"></td>
+            <td th:text="${o.orderedProduct}"></td>
+            <td th:text="${o.totalPrice} + ' ' + ${o.currency}"></td>
+            <td th:text="${o.orderedByUser}"></td>
+
+            <td class="buttons-column">
+                <form th:action="@{/order/delete/{id}(id=${o.orderId})}" method="post" style="display: inline;">
+                    <button type="submit" class="smallbutton" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

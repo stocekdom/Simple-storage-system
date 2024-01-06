@@ -32,12 +32,17 @@ th, td {
     text-align: left;
 }
 
+td.buttons-column {
+    width: 200px;
+    white-space: nowrap;
+}
+
 th {
     background-color: rgba(163, 164, 248, 0.49);
 }
 
 form {
-    max-width: 300px;
+    max-width: 200px;
     margin: 0 auto;
 }
 

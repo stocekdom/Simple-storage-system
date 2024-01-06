@@ -36,6 +36,10 @@
                 <form th:action="@{/product/delete/{id}(id=${p.productName})}" method="post" style="display: inline;">
                     <button type="submit" class="smallbutton" onclick="return confirm('Are you sure?')">Delete</button>
                 </form>
+                <form th:action="@{/order/add}" method="get" style="display: inline;">
+                    <input type="hidden" name="productId" th:value="${p.productName}"/>
+                    <button type="submit" class="smallbutton">Order</button>
+                </form>
             </td>
         </tr>
         </tbody>
