@@ -119,4 +119,13 @@ public class CategoryAndProductIntegrationTest
       Assertions.assertEquals( List.of( cat3, cat4 ), productService.readAllProductCategories( prod3.getId() ) );
       Assertions.assertEquals( List.of( prod2, prod3 ), categoryService.readAllProductsInCategory( cat4.getId() ) );
    }
+
+   @Test
+   void removeProductFromCategory()
+   {
+      productService.removeFromCategory( prod3.getId(), cat3.getId() );
+
+      Assertions.assertEquals( List.of(), productService.readAllProductCategories( prod3.getId() ) );
+      Assertions.assertEquals( List.of( prod2 ), categoryService.readAllProductsInCategory( cat3.getId() ) );
+   }
 }
