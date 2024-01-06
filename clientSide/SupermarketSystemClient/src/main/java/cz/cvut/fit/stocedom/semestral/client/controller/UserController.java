@@ -57,7 +57,6 @@ public class UserController
    @GetMapping( "/edit/{id}" )
    public String showEditUserForm( @PathVariable String id, Model model )
    {
-      System.out.println(id);
       Optional<UserDTO> userDTO = userService.readById( id );
 
       if( userDTO.isPresent() )

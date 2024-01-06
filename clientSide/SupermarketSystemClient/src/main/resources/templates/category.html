@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
+    <title>Supermarket System</title>
+</head>
+<body>
+<nav>
+    <a href="/">Main page</a> |
+    <a href="/user">Users</a> |
+    <a href="/product">Products</a> |
+    <a href="/category">Categories</a> |
+    <a href="/order">Orders</a> |
+</nav>
+<main>
+    <h1>List of categories</h1>
+    <button class="button" onclick="location.href='/category/add'">Add category</button>
+    <table>
+        <thead>
+        <tr>
+            <th>Category name</th>
+            <th>Description</th>
+            <th>Options</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c: ${allCategories}">
+            <td th:text="${c.categoryName}"></td>
+            <td th:text="${c.description}"></td>
+            <td>
+                <form th:action="@{/category/edit/{id}(id=${c.categoryName})}" method="get" style="display: inline;">
+                    <button type="submit" class="smallbutton">Edit</button>
+                </form>
+                <form th:action="@{/category/delete/{id}(id=${c.categoryName})}" method="post" style="display: inline;">
+                    <button type="submit" class="smallbutton" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -24,6 +24,7 @@ public class UserClient implements CrudClient<UserDTO, String>
       userRestClient = RestClient.create( baseUrl + "/user" );
    }
 
+   @Override
    public List<UserDTO> readAll()
    {
       return Arrays.asList(
@@ -32,6 +33,7 @@ public class UserClient implements CrudClient<UserDTO, String>
       );
    }
 
+   @Override
    public Optional<UserDTO> findById( String id )
    {
       try
@@ -44,18 +46,21 @@ public class UserClient implements CrudClient<UserDTO, String>
       }
    }
 
+   @Override
    public void create( UserDTO data ) throws HttpClientErrorException.Conflict, HttpClientErrorException.BadRequest
    {
       userRestClient.post().accept( MediaType.APPLICATION_JSON ).contentType( MediaType.APPLICATION_JSON ).
             body( data ).retrieve().toBodilessEntity();
    }
 
-   public void update( String id, UserDTO userDto ) throws HttpClientErrorException.NotFound
+   @Override
+   public void update( String id, UserDTO data ) throws HttpClientErrorException.NotFound
    {
       userRestClient.put().uri( "/" + id ).contentType( MediaType.APPLICATION_JSON ).body(
-            userDto ).retrieve().toBodilessEntity();
+            data ).retrieve().toBodilessEntity();
    }
 
+   @Override
    public void delete( String id )
    {
       userRestClient.delete().uri( "/" + id ).retrieve().toBodilessEntity();

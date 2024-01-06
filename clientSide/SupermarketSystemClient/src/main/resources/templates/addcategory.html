@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
+    <title>Supermarket System | Add Category</title>
+</head>
+<body>
+<nav>
+    <a href="/">Main page</a> |
+    <a href="/user">Users</a> |
+    <a href="/product">Products</a> |
+    <a href="/category">Categories</a> |
+    <a href="/order">Orders</a> |
+</nav>
+<main>
+    <h1>Add Category</h1>
+    <form th:action="@{/category/add}" th:object="${category}" method="post">
+        <label for="catname">Category name:</label>
+        <input type="text" id="catname" name="catname" th:field="*{categoryName}" required/><br>
+
+        <label for="desc">Description:</label>
+        <input type="text" id="desc" name="desc" th:field="*{description}"/><br>
+
+        <button type="submit" class="button">Submit</button>
+    </form>
+</main>
+</body>
+</html>

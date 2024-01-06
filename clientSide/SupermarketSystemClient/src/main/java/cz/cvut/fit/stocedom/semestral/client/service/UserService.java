@@ -19,36 +19,6 @@ public class UserService extends CrudServiceImpl<UserDTO, String>
       this.userClient = userClient;
    }
 
-   public List<UserDTO> readOne()
-   {
-      return userClient.readAll();
-   }
-
-   public Collection<UserDTO> readAll()
-   {
-      return userClient.readAll();
-   }
-
-   public void create( UserDTO data )
-   {
-      userClient.create( data );
-   }
-
-   public Optional<UserDTO> readById( String id )
-   {
-      return userClient.findById( id );
-   }
-
-   public void update( String id, UserDTO userDto )
-   {
-      userClient.update( id, userDto );
-   }
-
-   public void delete( String id )
-   {
-      userClient.delete( id );
-   }
-
    @Override
    protected CrudClient getClient()
    {
