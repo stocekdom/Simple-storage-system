@@ -3,6 +3,7 @@ package cz.cvut.fit.stocedom.semestral.client.controller;
 import cz.cvut.fit.stocedom.semestral.client.dto.OrderUPDTO;
 import cz.cvut.fit.stocedom.semestral.client.service.OrderUPService;
 import cz.cvut.fit.stocedom.semestral.client.service.UserService;
+import org.springframework.boot.Banner;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -30,14 +31,32 @@ public class OrderUPController
       return "order";
    }
 
-   @GetMapping( "/add" )
-   public String showAddOrderForm( @RequestParam String productId, Model model )
+   @GetMapping( "/byUser/{id}" )
+   public String listAllByUser( @PathVariable String id, Model model )
    {
-      OrderUPDTO order = new OrderUPDTO();
-      order.setOrderedProduct( productId );
-      model.addAttribute( "order", order );
-      model.addAttribute("allUsers", userService.readAll());
-      return "addorder";
+      model.addAttribute( "allOrdersByUser", orderUPService.ordersByUser( id ) );
+      return "order";
+   }
+
+   @GetMapping( "/list" )
+   public String listOrders( @RequestParam( name = "userId", required = false ) String userId,
+                             @RequestParam( name = "productId", required = false ) String productId,
+                             Model model )
+   {
+      if( userId != null )
+      {
+         model.addAttribute( "allOrdersList", orderUPService.ordersByUser( userId ) );
+      }
+      else if( productId != null )
+      {
+         model.addAttribute( "allOrdersList", orderUPService.ordersForProduct( productId ) );
+      }
+      else
+      {
+         model.addAttribute( "errorMessage", "Error when listing orders" );
+      }
+
+      return "orderlist";
    }
 
    @PostMapping( "/add" )

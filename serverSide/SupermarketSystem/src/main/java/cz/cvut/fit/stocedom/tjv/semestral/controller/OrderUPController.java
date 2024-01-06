@@ -122,4 +122,10 @@ public class OrderUPController
    {
       return orderUPService.readOrdersMoreExpensiveThan( value ).stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
+
+   @GetMapping("higherProductThan/{value}" )
+   public Collection<OrderUP> readOrdersForMoreExpensiveProductsThan( @PathVariable Double value )
+   {
+      return orderUPService.readOrderForMoreExpensiveProductsThan( value );
+   }
 }

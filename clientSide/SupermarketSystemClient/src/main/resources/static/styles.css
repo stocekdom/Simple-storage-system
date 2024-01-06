@@ -32,8 +32,13 @@ th, td {
     text-align: left;
 }
 
-td.buttons-column {
+td.column-small {
     width: 200px;
+    white-space: nowrap;
+}
+
+td.column-large {
+    width: 270px;
     white-space: nowrap;
 }
 

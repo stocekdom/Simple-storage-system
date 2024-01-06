@@ -9,6 +9,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -64,5 +65,18 @@ public class OrderUPClient implements CrudClient<OrderUPDTO, Long>
    public void delete( Long id )
    {
       orderUPRestClient.delete().uri( "/" + id ).retrieve().toBodilessEntity();
+   }
+
+   public List<OrderUPDTO> ordersByUser( String user )
+   {
+      return Arrays.asList(
+            orderUPRestClient.get().uri( "/byUser/" + user ).accept( MediaType.APPLICATION_JSON ).retrieve().toEntity(
+                  OrderUPDTO[].class ).getBody() );
+   }
+
+   public List<OrderUPDTO> ordersForProduct( String prod )
+   {
+      return Arrays.asList( orderUPRestClient.get().uri( "/forProduct/" + prod ).accept( MediaType.APPLICATION_JSON ).retrieve().toEntity(
+            OrderUPDTO[].class ).getBody() );
    }
 }
