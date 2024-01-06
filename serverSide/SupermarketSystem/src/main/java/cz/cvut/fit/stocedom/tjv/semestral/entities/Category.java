@@ -34,7 +34,7 @@ public class Category implements MainEntity<String>
    {
       this.categoryName = categoryName;
       this.description = description;
-      this.productsInCategory = productsInCategory;
+      this.productsInCategory = ( productsInCategory == null ? new ArrayList<>() : productsInCategory );
    }
 
    @Override

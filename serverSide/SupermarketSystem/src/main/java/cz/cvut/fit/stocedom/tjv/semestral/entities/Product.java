@@ -42,13 +42,14 @@ public class Product implements MainEntity<String>
    public Product( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer,
                    Collection<Category> productCategories, Collection<OrderUP> ordersForProduct )
    {
+
       this.productName = productName;
       this.pricePerUnitType = pricePerUnitType;
       this.currency = currency;
       this.unitType = unitType;
       this.manufacturer = manufacturer;
-      this.productCategories = productCategories;
-      this.ordersForProduct = ordersForProduct;
+      this.productCategories = ( productCategories == null ? new ArrayList<>() : productCategories );
+      this.ordersForProduct = ( ordersForProduct == null ? new ArrayList<>() : ordersForProduct );
    }
 
    @Override

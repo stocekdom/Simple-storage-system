@@ -13,6 +13,9 @@ public interface OrderUPRepository extends JpaRepository<OrderUP, Long>
    Collection<OrderUP> findByOrderedByUserUsername( String username );
    Collection<OrderUP> findByOrderedProductProductName( String product );
 
-   @Query( "SELECT o FROM OrderUP o JOIN o.orderedProduct p WHERE o.amount * p.pricePerUnitType > :price" )
+   @Query( "SELECT o FROM OrderUP o WHERE o.totalPrice > :price" )
    Collection<OrderUP> findOrderUPByPriceHigherThan( Double price );
+
+   @Query( "SELECT o FROM OrderUP o JOIN o.orderedProduct p WHERE p.pricePerUnitType > :productPrice")
+   Collection<OrderUP> findOrderUPByProductPricePerUnitTypeHigherThan( Double productPrice );
 }

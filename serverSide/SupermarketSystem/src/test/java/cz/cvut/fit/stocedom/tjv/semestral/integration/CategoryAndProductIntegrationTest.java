@@ -42,13 +42,28 @@ public class CategoryAndProductIntegrationTest
       productRepository.deleteAll();
       categoryRepository.deleteAll();
 
-      prod1 = new Product( "Yogurt", 30D, "Kc", "Ks", "Activia", List.of( cat1, cat2 ), List.of() );
-      prod2 = new Product( "Banana", 14D, "Kc", "Kg", "Africa", List.of( cat3 ), List.of() );
-      prod3 = new Product( "Kiwi", 2D, "Eur", "Kg", "Africa", List.of( cat3 ), List.of() );
-      cat1 = new Category( "Milk products", "", List.of( prod1 ) );
-      cat2 = new Category( "Yogurts", "", List.of( prod1 ) );
-      cat3 = new Category( "Exotic fruit", "", List.of( prod2, prod3 ) );
+      prod1 = new Product( "Yogurt", 30D, "Kc", "Ks", "Activia" );
+      prod2 = new Product( "Banana", 14D, "Kc", "Kg", "Africa" );
+      prod3 = new Product( "Kiwi", 2D, "Eur", "Kg", "Africa" );
+      cat1 = new Category( "Milk products" );
+      cat2 = new Category( "Yogurts" );
+      cat3 = new Category( "Exotic fruit" );
       cat4 = new Category( "Fruit" );
+      // Add all entities first
+      productRepository.save( prod1 );
+      productRepository.save( prod2 );
+      productRepository.save( prod3 );
+      categoryRepository.save( cat1 );
+      categoryRepository.save( cat2 );
+      categoryRepository.save( cat3 );
+      categoryRepository.save( cat4 );
+      prod1.setProductCategories( List.of( cat1, cat2 ) );
+      prod2.setProductCategories( List.of( cat3 ) );
+      prod3.setProductCategories( List.of( cat3 ) );
+      cat1.setProductsInCategory( List.of( prod1 ) );
+      cat2.setProductsInCategory( List.of( prod1 ) );
+      cat3.setProductsInCategory( List.of( prod2, prod3 ) );
+      // Update them to have associations
       productRepository.save( prod1 );
       productRepository.save( prod2 );
       productRepository.save( prod3 );
@@ -62,14 +77,14 @@ public class CategoryAndProductIntegrationTest
    void badCategoryId()
    {
       Assertions.assertThrows( IllegalArgumentException.class,
-            ()->productService.addToCategory( prod1.getId(), cat1.getId() ) );
+            ()->productService.addToCategory( prod1.getId(), "" ) );
    }
 
    @Test
    void badProductId()
    {
       Assertions.assertThrows( IllegalArgumentException.class,
-            ()->productService.addToCategory( prod1.getId(), cat1.getId() ) );
+            ()->productService.addToCategory( "", cat1.getId() ) );
    }
 
    @Test
@@ -100,8 +115,17 @@ public class CategoryAndProductIntegrationTest
       productService.addToCategory( prod2.getId(), cat4.getId() );
       productService.addToCategory( prod3.getId(), cat4.getId() );
 
-      Assertions.assertEquals( List.of( cat4, cat3 ), productService.readAllProductCategories( prod2.getId() ) );
-      Assertions.assertEquals( List.of( cat4, cat3 ), productService.readAllProductCategories( prod3.getId() ) );
+      Assertions.assertEquals( List.of( cat3, cat4 ), productService.readAllProductCategories( prod2.getId() ) );
+      Assertions.assertEquals( List.of( cat3, cat4 ), productService.readAllProductCategories( prod3.getId() ) );
       Assertions.assertEquals( List.of( prod2, prod3 ), categoryService.readAllProductsInCategory( cat4.getId() ) );
+   }
+
+   @Test
+   void removeProductFromCategory()
+   {
+      productService.removeFromCategory( prod3.getId(), cat3.getId() );
+
+      Assertions.assertEquals( List.of(), productService.readAllProductCategories( prod3.getId() ) );
+      Assertions.assertEquals( List.of( prod2 ), categoryService.readAllProductsInCategory( cat3.getId() ) );
    }
 }

@@ -48,8 +48,8 @@ public class User implements MainEntity<String>
       this.dateOfBirth = dateOfBirth;
       this.userEmail = userEmail;
       this.phoneNumber = phoneNumber;
-      this.wage = wage;
-      this.createdOrders = createdOrders;
+      this.wage = ( wage == null ? 0 : wage );
+      this.createdOrders = ( createdOrders == null ? new ArrayList<>() : createdOrders );
    }
 
    @Override

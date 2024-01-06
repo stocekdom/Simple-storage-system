@@ -1,0 +1,23 @@
+package cz.cvut.fit.stocedom.semestral.client.service;
+
+import cz.cvut.fit.stocedom.semestral.client.api_client.CrudClient;
+import cz.cvut.fit.stocedom.semestral.client.api_client.OrderUPClient;
+import cz.cvut.fit.stocedom.semestral.client.dto.OrderUPDTO;
+import org.springframework.stereotype.Service;
+
+@Service
+public class OrderUPService extends CrudServiceImpl<OrderUPDTO, Long>
+{
+   OrderUPClient orderUPClient;
+
+   public OrderUPService( OrderUPClient orderUPClient )
+   {
+      this.orderUPClient = orderUPClient;
+   }
+
+   @Override
+   protected CrudClient getClient()
+   {
+      return orderUPClient;
+   }
+}

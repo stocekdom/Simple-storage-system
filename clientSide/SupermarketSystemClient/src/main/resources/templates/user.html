@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
+    <title>Supermarket System</title>
+</head>
+<body>
+<nav>
+    <a href="/">Main page</a> |
+    <a href="/user">Users</a> |
+    <a href="/product">Products</a> |
+    <a href="/category">Categories</a> |
+    <a href="/order">Orders</a> |
+</nav>
+<main>
+    <h1>List of users</h1>
+    <button class="button" onclick="location.href='/user/add'">Add user</button>
+    <table>
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Date of birth</th>
+            <th>Email</th>
+            <th>Phone number</th>
+            <th>Wage</th>
+            <th>Options</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u: ${allUsers}">
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.firstName}"></td>
+            <td th:text="${u.lastName}"></td>
+            <td th:text="${u.dateOfBirth}"></td>
+            <td th:text="${u.userEmail}"></td>
+            <td th:text="${u.phoneNumber}"></td>
+            <td th:if="${u.wage != 0}" th:text="${u.wage}"></td>
+            <td th:unless="${u.wage != 0}"></td>
+            <td>
+                <form th:action="@{/user/edit/{id}(id=${u.username})}" method="get" style="display: inline;">
+                    <button type="submit" class="smallbutton">Edit</button>
+                </form>
+                <form th:action="@{/user/delete/{id}(id=${u.username})}" method="post" style="display: inline;">
+                    <button type="submit" class="smallbutton" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -7,22 +7,19 @@ public class OrderUPDTO
    private Long orderId = -1L;
    private LocalDateTime timeOfOrder;
    private Integer amount;
+   private String currency;
+   private Double totalPrice;
    private String orderedByUser;
    private String orderedProduct;
 
-   public OrderUPDTO( LocalDateTime timeOfOrder, Integer amount, String orderedByUser, String orderedProduct )
-   {
-      this.timeOfOrder = timeOfOrder;
-      this.amount = amount;
-      this.orderedByUser = orderedByUser;
-      this.orderedProduct = orderedProduct;
-   }
-
-   public OrderUPDTO( Long orderId, LocalDateTime timeOfOrder, Integer amount, String orderedByUser, String orderedProduct )
+   public OrderUPDTO( Long orderId, LocalDateTime timeOfOrder, Integer amount, String currency, Double totalPrice,
+                      String orderedByUser, String orderedProduct )
    {
       this.orderId = orderId;
       this.timeOfOrder = timeOfOrder;
       this.amount = amount;
+      this.currency = currency;
+      this.totalPrice = totalPrice;
       this.orderedByUser = orderedByUser;
       this.orderedProduct = orderedProduct;
    }
@@ -55,6 +52,26 @@ public class OrderUPDTO
    public void setAmount( Integer amount )
    {
       this.amount = amount;
+   }
+
+   public String getCurrency()
+   {
+      return currency;
+   }
+
+   public void setCurrency( String currency )
+   {
+      this.currency = currency;
+   }
+
+   public Double getTotalPrice()
+   {
+      return totalPrice;
+   }
+
+   public void setTotalPrice( Double totalPrice )
+   {
+      this.totalPrice = totalPrice;
    }
 
    public String getOrderedByUser()

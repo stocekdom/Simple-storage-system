@@ -24,6 +24,11 @@ public abstract class CrudServiceImpl<T extends MainEntity<ID>, ID> implements C
    @Override
    public Optional<T> readById( ID id )
    {
+      if( id == null )
+      {
+         return Optional.empty();
+      }
+
       return getRepository().findById( id );
    }
 
