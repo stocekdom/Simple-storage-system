@@ -57,6 +57,7 @@ public class UserController
    @GetMapping( "/edit/{id}" )
    public String showEditUserForm( @PathVariable String id, Model model )
    {
+      System.out.println(id);
       Optional<UserDTO> userDTO = userService.readById( id );
 
       if( userDTO.isPresent() )
@@ -85,5 +86,12 @@ public class UserController
       }
 
       return "operror";
+   }
+
+   @PostMapping("/delete/{id}")
+   public String deleteUser( @PathVariable String id, Model model )
+   {
+      userService.delete(id);
+      return "redirect:/user";
    }
 }

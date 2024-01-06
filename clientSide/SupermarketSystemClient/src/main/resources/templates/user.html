@@ -15,7 +15,7 @@
 </nav>
 <main>
     <h1>List of users</h1>
-    <a class="button" th:href="@{/user/add}">Add user</a>
+    <button class="button" onclick="location.href='/user/add'">Add user</button>
     <table>
         <thead>
         <tr>
@@ -26,6 +26,7 @@
             <th>Email</th>
             <th>Phone number</th>
             <th>Wage</th>
+            <th>Edit</th>
         </tr>
         </thead>
         <tbody>
@@ -38,7 +39,14 @@
             <td th:text="${u.phoneNumber}"></td>
             <td th:if="${u.wage != 0}" th:text="${u.wage}"></td>
             <td th:unless="${u.wage != 0}"></td>
-            <td><a href="#" class="smallbutton" th:href="@{/user/edit/{id}(id=${u.username})}">Edit</a></td>
+            <td>
+                <form th:action="@{/user/edit/{id}(id=${u.username})}" method="get" style="display: inline;">
+                    <button type="submit" class="smallbutton">Edit</button>
+                </form>
+                <form th:action="@{/user/delete/{id}(id=${u.username})}" method="post" style="display: inline;">
+                    <button type="submit" class="smallbutton" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>

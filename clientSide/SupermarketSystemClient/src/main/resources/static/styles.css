@@ -1,5 +1,5 @@
 body {
-    font-family: Century Gothic,CenturyGothic,AppleGothic,sans-serif;
+    font-family: Century Gothic, CenturyGothic, AppleGothic, sans-serif;
     margin: 0;
     padding: 0;
 }
@@ -41,7 +41,7 @@ form {
     margin: 0 auto;
 }
 
-label {
+form label {
     display: block;
     margin-bottom: 5px;
 }
@@ -85,9 +85,4 @@ input {
 
 button:hover {
     background-color: #45a049;
-}
-
-.required::after {
-    content: ' *';
-    color: red;
 }

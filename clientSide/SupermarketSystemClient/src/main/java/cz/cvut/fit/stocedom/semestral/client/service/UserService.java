@@ -42,4 +42,9 @@ public class UserService
    {
       userClient.update( id, userDto );
    }
+
+   public void delete( String id )
+   {
+      userClient.delete( id );
+   }
 }

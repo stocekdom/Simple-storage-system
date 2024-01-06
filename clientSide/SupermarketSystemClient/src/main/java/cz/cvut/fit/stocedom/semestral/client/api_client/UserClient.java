@@ -36,8 +36,8 @@ public class UserClient
    {
       try
       {
-         return Optional.of( userRestClient.get().uri( "/" + id ).retrieve().toEntity( UserDTO.class ).getBody()
-         );
+         System.out.println( id );
+         return Optional.of( userRestClient.get().uri( "/" + id ).retrieve().toEntity( UserDTO.class ).getBody() );
       }
       catch( HttpClientErrorException.NotFound e )
       {
@@ -55,5 +55,10 @@ public class UserClient
    {
       userRestClient.put().uri( "/" + id ).contentType( MediaType.APPLICATION_JSON ).body(
             userDto ).retrieve().toBodilessEntity();
+   }
+
+   public void delete( String id )
+   {
+      userRestClient.delete().uri( "/" + id ).retrieve().toBodilessEntity();
    }
 }
