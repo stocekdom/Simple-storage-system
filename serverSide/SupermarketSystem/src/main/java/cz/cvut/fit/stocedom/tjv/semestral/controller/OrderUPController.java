@@ -36,6 +36,8 @@ public class OrderUPController
          @ApiResponse( responseCode = "422", description = "Received entity contains ID's that are not in the database" ) } )
    public OrderUPDTO create( @RequestBody OrderUPDTO order )
    {
+      System.out.println(order.getCurrency());
+      System.out.println(order.getTotalPrice());
       try
       {
          return orderUPDTOConvertor.toDTO( orderUPService.create( orderUPDTOConvertor.toEntity( order ) ) );

@@ -2,6 +2,7 @@ package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
@@ -12,10 +13,15 @@ public class OrderUP implements MainEntity<Long>
    @Id
    @GeneratedValue( strategy = GenerationType.IDENTITY )
    private Long orderId = -1L;
+   @CreationTimestamp
    @Column( nullable = false )
    private LocalDateTime timeOfOrder;
    @Column( nullable = false )
    private Integer amount;
+   @Column( nullable = false )
+   private String currency;
+   @Column( nullable = false )
+   private Double totalPrice;
    @ManyToOne( optional = false )
    private User orderedByUser;
    @ManyToOne( optional = false )
@@ -25,19 +31,26 @@ public class OrderUP implements MainEntity<Long>
    {
    }
 
-   public OrderUP( LocalDateTime timeOfOrder, Integer amount, User orderedByUser, Product orderedProduct )
+   public OrderUP( LocalDateTime timeOfOrder, Integer amount, String currency, Double totalPrice, User orderedByUser,
+                   Product orderedProduct )
    {
       this.timeOfOrder = timeOfOrder;
       this.amount = amount;
+      this.currency = currency;
+      this.totalPrice = totalPrice;
       this.orderedByUser = orderedByUser;
       this.orderedProduct = orderedProduct;
    }
 
-   public OrderUP( Long orderId, LocalDateTime timeOfOrder, Integer amount, User orderedByUser, Product orderedProduct )
+   public OrderUP( Long orderId, LocalDateTime timeOfOrder, Integer amount, String currency, Double totalPrice,
+                   User orderedByUser,
+                   Product orderedProduct )
    {
       this.orderId = orderId;
       this.timeOfOrder = timeOfOrder;
       this.amount = amount;
+      this.currency = currency;
+      this.totalPrice = totalPrice;
       this.orderedByUser = orderedByUser;
       this.orderedProduct = orderedProduct;
    }
@@ -51,7 +64,7 @@ public class OrderUP implements MainEntity<Long>
    @Override
    public void validate() throws NullArgumentEntered
    {
-      if( timeOfOrder == null || amount == null || orderedByUser == null || orderedProduct == null )
+      if( amount == null || orderedByUser == null || orderedProduct == null || totalPrice == null || currency == null )
       {
          throw new NullArgumentEntered( "Null argument when creating order (" + timeOfOrder + ", "
                + amount + System.lineSeparator() + "Buyer: " + orderedByUser + System.lineSeparator()
@@ -62,7 +75,8 @@ public class OrderUP implements MainEntity<Long>
    @Override
    public String toString()
    {
-      StringBuilder message = new StringBuilder( "Order: " ).append( orderId ).append( ", Time: " )
+      StringBuilder message = new StringBuilder( "Order: " ).append( orderId ).append( ", Total price: " )
+            .append( totalPrice ).append( " " ).append( currency ).append( ", Time: " )
             .append( timeOfOrder ).append( System.lineSeparator() ).append( "For: " ).append( orderedProduct.getId() )
             .append( ", Amount: " ).append( amount ).append( System.lineSeparator() ).append( "By user: " )
             .append( orderedByUser.getId() );
@@ -116,6 +130,26 @@ public class OrderUP implements MainEntity<Long>
    public void setAmount( int amount )
    {
       this.amount = amount;
+   }
+
+   public String getCurrency()
+   {
+      return currency;
+   }
+
+   public void setCurrency( String currency )
+   {
+      this.currency = currency;
+   }
+
+   public Double getTotalPrice()
+   {
+      return totalPrice;
+   }
+
+   public void setTotalPrice( Double totalPrice )
+   {
+      this.totalPrice = totalPrice;
    }
 
    public User getOrderedByUser()

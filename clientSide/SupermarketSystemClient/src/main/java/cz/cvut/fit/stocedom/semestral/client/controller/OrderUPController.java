@@ -33,7 +33,6 @@ public class OrderUPController
    @GetMapping( "/add" )
    public String showAddOrderForm( @RequestParam String productId, Model model )
    {
-      System.out.println(productId);
       OrderUPDTO order = new OrderUPDTO();
       order.setOrderedProduct( productId );
       model.addAttribute( "order", order );

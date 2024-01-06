@@ -30,7 +30,7 @@
         <tbody>
         <tr th:each="o: ${allOrders}">
             <td th:text="${o.orderId}"></td>
-            <td th:datetime="${o.timeOfOrder}"></td>
+            <td th:text="${#temporals.format(o.timeOfOrder, 'yyyy-MM-dd HH:mm:ss')}"></td>
             <td th:text="${o.amount}"></td>
             <td th:text="${o.orderedProduct}"></td>
             <td th:text="${o.totalPrice} + ' ' + ${o.currency}"></td>

@@ -8,5 +8,6 @@ import java.util.Collection;
 public interface ProductService extends CrudService<Product, String>
 {
    public void addToCategory( String product, String category );
+   public void removeFromCategory( String product, String category );
    public Collection<Category> readAllProductCategories( String product );
 }

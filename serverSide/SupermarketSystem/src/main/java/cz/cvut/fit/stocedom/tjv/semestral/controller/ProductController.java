@@ -7,6 +7,7 @@ import cz.cvut.fit.stocedom.tjv.semestral.controller.dto.ProductDTO;
 import cz.cvut.fit.stocedom.tjv.semestral.entities.Product;
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import cz.cvut.fit.stocedom.tjv.semestral.service.ProductAlreadyInCategory;
+import cz.cvut.fit.stocedom.tjv.semestral.service.ProductNotInCategory;
 import cz.cvut.fit.stocedom.tjv.semestral.service.ProductService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -83,7 +84,7 @@ public class ProductController
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product or category not found" ),
          @ApiResponse( responseCode = "409", description = "Product is already in this category" ),
          @ApiResponse( responseCode = "200", description = "Product added to category successfully" ) } )
-   public void addCategoryToProduct( @PathVariable String id, @RequestBody String categoryName )
+   public void addProductToCategory( @PathVariable String id, @RequestBody String categoryName )
    {
       try
       {
@@ -96,6 +97,26 @@ public class ProductController
       catch( ProductAlreadyInCategory e )
       {
          throw new ResponseStatusException( HttpStatus.CONFLICT );
+      }
+   }
+
+   @DeleteMapping( "/{id}/category" )
+   @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product or category not found" ),
+         @ApiResponse( responseCode = "400", description = "Product is not in this category" ),
+         @ApiResponse( responseCode = "200", description = "Product removed from category successfully" ) } )
+   public void removeProductFromCategory( @PathVariable String id, @RequestBody String categoryName )
+   {
+      try
+      {
+         productService.removeFromCategory( id, categoryName );
+      }
+      catch( IllegalArgumentException e )
+      {
+         throw new ResponseStatusException( HttpStatus.NOT_FOUND );
+      }
+      catch( ProductNotInCategory e )
+      {
+         throw new ResponseStatusException( HttpStatus.BAD_REQUEST );
       }
    }
 
