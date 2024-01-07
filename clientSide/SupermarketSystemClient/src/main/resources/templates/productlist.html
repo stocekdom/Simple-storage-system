@@ -22,6 +22,7 @@
             <th>Product name</th>
             <th>Price</th>
             <th>Manufacturer</th>
+            <th>Last Update</th>
         </tr>
         </thead>
         <tbody>
@@ -29,6 +30,7 @@
             <td th:text="${p.productName}"></td>
             <td th:text="${p.pricePerUnitType} + ' ' + ${p.currency} + ' per ' + ${p.unitType}"></td>
             <td th:text="${p.manufacturer}"></td>
+            <td th:text="${p.lastUpdate}"></td>
         </tr>
         </tbody>
     </table>

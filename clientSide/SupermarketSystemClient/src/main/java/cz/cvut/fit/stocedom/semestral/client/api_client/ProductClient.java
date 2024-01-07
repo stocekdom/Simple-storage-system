@@ -67,19 +67,19 @@ public class ProductClient implements CrudClient<ProductDTO, String>
       productRestClient.delete().uri( "/" + id ).retrieve().toBodilessEntity();
    }
 
-   public void addToCategory( String product, String category )
+   public void addToCategory( String product, String category ) throws HttpClientErrorException.Conflict, HttpClientErrorException.NotFound
    {
       productRestClient.post().uri( "/" + product + "/category" ).accept( MediaType.APPLICATION_JSON ).contentType(
             MediaType.APPLICATION_JSON ).body( category ).retrieve().toBodilessEntity();
    }
 
-   public void removeFromCategory( String product, String category )
+   public void removeFromCategory( String product, String category ) throws HttpClientErrorException.BadRequest, HttpClientErrorException.NotFound
    {
       productRestClient.delete().uri( "/" + product + "/category/" + category ).accept(
             MediaType.APPLICATION_JSON ).retrieve().toBodilessEntity();
    }
 
-   public List<CategoryDTO> showCategories( String product )
+   public List<CategoryDTO> showCategories( String product ) throws HttpClientErrorException.UnprocessableEntity, HttpClientErrorException.NotFound
    {
       return Arrays.asList(
             productRestClient.get().uri( "/" + product + "/categories" ).accept( MediaType.APPLICATION_JSON ).retrieve().

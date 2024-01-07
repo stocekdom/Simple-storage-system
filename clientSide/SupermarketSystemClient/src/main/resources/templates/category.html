@@ -39,6 +39,9 @@
                     <input type="hidden" name="categoryId" th:value="${c.categoryName}" />
                     <button type="submit" class="smallbutton">Show products</button>
                 </form>
+                <form th:action="@{/category/updateprices/{id}(id=${c.categoryName})}" method="get" style="display: inline;">
+                    <button type="submit" class="smallbutton">Update Prices</button>
+                </form>
             </td>
         </tr>
         </tbody>

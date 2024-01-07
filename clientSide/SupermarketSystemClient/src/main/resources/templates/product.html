@@ -22,6 +22,7 @@
             <th>Product name</th>
             <th>Price</th>
             <th>Manufacturer</th>
+            <th>Last Update</th>
             <th>Options</th>
         </tr>
         </thead>
@@ -30,6 +31,7 @@
             <td th:text="${p.productName}"></td>
             <td th:text="${p.pricePerUnitType} + ' ' + ${p.currency} + ' per ' + ${p.unitType}"></td>
             <td th:text="${p.manufacturer}"></td>
+            <td th:text="${p.lastUpdate}"></td>
             <td class="column-large">
                 <form th:action="@{/product/edit/{id}(id=${p.productName})}" method="get" style="display: inline;">
                     <button type="submit" class="smallbutton">Edit</button>

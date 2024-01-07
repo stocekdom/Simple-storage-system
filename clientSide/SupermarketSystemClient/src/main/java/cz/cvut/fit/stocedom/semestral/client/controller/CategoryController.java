@@ -9,10 +9,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 @Controller
-@RequestMapping("/category")
+@RequestMapping( "/category" )
 public class CategoryController
 {
    private CategoryService categoryService;
@@ -46,15 +47,15 @@ public class CategoryController
       }
       catch( HttpClientErrorException.Conflict e )
       {
-         model.addAttribute("errorMessage", "Category already exists");
+         model.addAttribute( "errorMessage", "Category already exists" );
       }
       catch( HttpClientErrorException.BadRequest e )
       {
-         model.addAttribute("errorMessage", "Invalid category data");
+         model.addAttribute( "errorMessage", "Invalid category data" );
       }
       catch( HttpClientErrorException.UnprocessableEntity e )
       {
-         model.addAttribute("errorMessage", "Category contains bonds to entities that dont exist");
+         model.addAttribute( "errorMessage", "Category contains bonds to entities that dont exist" );
       }
 
       return "operror";
@@ -91,16 +92,16 @@ public class CategoryController
       }
       catch( HttpClientErrorException.UnprocessableEntity e )
       {
-         model.addAttribute("errorMessage", "Updated category contains bonds to entities that dont exist");
+         model.addAttribute( "errorMessage", "Updated category contains bonds to entities that dont exist" );
       }
 
       return "operror";
    }
 
-   @PostMapping("/delete/{id}")
+   @PostMapping( "/delete/{id}" )
    public String deleteCategory( @PathVariable String id, Model model )
    {
-      categoryService.delete(id);
+      categoryService.delete( id );
       return "redirect:/category";
    }
 
@@ -110,4 +111,32 @@ public class CategoryController
       model.addAttribute( "allProductsInCategory", categoryService.showProducts( id ) );
       return "productlist";
    }
+
+   @GetMapping( "/updateprices/{id}" )
+   public String showUpdatePricesForm( @PathVariable String id, Model model )
+   {
+      model.addAttribute( "categoryId", id );
+      return "updateprices";
+   }
+
+   @PostMapping( "/updateprices/{id}" )
+   public String updatePrices( @PathVariable String id, @RequestParam BigDecimal percentage, Model model )
+   {
+      try
+      {
+         categoryService.updatePricesInCategory( id, percentage );
+         return "redirect:/category";
+      }
+      catch( HttpClientErrorException.NotFound e )
+      {
+         model.addAttribute( "errorMessage", "Category not found" );
+      }
+      catch( HttpClientErrorException.UnprocessableEntity e )
+      {
+         model.addAttribute( "errorMessage", "Updated product contains bonds to entities that dont exist" );
+      }
+
+      return "operror";
+   }
+
 }
