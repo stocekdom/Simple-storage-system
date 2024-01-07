@@ -22,11 +22,10 @@
             <th>Product name</th>
             <th>Price</th>
             <th>Manufacturer</th>
-            <th>Options</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="p: ${allCategoryProducts}">
+        <tr th:each="p: ${allProductsInCategory}">
             <td th:text="${p.productName}"></td>
             <td th:text="${p.pricePerUnitType} + ' ' + ${p.currency} + ' per ' + ${p.unitType}"></td>
             <td th:text="${p.manufacturer}"></td>

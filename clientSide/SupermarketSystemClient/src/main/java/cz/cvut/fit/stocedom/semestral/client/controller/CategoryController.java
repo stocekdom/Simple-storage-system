@@ -103,4 +103,11 @@ public class CategoryController
       categoryService.delete(id);
       return "redirect:/category";
    }
+
+   @GetMapping( "/listprod/{id}" )
+   public String listProductsInCategory( @PathVariable String id, Model model )
+   {
+      model.addAttribute( "allProductsInCategory", categoryService.showProducts( id ) );
+      return "productlist";
+   }
 }

@@ -28,12 +28,16 @@
         <tr th:each="c: ${allCategories}">
             <td th:text="${c.categoryName}"></td>
             <td th:text="${c.description}"></td>
-            <td>
+            <td class="column-small">
                 <form th:action="@{/category/edit/{id}(id=${c.categoryName})}" method="get" style="display: inline;">
                     <button type="submit" class="smallbutton">Edit</button>
                 </form>
                 <form th:action="@{/category/delete/{id}(id=${c.categoryName})}" method="post" style="display: inline;">
                     <button type="submit" class="smallbutton" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+                <form th:action="@{/category/listprod/{id}(id=${c.categoryName})}" method="get" style="display: inline;">
+                    <input type="hidden" name="categoryId" th:value="${c.categoryName}" />
+                    <button type="submit" class="smallbutton">Show products</button>
                 </form>
             </td>
         </tr>
