@@ -100,15 +100,15 @@ public class ProductController
       }
    }
 
-   @DeleteMapping( "/{id}/category" )
+   @DeleteMapping( "/{id}/category/{category}" )
    @ApiResponses( { @ApiResponse( responseCode = "404", description = "Product or category not found" ),
          @ApiResponse( responseCode = "400", description = "Product is not in this category" ),
          @ApiResponse( responseCode = "200", description = "Product removed from category successfully" ) } )
-   public void removeProductFromCategory( @PathVariable String id, @RequestBody String categoryName )
+   public void removeProductFromCategory( @PathVariable String id, @PathVariable String category )
    {
       try
       {
-         productService.removeFromCategory( id, categoryName );
+         productService.removeFromCategory( id, category );
       }
       catch( IllegalArgumentException e )
       {

@@ -9,5 +9,5 @@ public interface OrderUPService extends CrudService<OrderUP, Long>
    Collection<OrderUP> readOrdersByUser( String username );
    Collection<OrderUP> readOrdersForProduct( String product );
    Collection<OrderUP> readOrdersMoreExpensiveThan( Double price );
-   Collection<OrderUP> readOrderForMoreExpensiveProductsThan( Double productPrice );
+   Collection<OrderUP> readOrdersForMoreExpensiveProductsThan( Double productPrice );
 }

@@ -13,6 +13,7 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Optional;
 
@@ -118,14 +119,14 @@ public class OrderUPController
    }
 
    @GetMapping( "/higherThan/{value}" )
-   public Collection<OrderUPDTO> readOrdersMoreExpensiveThan( @PathVariable Double value )
+   public Collection<OrderUPDTO> readOrdersMoreExpensiveThan( @PathVariable BigDecimal value )
    {
-      return orderUPService.readOrdersMoreExpensiveThan( value ).stream().map( orderUPDTOConvertor::toDTO ).toList();
+      return orderUPService.readOrdersMoreExpensiveThan( value.doubleValue() ).stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 
    @GetMapping("higherProductThan/{value}" )
-   public Collection<OrderUP> readOrdersForMoreExpensiveProductsThan( @PathVariable Double value )
+   public Collection<OrderUPDTO> readOrdersForMoreExpensiveProductsThan( @PathVariable BigDecimal value )
    {
-      return orderUPService.readOrderForMoreExpensiveProductsThan( value );
+      return orderUPService.readOrdersForMoreExpensiveProductsThan( value.doubleValue() ).stream().map( orderUPDTOConvertor::toDTO ).toList();
    }
 }
