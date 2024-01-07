@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}"/>
+    <title>Supermarket System</title>
+</head>
+<body>
+<nav>
+    <a href="/">Main page</a> |
+    <a href="/user">Users</a> |
+    <a href="/product">Products</a> |
+    <a href="/category">Categories</a> |
+    <a href="/order">Orders</a> |
+</nav>
+<main>
+    <h1>List of products</h1>
+    <button class="button" onclick="location.href='/product/add'">Add product</button>
+    <table>
+        <thead>
+        <tr>
+            <th>Product name</th>
+            <th>Price</th>
+            <th>Manufacturer</th>
+            <th>Options</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p: ${allCategoryProducts}">
+            <td th:text="${p.productName}"></td>
+            <td th:text="${p.pricePerUnitType} + ' ' + ${p.currency} + ' per ' + ${p.unitType}"></td>
+            <td th:text="${p.manufacturer}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

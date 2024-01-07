@@ -1,5 +1,6 @@
 package cz.cvut.fit.stocedom.semestral.client.api_client;
 
+import cz.cvut.fit.stocedom.semestral.client.dto.CategoryDTO;
 import cz.cvut.fit.stocedom.semestral.client.dto.ProductDTO;
 import cz.cvut.fit.stocedom.semestral.client.dto.UserDTO;
 import org.springframework.beans.factory.annotation.Value;
@@ -70,5 +71,19 @@ public class ProductClient implements CrudClient<ProductDTO, String>
    {
       productRestClient.post().uri( "/" + product + "/category" ).accept( MediaType.APPLICATION_JSON ).contentType(
             MediaType.APPLICATION_JSON ).body( category ).retrieve().toBodilessEntity();
+   }
+
+   public void removeFromCategory( String product, String category )
+   {
+      productRestClient.delete().uri( "/" + product + "/category/" + category ).accept(
+            MediaType.APPLICATION_JSON ).retrieve().toBodilessEntity();
+   }
+
+   public List<CategoryDTO> showCategories( String product )
+   {
+      return Arrays.asList(
+            productRestClient.get().uri( "/" + product + "/categories" ).accept( MediaType.APPLICATION_JSON ).retrieve().
+                  toEntity( CategoryDTO[].class ).getBody()
+      );
    }
 }

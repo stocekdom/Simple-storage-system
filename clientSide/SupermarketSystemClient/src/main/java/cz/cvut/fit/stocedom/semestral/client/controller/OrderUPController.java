@@ -70,6 +70,16 @@ public class OrderUPController
       return "orderlist";
    }
 
+   @GetMapping( "/add" )
+   public String showAddOrderForm( @RequestParam String productId, Model model )
+   {
+      OrderUPDTO order = new OrderUPDTO();
+      order.setOrderedProduct( productId );
+      model.addAttribute( "order", order );
+      model.addAttribute("allUsers", userService.readAll());
+      return "addorder";
+   }
+
    @PostMapping( "/add" )
    public String addOrder( @ModelAttribute( "order" ) OrderUPDTO order, Model model )
    {

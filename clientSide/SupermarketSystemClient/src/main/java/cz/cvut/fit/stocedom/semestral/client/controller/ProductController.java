@@ -9,17 +9,21 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 
+import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 @Controller
-@RequestMapping("/product")
+@RequestMapping( "/product" )
 public class ProductController
 {
    private ProductService productService;
+   private CategoryService categoryService;
 
-   public ProductController( ProductService productService )
+   public ProductController( ProductService productService, CategoryService categoryService )
    {
       this.productService = productService;
+      this.categoryService = categoryService;
    }
 
    @GetMapping
@@ -46,15 +50,15 @@ public class ProductController
       }
       catch( HttpClientErrorException.Conflict e )
       {
-         model.addAttribute("errorMessage", "{Product already exists");
+         model.addAttribute( "errorMessage", "{Product already exists" );
       }
       catch( HttpClientErrorException.BadRequest e )
       {
-         model.addAttribute("errorMessage", "Invalid product data");
+         model.addAttribute( "errorMessage", "Invalid product data" );
       }
       catch( HttpClientErrorException.UnprocessableEntity e )
       {
-         model.addAttribute("errorMessage", "Product contains bonds to entities that dont exist");
+         model.addAttribute( "errorMessage", "Product contains bonds to entities that dont exist" );
       }
 
       return "operror";
@@ -91,16 +95,82 @@ public class ProductController
       }
       catch( HttpClientErrorException.UnprocessableEntity e )
       {
-         model.addAttribute("errorMessage", "Updated product contains bonds to entities that dont exist");
+         model.addAttribute( "errorMessage", "Updated product contains bonds to entities that dont exist" );
       }
 
       return "operror";
    }
 
-   @PostMapping("/delete/{id}")
+   @PostMapping( "/delete/{id}" )
    public String deleteProduct( @PathVariable String id, Model model )
    {
-      productService.delete(id);
+      productService.delete( id );
       return "redirect:/product";
+   }
+
+   @GetMapping( "/list/{id}" )
+   public String listProductCategories( @PathVariable String id, Model model )
+   {
+      model.addAttribute( "allProductCategories", productService.showCategories( id ) );
+      return "categorylist";
+   }
+
+   @GetMapping( "/{id}/category" )
+   public String addToCategoryForm( @PathVariable String id, Model model )
+   {
+      List<CategoryDTO> categories = categoryService.readAll();
+      model.addAttribute("productId", id );
+      model.addAttribute( "categories", categories );
+      return "selectcategory";
+   }
+
+   @PostMapping( "/{id}/category" )
+   public String addToCategory( @PathVariable String id, @RequestParam String categoryId, Model model )
+   {
+      System.out.println(id);
+      try
+      {
+         productService.addToCategory( id, categoryId );
+         return "redirect:/product";
+      }
+      catch( HttpClientErrorException.NotFound e )
+      {
+         model.addAttribute( "errorMessage", "Product or category not found" );
+      }
+      catch( HttpClientErrorException.Conflict e )
+      {
+         model.addAttribute( "errorMessage", "Product is already in category" );
+      }
+
+      return "operror";
+   }
+
+   @GetMapping( "/{id}/removecategory" )
+   public String removeFromCategoryForm( @PathVariable String id, Model model )
+   {
+      List<CategoryDTO> categories = productService.showCategories( id );
+      model.addAttribute("productId", id );
+      model.addAttribute( "categories", categories );
+      return "selectcategorytodelete";
+   }
+
+   @PostMapping( "/{id}/removecategory" )
+   public String removeFromCategory( @PathVariable String id, @RequestParam String categoryId, Model model )
+   {
+      try
+      {
+         productService.removeFromCategory( id, categoryId );
+         return "redirect:/product";
+      }
+      catch( HttpClientErrorException.NotFound e )
+      {
+         model.addAttribute( "errorMessage", "Product or category not found" );
+      }
+      catch( HttpClientErrorException.BadRequest e )
+      {
+         model.addAttribute( "errorMessage", "Product is not in category" );
+      }
+
+      return "operror";
    }
 }

@@ -3,12 +3,13 @@ package cz.cvut.fit.stocedom.semestral.client.service;
 import cz.cvut.fit.stocedom.semestral.client.api_client.CrudClient;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 public abstract class CrudServiceImpl<T, ID> implements CrudService<T, ID>
 {
    @Override
-   public Collection<T> readAll()
+   public List<T> readAll()
    {
       return getClient().readAll();
    }

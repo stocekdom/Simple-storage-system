@@ -45,6 +45,18 @@
                     <input type="hidden" name="productId" th:value="${p.productName}" />
                     <button type="submit" class="smallbutton">Show Orders</button>
                 </form>
+                <form th:action="@{/product/list/{id}(id=${p.productName})}" method="get" style="display: inline;">
+                    <input type="hidden" name="productId" th:value="${p.productName}" />
+                    <button type="submit" class="smallbutton">Show categories</button>
+                </form>
+                <form th:action="@{/product/{id}/category(id=${p.productName})}" method="get" style="display: inline;">
+                    <input type="hidden" name="productId" th:value="${p.productName}" />
+                    <button type="submit" class="smallbutton">Add category</button>
+                </form>
+                <form th:action="@{/product/{id}/removecategory(id=${p.productName})}" method="get" style="display: inline;">
+                    <input type="hidden" name="productId" th:value="${p.productName}" />
+                    <button type="submit" class="smallbutton">Remove category</button>
+                </form>
             </td>
         </tr>
         </tbody>
