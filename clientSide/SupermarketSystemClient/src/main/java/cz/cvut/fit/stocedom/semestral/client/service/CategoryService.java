@@ -44,11 +44,11 @@ public class CategoryService extends CrudServiceImpl<CategoryDTO, String>
       {
          LocalDate now = LocalDate.now();
 
-         //if( isOlderThan30Days( p.getLastUpdate(), now ) )
-         //{
+         if( isOlderThan30Days( p.getLastUpdate(), now ) )
+         {
             p.setPricePerUnitType( p.getPricePerUnitType() * ( percentage.doubleValue() / 100 ) );
             productClient.update( p.getProductName(), p );
-         //}
+         }
       }
    }
 

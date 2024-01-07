@@ -22,9 +22,9 @@ public class OrderUP implements MainEntity<Long>
    private String currency;
    @Column( nullable = false )
    private Double totalPrice;
-   @ManyToOne( optional = false )
+   @ManyToOne( optional = false, fetch = FetchType.EAGER )
    private User orderedByUser;
-   @ManyToOne( optional = false )
+   @ManyToOne( optional = false, fetch = FetchType.EAGER )
    private Product orderedProduct;
 
    public OrderUP()

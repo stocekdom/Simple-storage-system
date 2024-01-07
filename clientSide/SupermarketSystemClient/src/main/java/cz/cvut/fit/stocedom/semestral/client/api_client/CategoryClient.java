@@ -66,7 +66,7 @@ public class CategoryClient implements CrudClient<CategoryDTO, String>
       categoryRestClient.delete().uri( "/" + id ).retrieve().toBodilessEntity();
    }
 
-   public List<ProductDTO> showProducts( String id )
+   public List<ProductDTO> showProducts( String id ) throws HttpClientErrorException.NotFound
    {
       return Arrays.asList(
             categoryRestClient.get().uri( "/" + id + "/products" ).accept( MediaType.APPLICATION_JSON ).retrieve().

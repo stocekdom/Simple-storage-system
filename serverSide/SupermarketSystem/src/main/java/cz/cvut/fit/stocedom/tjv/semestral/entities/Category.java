@@ -1,10 +1,7 @@
 package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -18,7 +15,7 @@ public class Category implements MainEntity<String>
    @Column( nullable = false )
    private String categoryName;
    private String description;
-   @ManyToMany( mappedBy = "productCategories" )
+   @ManyToMany( mappedBy = "productCategories", fetch = FetchType.LAZY )
    private Collection<Product> productsInCategory = new ArrayList<>();
 
    public Category()

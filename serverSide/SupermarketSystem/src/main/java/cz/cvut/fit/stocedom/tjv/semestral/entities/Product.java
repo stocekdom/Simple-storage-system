@@ -26,9 +26,9 @@ public class Product implements MainEntity<String>
    @UpdateTimestamp
    @Column( nullable = false )
    private LocalDate lastUpdate;
-   @ManyToMany
+   @ManyToMany( fetch = FetchType.LAZY )
    private Collection<Category> productCategories = new ArrayList<>();
-   @OneToMany( mappedBy = "orderedProduct", cascade = CascadeType.ALL, orphanRemoval = true )
+   @OneToMany( mappedBy = "orderedProduct", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY )
    private Collection<OrderUP> ordersForProduct = new ArrayList<>();
 
    public Product()
@@ -44,7 +44,8 @@ public class Product implements MainEntity<String>
       this.manufacturer = manufacturer;
    }
 
-   public Product( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer, LocalDate lastUpdate, Collection<Category> productCategories, Collection<OrderUP> ordersForProduct )
+   public Product( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer,
+                   LocalDate lastUpdate, Collection<Category> productCategories, Collection<OrderUP> ordersForProduct )
    {
 
       this.productName = productName;
