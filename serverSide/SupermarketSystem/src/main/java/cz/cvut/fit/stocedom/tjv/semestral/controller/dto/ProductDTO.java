@@ -2,6 +2,7 @@ package cz.cvut.fit.stocedom.tjv.semestral.controller.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -12,18 +13,21 @@ public class ProductDTO
    private String currency;
    private String unitType;
    private String manufacturer;
+   private LocalDate lastUpdate;
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private Collection<String> productCategories = new ArrayList<>();
    @JsonInclude( JsonInclude.Include.NON_EMPTY )
    private Collection<Long> ordersForProduct = new ArrayList<>();
 
-   public ProductDTO( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer, Collection<String> productCategories, Collection<Long> ordersForProduct )
+   public ProductDTO( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer,
+                      LocalDate lastUpdate, Collection<String> productCategories, Collection<Long> ordersForProduct )
    {
       this.productName = productName;
       this.pricePerUnitType = pricePerUnitType;
       this.currency = currency;
       this.unitType = unitType;
       this.manufacturer = manufacturer;
+      this.lastUpdate = lastUpdate;
       this.productCategories = ( productCategories == null ? new ArrayList<>() : productCategories );
       this.ordersForProduct = ( ordersForProduct == null ? new ArrayList<>() : ordersForProduct );
    }
@@ -76,6 +80,16 @@ public class ProductDTO
    public void setManufacturer( String manufacturer )
    {
       this.manufacturer = manufacturer;
+   }
+
+   public LocalDate getLastUpdate()
+   {
+      return lastUpdate;
+   }
+
+   public void setLastUpdate( LocalDate lastUpdate )
+   {
+      this.lastUpdate = lastUpdate;
    }
 
    public Collection<String> getProductCategories()

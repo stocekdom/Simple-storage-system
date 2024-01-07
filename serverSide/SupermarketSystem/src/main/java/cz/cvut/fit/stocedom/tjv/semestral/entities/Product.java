@@ -2,7 +2,9 @@ package cz.cvut.fit.stocedom.tjv.semestral.entities;
 
 import cz.cvut.fit.stocedom.tjv.semestral.service.NullArgumentEntered;
 import jakarta.persistence.*;
+import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Objects;
@@ -21,6 +23,9 @@ public class Product implements MainEntity<String>
    private String unitType;
    @Column( nullable = false )
    private String manufacturer;
+   @UpdateTimestamp
+   @Column( nullable = false )
+   private LocalDate lastUpdate;
    @ManyToMany
    private Collection<Category> productCategories = new ArrayList<>();
    @OneToMany( mappedBy = "orderedProduct", cascade = CascadeType.ALL, orphanRemoval = true )
@@ -39,8 +44,7 @@ public class Product implements MainEntity<String>
       this.manufacturer = manufacturer;
    }
 
-   public Product( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer,
-                   Collection<Category> productCategories, Collection<OrderUP> ordersForProduct )
+   public Product( String productName, Double pricePerUnitType, String currency, String unitType, String manufacturer, LocalDate lastUpdate, Collection<Category> productCategories, Collection<OrderUP> ordersForProduct )
    {
 
       this.productName = productName;
@@ -48,6 +52,7 @@ public class Product implements MainEntity<String>
       this.currency = currency;
       this.unitType = unitType;
       this.manufacturer = manufacturer;
+      this.lastUpdate = lastUpdate;
       this.productCategories = ( productCategories == null ? new ArrayList<>() : productCategories );
       this.ordersForProduct = ( ordersForProduct == null ? new ArrayList<>() : ordersForProduct );
    }
@@ -145,6 +150,16 @@ public class Product implements MainEntity<String>
    public void setManufacturer( String manufacturer )
    {
       this.manufacturer = manufacturer;
+   }
+
+   public LocalDate getLastUpdate()
+   {
+      return lastUpdate;
+   }
+
+   public void setLastUpdate( LocalDate lastUpdate )
+   {
+      this.lastUpdate = lastUpdate;
    }
 
    public Collection<Category> getProductCategories()
