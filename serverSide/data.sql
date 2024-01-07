@@ -3,7 +3,7 @@ VALUES ('tester1', 'Mr', 'Tester', '2000-01-01', 'john.doe@example.com', '111111
        ('johnd', 'John', 'Doe', '1990-02-13', 'john.doe@example.com', '123456789', 1000),
        ('janed', 'Jane', 'Doe', '1995-02-15', 'jane.doe@example.com', '987654321', 1200)
     ON CONFLICT (username) DO NOTHING;
-
+    
 INSERT INTO category (category_name, description)
 VALUES ('Fruit', 'Fresh fruits'),
        ('Milk products', 'Products made from milk with 13% fat')

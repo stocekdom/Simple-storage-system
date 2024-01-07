@@ -1,0 +1,13 @@
+version: '3'
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: stocedomsemestral
+    environment:
+      POSTGRES_DB: smdatabase
+      POSTGRES_USER: stocedom
+      POSTGRES_PASSWORD: domstoce
+    ports:
+      - "5433:5432"
+
