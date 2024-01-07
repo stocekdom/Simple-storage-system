@@ -5,6 +5,7 @@ import cz.cvut.fit.stocedom.semestral.client.api_client.OrderUPClient;
 import cz.cvut.fit.stocedom.semestral.client.dto.OrderUPDTO;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.Collection;
 
 @Service
@@ -27,6 +28,15 @@ public class OrderUPService extends CrudServiceImpl<OrderUPDTO, Long>
       return orderUPClient.ordersForProduct( prod );
    }
 
+   public Collection<OrderUPDTO> ordersMoreExpensiveThan( BigDecimal value )
+   {
+      return orderUPClient.ordersMoreExpensiveThan( value );
+   }
+
+   public Collection<OrderUPDTO> ordersForProductMoreExpensiveThan( BigDecimal value )
+   {
+      return orderUPClient.ordersForProductMoreExpensiveThan( value );
+   }
    @Override
    protected CrudClient getClient()
    {

@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 @Controller
@@ -41,6 +42,8 @@ public class OrderUPController
    @GetMapping( "/list" )
    public String listOrders( @RequestParam( name = "userId", required = false ) String userId,
                              @RequestParam( name = "productId", required = false ) String productId,
+                             @RequestParam(name = "minTotalPrice", required = false) BigDecimal minTotalPrice,
+                             @RequestParam(name = "minProductPrice", required = false) BigDecimal minProductPrice,
                              Model model )
    {
       if( userId != null )
@@ -50,6 +53,14 @@ public class OrderUPController
       else if( productId != null )
       {
          model.addAttribute( "allOrdersList", orderUPService.ordersForProduct( productId ) );
+      }
+      else if( minTotalPrice != null )
+      {
+         model.addAttribute("allOrdersList", orderUPService.ordersMoreExpensiveThan( minTotalPrice ) );
+      }
+      else if( minProductPrice != null )
+      {
+         model.addAttribute("allOrdersList", orderUPService.ordersForProductMoreExpensiveThan( minProductPrice ) );
       }
       else
       {

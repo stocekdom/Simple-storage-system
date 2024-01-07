@@ -65,4 +65,10 @@ public class ProductClient implements CrudClient<ProductDTO, String>
    {
       productRestClient.delete().uri( "/" + id ).retrieve().toBodilessEntity();
    }
+
+   public void addToCategory( String product, String category )
+   {
+      productRestClient.post().uri( "/" + product + "/category" ).accept( MediaType.APPLICATION_JSON ).contentType(
+            MediaType.APPLICATION_JSON ).body( category ).retrieve().toBodilessEntity();
+   }
 }

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -77,6 +78,18 @@ public class OrderUPClient implements CrudClient<OrderUPDTO, Long>
    public List<OrderUPDTO> ordersForProduct( String prod )
    {
       return Arrays.asList( orderUPRestClient.get().uri( "/forProduct/" + prod ).accept( MediaType.APPLICATION_JSON ).retrieve().toEntity(
+            OrderUPDTO[].class ).getBody() );
+   }
+
+   public List<OrderUPDTO> ordersMoreExpensiveThan( BigDecimal val )
+   {
+      return Arrays.asList( orderUPRestClient.get().uri( "/higherThan/" + val ).accept( MediaType.APPLICATION_JSON ).retrieve().toEntity(
+            OrderUPDTO[].class ).getBody() );
+   }
+
+   public List<OrderUPDTO> ordersForProductMoreExpensiveThan( BigDecimal val )
+   {
+      return Arrays.asList( orderUPRestClient.get().uri( "/higherProductThan/" + val ).accept( MediaType.APPLICATION_JSON ).retrieve().toEntity(
             OrderUPDTO[].class ).getBody() );
    }
 }
