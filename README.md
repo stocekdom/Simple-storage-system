@@ -1,19 +1,46 @@
-# BI-TJV Semestral
+# CRUD E-Commerce Application
 
-## Dotaz navic
-- Zobrazení objednávek pro produkt, který je dražší než zadaný parametr
+## Overview
 
-## Klient business operace
-- Upravý cenu produktů, které jsou v zadané kategorii, pokud produkt nebyl v posledním měsíci změněn
+This project is a simple client–server Java web application built with Spring Boot and Thymeleaf.
+It provides CRUD operations for managing users, products, categories, and orders in a small e-commerce system.
 
-## Spušťení
-- Z hlavního adresáře: 
-- 1) Databáze: docker-compose up -d
-- PS: bohužel mi nešel zprovoznit docker aby se zpoustel klient i server v kontejnerech takže se musí otevřít dva terminály a zpustit klienta a server ručně :-(
-- 2) Server : 
-- a) Linux: ./serverSide/SupermarketSystem/gradlew -p ./serverSide/SupermarketSystem bootRun
-- b) Windows: .\serverSide\SupermarketSystem\gradlew.bat -p .\serverSide\SupermarketSystem bootRun
-- 3) Klient
-- a) Linux: ./clientSide/SupermarketSystemClient/gradlew -p ./clientSide/SupermarketSystemClient bootRun
-- b) Windows: \clientSide\SupermarketSystemClient\gradlew.bat -p .\clientSide\SupermarketSystemClient bootRun   
-- PS: Zakladní data jsou v /serverSide ale fungují pokud už je databáze inicializovaná a pokud je soubor data.sql v main/resources tak ho používají i testy a nefungují :-(
+The application is divided into two parts:
+
+- Server side – built with Spring Boot and Hibernate, implementing RESTful services, business logic, and database persistence using ORM.
+
+- Client side – a web interface using Thymeleaf templates that communicates with the server via REST API.
+
+## Features
+
+### Core CRUD Operations
+
+The application supports full CRUD (Create, Read, Update, Delete) functionality for: User, Product, Category and Order
+
+It can also manage these relationships:
+
+Each product belongs to one category.
+
+Each user can create multiple orders.
+
+Each order contains one or more products (many-to-many relationship).
+
+> **_NOTE:_**  Full schema can be seen in file relationSchema.png
+
+## Additional Features
+
+### Filtering Orders by Price
+
+Orders can be filtered by individual product price or total order price.
+
+### Category Price Update
+
+The system can update (increase or decrease) the price of all products of a specific category by a given percentage, if their price has not been changed in the last month.
+
+## Running the Application
+
+The whole application (server, client and database) are run from docker containers.
+
+To run use this command in the root directory:
+
+> docker compose up --build
