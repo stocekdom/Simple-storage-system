@@ -32,8 +32,13 @@ th, td {
     text-align: left;
 }
 
-td.buttons-column {
-    width: 200px;
+td.column-small {
+    width: 250px;
+    white-space: nowrap;
+}
+
+td.column-large {
+    width: 400px;
     white-space: nowrap;
 }
 
@@ -52,8 +57,7 @@ form label {
 }
 
 input {
-    width: 85%;
-    padding: 4px;
+    width: 100%;
     margin-bottom: 8px;
     box-sizing: border-box;
 }
@@ -71,7 +75,7 @@ input {
     padding: 10px 10px;
     text-align: center;
     font-size: 16px;
-    margin: 4px 4px;
+    margin-top: 4px;
     cursor: pointer;
 }
 
@@ -81,11 +85,28 @@ input {
     text-decoration: none;
     border-radius: 10px;
     color: white;
-    padding: 7px 7px;
+    padding: 8px 8px;
     text-align: center;
     font-size: 13px;
-    margin: 2px 1px;
+    margin-top: 4px;
     cursor: pointer;
+}
+
+.filterform {
+    margin: 0;
+    margin-bottom: 20px;
+}
+
+.filterform label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.filterform input {
+    width: 85%;
+    padding: 4px;
+    margin-bottom: 8px;
+    box-sizing: border-box;
 }
 
 button:hover {

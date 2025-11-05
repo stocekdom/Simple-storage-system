@@ -14,7 +14,7 @@
     <a href="/order">Orders</a> |
 </nav>
 <main>
-    <h1>List of categories</h1>
+    <h1>List of products</h1>
     <button class="button" onclick="location.href='/product/add'">Add product</button>
     <table>
         <thead>
@@ -22,6 +22,8 @@
             <th>Product name</th>
             <th>Price</th>
             <th>Manufacturer</th>
+            <th>Last Update</th>
+            <th>Options</th>
         </tr>
         </thead>
         <tbody>
@@ -29,7 +31,8 @@
             <td th:text="${p.productName}"></td>
             <td th:text="${p.pricePerUnitType} + ' ' + ${p.currency} + ' per ' + ${p.unitType}"></td>
             <td th:text="${p.manufacturer}"></td>
-            <td class="buttons-column">
+            <td th:text="${p.lastUpdate}"></td>
+            <td class="column-large">
                 <form th:action="@{/product/edit/{id}(id=${p.productName})}" method="get" style="display: inline;">
                     <button type="submit" class="smallbutton">Edit</button>
                 </form>
@@ -39,6 +42,22 @@
                 <form th:action="@{/order/add}" method="get" style="display: inline;">
                     <input type="hidden" name="productId" th:value="${p.productName}"/>
                     <button type="submit" class="smallbutton">Order</button>
+                </form>
+                <form th:action="@{/order/list}" method="get" style="display: inline;">
+                    <input type="hidden" name="productId" th:value="${p.productName}" />
+                    <button type="submit" class="smallbutton">Show Orders</button>
+                </form>
+                <form th:action="@{/product/list/{id}(id=${p.productName})}" method="get" style="display: inline;">
+                    <input type="hidden" name="productId" th:value="${p.productName}" />
+                    <button type="submit" class="smallbutton">Show categories</button>
+                </form>
+                <form th:action="@{/product/{id}/category(id=${p.productName})}" method="get" style="display: inline;">
+                    <input type="hidden" name="productId" th:value="${p.productName}" />
+                    <button type="submit" class="smallbutton">Add category</button>
+                </form>
+                <form th:action="@{/product/{id}/removecategory(id=${p.productName})}" method="get" style="display: inline;">
+                    <input type="hidden" name="productId" th:value="${p.productName}" />
+                    <button type="submit" class="smallbutton">Remove category</button>
                 </form>
             </td>
         </tr>
