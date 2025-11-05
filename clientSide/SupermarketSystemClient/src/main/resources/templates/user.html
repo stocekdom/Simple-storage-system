@@ -39,12 +39,16 @@
             <td th:text="${u.phoneNumber}"></td>
             <td th:if="${u.wage != 0}" th:text="${u.wage}"></td>
             <td th:unless="${u.wage != 0}"></td>
-            <td>
+            <td class="column-small">
                 <form th:action="@{/user/edit/{id}(id=${u.username})}" method="get" style="display: inline;">
                     <button type="submit" class="smallbutton">Edit</button>
                 </form>
                 <form th:action="@{/user/delete/{id}(id=${u.username})}" method="post" style="display: inline;">
                     <button type="submit" class="smallbutton" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+                <form th:action="@{/order/list}" method="get" style="display: inline;">
+                    <input type="hidden" name="userId" th:value="${u.username}" />
+                    <button type="submit" class="smallbutton">Show Orders</button>
                 </form>
             </td>
         </tr>

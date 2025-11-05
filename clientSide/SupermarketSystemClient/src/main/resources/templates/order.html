@@ -15,7 +15,19 @@
 </nav>
 <main>
     <h1>List of orders</h1>
-    <button class="button" onclick="location.href='/order/add'">Add product</button>
+
+    <h2>Filters</h2>
+
+    <form th:action="@{/order/list}" method="get" class="filterform">
+        <input type="number" name="minTotalPrice" step="0.01" placeholder="Min Total Price" />
+        <button type="submit" class="smallbutton">Filter orders</button>
+    </form>
+
+    <form th:action="@{/order/list}" method="get" class="filterform">
+        <input type="number" name="minProductPrice" step="0.01" placeholder="Min Product Price" />
+        <button type="submit" class="smallbutton">Filter orders</button>
+    </form>
+
     <table>
         <thead>
         <tr>
@@ -25,6 +37,7 @@
             <th>Product</th>
             <th>Total price</th>
             <th>By User</th>
+            <th>Options</th>
         </tr>
         </thead>
         <tbody>
