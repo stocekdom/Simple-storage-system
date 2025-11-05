@@ -1,13 +1,17 @@
-version: '3'
+version: '3.8'
 
 services:
   postgres:
     image: postgres:latest
-    container_name: stocedomsemestral
+    container_name: stocedomSupermarketDB
     environment:
       POSTGRES_DB: smdatabase
       POSTGRES_USER: stocedom
       POSTGRES_PASSWORD: domstoce
     ports:
       - "5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
 
+volumes:
+  db_data:

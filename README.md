@@ -14,6 +14,6 @@
 - a) Linux: ./serverSide/SupermarketSystem/gradlew -p ./serverSide/SupermarketSystem bootRun
 - b) Windows: .\serverSide\SupermarketSystem\gradlew.bat -p .\serverSide\SupermarketSystem bootRun
 - 3) Klient
-- a) Linux: /clientSide/SupermarketSystemClient/gradlew -p ./clientSide/SupermarketSystemClient
+- a) Linux: ./clientSide/SupermarketSystemClient/gradlew -p ./clientSide/SupermarketSystemClient bootRun
 - b) Windows: \clientSide\SupermarketSystemClient\gradlew.bat -p .\clientSide\SupermarketSystemClient bootRun   
 - PS: Zakladní data jsou v /serverSide ale fungují pokud už je databáze inicializovaná a pokud je soubor data.sql v main/resources tak ho používají i testy a nefungují :-(

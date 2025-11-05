@@ -4,7 +4,7 @@ plugins {
 	id 'io.spring.dependency-management' version '1.1.4'
 }
 
-group = 'cz.cvut.fit.stocedom.semestral.client'
+group = 'cz.cvut.fit.stocedom.supermarketClient'
 version = '0.0.1-SNAPSHOT'
 
 java {
